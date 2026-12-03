@@ -4860,7 +4860,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.07, APP_VERSION_DATE = '2026-12-03';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.08, APP_VERSION_DATE = '2026-12-03';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4891,6 +4891,11 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-03 "generate report for POD should have an option between jpeg/pdf/csv"
+  {v:15.08, d:'2026-12-03', items:[
+    'POD Generate report has a File type choice: Picture (JPEG), PDF or CSV (Excel). Picture is picked at first, as before.',
+    'PDF saves the same report on A4 pages. CSV saves the trips with Shipment no., DTTR, POD status and POD remarks, ready for Excel.'
+  ]},
   // MANU 2026-12-03 "when font size is adjusted to smaller, the dttr is not viewable", "shipment number and dttr should be separate as wel"
   {v:15.07, d:'2026-12-03', items:[
     'Shipment no. and DTTR are now separate. Every trip has its own Shipment no. and its own DTTR, so a trip can have both.',
@@ -7746,13 +7751,15 @@ function truckPlanLayout(rows, acc){
  */
 const POD_REP_ST = [['PENDING','Pending'],['WAITING DOCS','Waiting docs'],['RECEIVED DOCUMENTS','Received documents'],['TUKOD','Tukod'],[POD_DONE,'Endorsed to Billing']];
 const podRepSt = t => podSent(t) ? POD_DONE : POD_ST.includes(podSt(t)) ? podSt(t) : 'PENDING';
+const POD_REP_FMT = [['jpg','Picture (JPEG)'],['pdf','PDF'],['csv','CSV (Excel)']];   // MANU 2026-12-03 "generate report for POD should have an option between jpeg/pdf/csv"; JPEG stays the first pick
 function openPodReport(){
-  const on = S.podRepSt || ['PENDING','WAITING DOCS','RECEIVED DOCUMENTS','TUKOD'];
+  const on = S.podRepSt || ['PENDING','WAITING DOCS','RECEIVED DOCUMENTS','TUKOD'], fmt = S.podRepFmt || 'jpg';
   openPop('Generate report · POD', 'Pick the account, the dates and the statuses to include.',
     `<div class="repform"><label class="f">Account<select id="repAcct"></select></label>
      <label class="f">From<input type="date" id="repFrom" value="${esc($('podFrom').value)}"></label>
      <label class="f">To<input type="date" id="repTo" value="${esc($('podTo').value)}"></label></div>
-     <div class="repst">Status<div class="ticks" id="repSt">${POD_REP_ST.map(([k,l]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</div></div>`,
+     <div class="repst">Status<div class="ticks" id="repSt">${POD_REP_ST.map(([k,l]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</div></div>
+     <div class="repst">File type<div class="ticks" id="repFmt">${POD_REP_FMT.map(([k,l]) => `<label><input type="radio" name="repFmt" value="${k}"${fmt===k ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</div></div>`,
     `<button class="btn alt" type="button" onclick="closePop()">Cancel</button> <button class="btn road" type="button" id="repGo">Generate</button>`);
   $('repAcct').value = ''; fillAcctSelect($('repAcct')); $('repAcct').value = $('podAcct').value;
   $('repGo').onclick = () => {
@@ -7760,7 +7767,8 @@ function openPodReport(){
     const sts = [...document.querySelectorAll('#repSt input:checked')].map(x => x.value);
     if(!f || !t || f > t) return toast('Pick a From date on or before the To date.', true);
     if(!sts.length) return toast('Tick at least one status.', true);
-    S.podRepSt = sts;
+    const fm = (document.querySelector('#repFmt input:checked') || {}).value || 'jpg';
+    S.podRepSt = sts; S.podRepFmt = fm;
     $('repGo').disabled = true;
     fetchTrips(f, t).then(list => {
       $('repGo').disabled = false;
@@ -7777,10 +7785,21 @@ function openPodReport(){
         });
       if(!rows.length) return toast('No trips with those statuses in those dates.', true);
       const stText = POD_REP_ST.filter(x => sts.includes(x[0])).map(x => x[1]).join(' · ');
+      const accName = titleCase(acc || 'All accounts');
+      if(fm === 'csv'){
+        saveCsvFile(repFile('POD', accName, 'csv'), ['Trip date', 'Truck', 'Plate', 'Customer', 'Destination', 'SHIPMENT NO.', 'DTTR', 'POD status', 'POD remarks'], rows.map(r => r.slice()));
+        return closePop();
+      }
       const cols = [{label:'Trip date', w:110}, {label:'Truck', w:70, bold:true}, {label:'Plate', w:110}, {label:'Customer', w:230},
         {label:'Destination', w:260}, {label:'Shipment no.', w:130}, {label:'DTTR', w:130}, {label:'Status', w:140, pill:true}, {label:'POD remarks', w:280}];
-      repShow('POD report', repFile('POD', titleCase(acc || 'All accounts'), 'jpg'),
-        repCanvas(`POD · ${titleCase(acc) || 'All accounts'}`, [`${fmtDay(f)} — ${fmtDay(t)} · ${rows.length} trip${rows.length===1?'':'s'}`, `Status: ${stText}`], cols, rows));
+      const pic = repCanvas(`POD · ${titleCase(acc) || 'All accounts'}`, [`${fmtDay(f)} — ${fmtDay(t)} · ${rows.length} trip${rows.length===1?'':'s'}`, `Status: ${stText}`], cols, rows);
+      if(fm === 'pdf'){   // the same picture cut into A4 pages (like Save PDF on the Dashboard parts)
+        const name = repFile('POD', accName, 'pdf'), url = URL.createObjectURL(pdfFromJpegs(canvasPages(pic)));
+        if(repSave(name, url)) toast('Saved ' + name); else { window.open(url, '_blank'); toast('The PDF opened in a new tab. Save it from there.'); }
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        return closePop();
+      }
+      repShow('POD report', repFile('POD', accName, 'jpg'), pic);
     }).catch(e => { $('repGo').disabled = false; toast(e.message, true); });
   };
 }
