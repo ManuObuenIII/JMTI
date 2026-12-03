@@ -4860,7 +4860,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.08, APP_VERSION_DATE = '2026-12-03';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.09, APP_VERSION_DATE = '2026-12-03';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4891,6 +4891,9 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-03 "in payroll view add the remarks from truckplan and remarks from POD"
+  {v:15.09, d:'2026-12-03', items:[
+    'Payroll All trips: new columns Truck Plan remarks and POD remarks after POD status (view only). Both are in the Trips report (CSV), and Search finds them (Search in > Remarks).']},
   // MANU 2026-12-03 "generate report for POD should have an option between jpeg/pdf/csv"
   {v:15.08, d:'2026-12-03', items:[
     'POD Generate report has a File type choice: Picture (JPEG), PDF or CSV (Excel). Picture is picked at first, as before.',
@@ -8278,7 +8281,7 @@ const FIND_BY = {
   fmFind:['truck','plate','driver','source','destination'],
   dbFind:['truck','plate','crew','customer','destination','trip','entry'],
   prFind:['truck','plate'],
-  payrollFind:['truck','plate','crew','customer','destination','shipment','dttr','trip','status'],   // Payroll All trips (15.0.6)
+  payrollFind:['truck','plate','crew','customer','destination','shipment','dttr','trip','status','remarks'],   // Payroll All trips (15.0.6)
   clFind:['source','destination','client','address'],
   rFind:['source','destination'],
   mpFind:['name','id'],
@@ -16780,10 +16783,10 @@ function payTripsRender(){
   if(!tr || !tr.trips){ box.innerHTML = '<div class="empty">Loading the trips…</div>'; return; }
   const all = payTripRows(), ok = !!tr.acct, edit = may('disburse');
   const q = $('payrollFind').value.toLowerCase().split(/\s+/).filter(Boolean);
-  const hay = r => [r.t.truckNo, r.t.plateNo, r.t.customer, r.t.destination, crewText(r.t), r.t.tripId, shipNoOf(r.t), dttrOf(r.t), statusText(r.t), payPodSt(r.t), ...r.es.map(e => e.entryNo + ' ' + e.paidTo)].join(' ').toLowerCase();
+  const hay = r => [r.t.truckNo, r.t.plateNo, r.t.customer, r.t.destination, crewText(r.t), r.t.tripId, shipNoOf(r.t), dttrOf(r.t), statusText(r.t), payPodSt(r.t), r.t.remarks, r.t.pod, ...r.es.map(e => e.entryNo + ' ' + e.paidTo)].join(' ').toLowerCase();
   const by = findBy('payrollFind'), q1 = $('payrollFind').value.toLowerCase().trim();
   const rows = all.filter(r => by==='all' ? q.every(w => hay(r).includes(w))
-    : findHit('payrollFind', q1, {truck:r.t.truckNo, plate:r.t.plateNo, crew:[r.t.driver, r.t.helper1, r.t.helper2], customer:r.t.customer, destination:r.t.destination, shipment:shipNoOf(r.t), dttr:dttrOf(r.t), trip:r.t.tripId, status:[statusText(r.t), payPodSt(r.t)]}));
+    : findHit('payrollFind', q1, {remarks:[r.t.remarks, r.t.pod], truck:r.t.truckNo, plate:r.t.plateNo, crew:[r.t.driver, r.t.helper1, r.t.helper2], customer:r.t.customer, destination:r.t.destination, shipment:shipNoOf(r.t), dttr:dttrOf(r.t), trip:r.t.tripId, status:[statusText(r.t), payPodSt(r.t)]}));
   const F = {all: () => true, budget: r => r.budget > 0, none: r => !r.live.length, notliq: r => r.notLiq.length > 0, liq: r => r.liqDone};
   if(!F[tr.filter]) tr.filter = 'all';
   if(!PT_POD.some(x => x[0]===tr.pod)) tr.pod = 'all';
@@ -16799,7 +16802,7 @@ function payTripsRender(){
     <div class="payroll-tools"><div class="chips" id="ptPodChips"></div></div>
     <div class="payroll-tools"><div class="chips" id="ptChips"></div></div>
     <p class="hint-line">Every trip in these dates, cancelled ones too, oldest first, like the POD tab. POD status shows once the trip is Completed or TUKOD. ${edit ? 'Use + Budget received to record the trip budget the crew got, and Liquidate when they hand in the receipts and change. ' : ''}Budgets are the same records as Disbursement and Accounting.</p>
-    ${list.length ? `<div class="xl-wrap"><table class="xl" id="ptTbl"><thead><tr><th class="c">#</th><th>Trip date</th><th>Truck</th><th>Plate</th><th>Customer</th><th>Destination</th><th>SHIPMENT NO.</th><th>DTTR</th><th>Driver</th><th>Helpers</th><th>Trip status</th><th>POD status</th><th class="n">Budget</th><th>Budget received</th><th>Liquidation</th></tr></thead><tbody>${list.map((r, i) => payTripRow(r, ok, edit, i, stripe(r.t))).join('')}</tbody></table></div>`
+    ${list.length ? `<div class="xl-wrap"><table class="xl" id="ptTbl"><thead><tr><th class="c">#</th><th>Trip date</th><th>Truck</th><th>Plate</th><th>Customer</th><th>Destination</th><th>SHIPMENT NO.</th><th>DTTR</th><th>Driver</th><th>Helpers</th><th>Trip status</th><th>POD status</th><th>Truck Plan remarks</th><th>POD remarks</th><th class="n">Budget</th><th>Budget received</th><th>Liquidation</th></tr></thead><tbody>${list.map((r, i) => payTripRow(r, ok, edit, i, stripe(r.t))).join('')}</tbody></table></div>`
       : `<div class="empty">${rows.length ? 'Nothing here. Pick All.' : 'No trips in these dates.'}</div>`}`;
   counterChips($('ptPodChips'), PT_POD.map(([k, l]) => [k, l, rows.filter(r => ptPodOk(r, k)).length]), tr.pod, f => { tr.pod = f; payTripsRender(); });
   counterChips($('ptChips'), [['all','All budgets'],['budget','With a budget'],['none','No budget received'],['notliq','Not liquidated'],['liq','Liquidated']].map(([k, l]) => [k, l, podRows.filter(F[k]).length]), tr.filter, f => { tr.filter = f; payTripsRender(); });
@@ -16820,14 +16823,14 @@ function payTripRow(r, ok, edit, i, c){
     || '<span class="dim">None yet</span>') + (edit && ok ? `<div><button class="btn alt" type="button" data-act="add" data-key="${k}">+ Budget received</button></div>` : '');
   const liq = !ok ? '…' : r.live.length ? r.live.map(e => `<div class="pt-ent">${liqTag(e)}${edit ? ` <button class="icon-btn" type="button" data-act="liq" data-key="${k}" data-en="${esc(e.entryNo)}">${liqOf(e) ? 'Change' : 'Liquidate'}</button>` : ''}</div>`).join('') : '<span class="dim">—</span>';
   const pod = payPodSt(t);
-  return `<tr data-key="${k}" class="${isTrip(t) ? '' : 'dim'}" style="--c:${c}"><td class="c rn">${i+1}</td><td>${esc(fmtDay(t.date))}${tkTag(t)}<small>${esc(t.tripId || '')}</small></td><td class="tk"><b>${t.truckNo ? tLink(t.truckNo) : '—'}</b></td><td>${plLink(t.plateNo)}</td><td>${esc(t.customer || '—')}</td><td>${esc(t.destination || '—')}</td><td>${esc(shipNoOf(t))}</td><td>${esc(dttrOf(t))}</td><td>${pLink(t.driver)}</td><td>${crewLinks([t.helper1, t.helper2], ', ')}</td><td><span class="pill" style="--c:${colorOf(stageOf(t))}">${esc(statusText(t))}</span></td><td>${pod ? podChip(pod) : '<span class="dim">Not at POD yet</span>'}</td><td class="n">${r.budget ? pesoTxt(r.budget) : '—'}${ok && r.over ? `<small class="db-over">${pesoTxt(r.over)} over</small>` : ok && r.left && r.live.length ? `<small class="db-left">${pesoTxt(r.left)} not received</small>` : ''}</td><td>${got}</td><td>${liq}</td></tr>`;
+  return `<tr data-key="${k}" class="${isTrip(t) ? '' : 'dim'}" style="--c:${c}"><td class="c rn">${i+1}</td><td>${esc(fmtDay(t.date))}${tkTag(t)}<small>${esc(t.tripId || '')}</small></td><td class="tk"><b>${t.truckNo ? tLink(t.truckNo) : '—'}</b></td><td>${plLink(t.plateNo)}</td><td>${esc(t.customer || '—')}</td><td>${esc(t.destination || '—')}</td><td>${esc(shipNoOf(t))}</td><td>${esc(dttrOf(t))}</td><td>${pLink(t.driver)}</td><td>${crewLinks([t.helper1, t.helper2], ', ')}</td><td><span class="pill" style="--c:${colorOf(stageOf(t))}">${esc(statusText(t))}</span></td><td>${pod ? podChip(pod) : '<span class="dim">Not at POD yet</span>'}</td><td style="white-space:pre-wrap">${esc(t.remarks || '')}</td><td style="white-space:pre-wrap">${esc(t.pod || '')}</td><td class="n">${r.budget ? pesoTxt(r.budget) : '—'}${ok && r.over ? `<small class="db-over">${pesoTxt(r.over)} over</small>` : ok && r.left && r.live.length ? `<small class="db-left">${pesoTxt(r.left)} not received</small>` : ''}</td><td>${got}</td><td>${liq}</td></tr>`;
 }
 function payTripsCsv(){
   const st = S.payroll, list = st.trReport || [];
   if(!list.length) return toast('Nothing to put in the report with these filters.', true);
   saveCsvFile(repFile('Payroll trips', `${st.from} to ${st.to}`, 'csv'),
-    ['Trip date','Trip ID','Truck','Plate','Customer','Destination','Shipment no.','DTTR','Driver','Helpers','Trip status','POD status','Budget','Budget received','Entries','Liquidation'],
-    list.map(r => [r.t.date, r.t.tripId, r.t.truckNo, r.t.plateNo, r.t.customer, r.t.destination, shipNoOf(r.t), dttrOf(r.t), r.t.driver, [r.t.helper1, r.t.helper2].filter(Boolean).join(', '), statusText(r.t), payPodSt(r.t) || 'Not at POD yet', r.budget, r.sent,
+    ['Trip date','Trip ID','Truck','Plate','Customer','Destination','Shipment no.','DTTR','Driver','Helpers','Trip status','POD status','Truck Plan remarks','POD remarks','Budget','Budget received','Entries','Liquidation'],
+    list.map(r => [r.t.date, r.t.tripId, r.t.truckNo, r.t.plateNo, r.t.customer, r.t.destination, shipNoOf(r.t), dttrOf(r.t), r.t.driver, [r.t.helper1, r.t.helper2].filter(Boolean).join(', '), statusText(r.t), payPodSt(r.t) || 'Not at POD yet', r.t.remarks || '', r.t.pod || '', r.budget, r.sent,
       r.live.map(e => `${e.entryNo} ${e.date} ${payName(e.payType)} ${e.amount} to ${e.paidTo}`).join('; '),
       r.live.map(e => { const l = liqOf(e); return `${e.entryNo}: ${!l ? 'not liquidated' : l.status==='LIQUIDATED' ? 'liquidated' : l.status==='OWES' ? 'owes ' + l.balance : 'to give back ' + (-l.balance)}`; }).join('; ')]));
 }
