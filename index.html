@@ -4860,7 +4860,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.09, APP_VERSION_DATE = '2026-12-03';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.1, APP_VERSION_DATE = '2026-12-04';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4891,6 +4891,9 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-04 "AWA 7285 december 4, 2026 trip not showing on truckplan generate report"
+  {v:15.1, d:'2026-12-04', items:[
+    'Truck Plan Generate report: a truck with a finished leg and a next leg on the same day now shows the next leg (the one still running), not "No open trip". Same fix on the Truck Plan account cards.']},
   // MANU 2026-12-03 "in payroll view add the remarks from truckplan and remarks from POD"
   {v:15.09, d:'2026-12-03', items:[
     'Payroll All trips: new columns Truck Plan remarks and POD remarks after POD status (view only). Both are in the Trips report (CSV), and Search finds them (Search in > Remarks).']},
@@ -7097,6 +7100,11 @@ function loadDispatcher(){
  */
 function rowNewer(p, q){
   if(p.date !== q.date) return p.date > q.date;
+  // same date: a trip still running beats a finished one (MANU 2026-12-04, truck 15 AWA-7285: the next leg Zencare to Canlubang
+  // was loaded at 11:07 while the leg before it was still unloading at Zencare until 11:15, so "latest time" picked the finished leg)
+  const live = t => isTrip(t) && !DONE_ST.includes(stageOf(t)), done = t => DONE_ST.includes(stageOf(t));
+  if(live(p) && done(q)) return true;
+  if(done(p) && live(q)) return false;
   const a = lastTime(p), b = lastTime(q);
   if(a && b && a.v !== b.v) return a.v > b.v;
   const rn = t => t._pending || !Number(t.row) ? Infinity : Number(t.row);   // not saved yet: the newest
