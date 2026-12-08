@@ -2555,7 +2555,7 @@ input.onleave{border-color:#F87171!important;background:#FEF2F2!important}
       <button class="icon-btn obbtn" id="obBtn" type="button" hidden></button>
       <button class="icon-btn srbtn" id="srchBtn" type="button" title="Search trips, trucks and people (/)" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <button class="icon-btn bellbtn" id="lwBtn" type="button" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6z" fill="currentColor"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b id="lwN" class="bell-n" hidden>0</b></button>
-      <button class="icon-btn askbtn" id="askBtn" type="button" hidden title="Ask a question about the app's data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.2 5.2 1.9-5.2 1.9L12 16.7l-1.9-5.2-5.2-1.9 5.2-1.9z" fill="currentColor"/><path d="M18.5 14.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor" opacity=".7"/></svg>Ask AI</button>
+      <button class="icon-btn askbtn" id="askBtn" type="button" hidden title="Ask a question about the app's data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.2 5.2 1.9-5.2 1.9L12 16.7l-1.9-5.2-5.2-1.9 5.2-1.9z" fill="currentColor"/><path d="M18.5 14.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor" opacity=".7"/></svg>Ask JMTI</button>
       <button class="icon-btn setbtn" id="setBtn" type="button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></button>
       <!-- Password and Sign out live in Settings (gear) since 2026-11-06; kept here hidden because other code clicks them -->
       <button class="icon-btn" id="pwChangeBtn" type="button" hidden>Password</button>
@@ -2858,7 +2858,7 @@ input.onleave{border-color:#F87171!important;background:#FEF2F2!important}
       <label class="f">To<input type="date" id="podTo"></label>
       <label class="f">Account<select id="podAcct"><option value="">All accounts</option></select></label>
       <label class="f">Customer<select id="podCust"><option value="">All customers</option></select></label>
-      <label class="f grow find-row">Find<input id="podFind" placeholder="Truck, plate, shipment, customer"></label>
+      <label class="f grow find-row">Find<input id="podFind" placeholder="Truck, plate, shipment, customer, driver, helper"></label>
       <button class="btn alt" type="button" id="podReport">Generate report</button>
       <button class="btn alt" type="button" id="podCsv">Download CSV</button>
       <button class="btn alt" type="button" id="podLateBtn" title="Completed trips still waiting for documents">Late documents</button>
@@ -3335,7 +3335,7 @@ input.onleave{border-color:#F87171!important;background:#FEF2F2!important}
   <a class="vb" id="vbBtn" data-soc="viber" target="_top" rel="noopener" hidden aria-label="Viber" title="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 4 5.6 4 10.2c0 2.6 1 4.5 2.7 5.6V20l3-2.2c.7.1 1.5.2 2.3.2 5 0 8-2.6 8-7.8S17 3 12 3z" fill="#fff"/><path d="M9.3 7.6c.3-.2.7-.2.9.1l.9 1.3c.2.3.1.7-.1.9l-.5.4c.3.8 1.1 1.7 2 2.1l.4-.5c.2-.3.6-.3.9-.1l1.3.9c.3.2.4.6.1.9l-.5.6c-.4.5-1.1.6-1.7.4-2-.8-3.6-2.4-4.3-4.4-.2-.6 0-1.2.4-1.6z" fill="#7360F2"/></svg></a>
   <a class="ms" id="msBtn" data-soc="messenger" target="_blank" rel="noopener" hidden aria-label="Messenger" title="Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3.5 6.6 3.5 11.2c0 2.5 1.1 4.6 2.9 6.1V21l3.1-1.7c.8.2 1.6.3 2.5.3 5 0 8.5-3.6 8.5-8.3S17 3 12 3z" fill="#fff"/><path d="M6.8 13.9l3-4.7 2.6 2 2.9-2-3 4.7-2.6-2z" fill="#3B6BFF"/></svg></a>
 </div>
-<aside class="askbox" id="askBox" hidden aria-label="Ask AI"><div class="chd-head"><b>Ask AI<small>Answers only from this app's data, what your role can see</small></b><button type="button" id="askNew" class="ask-new" title="Start over">New</button><button type="button" id="askHide" title="Close" aria-label="Close">✕</button></div><div class="ask-body" id="askBody"></div><form class="ask-foot" id="askForm"><textarea id="askQ" rows="2" maxlength="1500" placeholder="Ask about trips, trucks, people…" aria-label="Your question"></textarea><button type="submit" id="askSend" class="btn">Ask</button></form></aside>
+<aside class="askbox" id="askBox" hidden aria-label="Ask JMTI"><div class="chd-head"><b>Ask JMTI<small>Answers only from this app's data, what your role can see</small></b><button type="button" id="askNew" class="ask-new" title="Start over">New</button><button type="button" id="askHide" title="Close" aria-label="Close">✕</button></div><div class="ask-body" id="askBody"></div><form class="ask-foot" id="askForm"><textarea id="askQ" rows="2" maxlength="1500" placeholder="Ask about trips, trucks, people…" aria-label="Your question"></textarea><button type="submit" id="askSend" class="btn">Ask</button></form></aside>
 <aside class="chdock" id="chatDock" hidden aria-label="Chat"><div class="chd-body" id="chdBody"></div><div class="chd-foot" id="chdFoot"></div></aside>
 <div class="pop" id="pop" hidden>
   <div class="popbox" role="dialog" aria-modal="true" aria-labelledby="popTitle">
@@ -4108,7 +4108,7 @@ function askReset(){ ASK.list = []; ASK.busy = false; if($('askBody')) renderAsk
 function renderAsk(){
   const b = $('askBody');
   if(!ASK.list.length){
-    b.innerHTML = `<div class="ask-hint">Ask about trips, trucks, drivers and helpers, POD, billing and the other data in the app. Answers come only from the app's data and what your role can see. Ask AI can't change anything.</div>`
+    b.innerHTML = `<div class="ask-hint">Ask about trips, trucks, drivers and helpers, POD, billing and the other data in the app. Answers come only from the app's data and what your role can see. Ask JMTI can't change anything.</div>`
       + `<div class="ask-sugs">${ASK_SUGS.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`;
     return;
   }
@@ -4860,7 +4860,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.1, APP_VERSION_DATE = '2026-12-04';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.15, APP_VERSION_DATE = '2026-12-08';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4891,6 +4891,22 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-08 "in dashboard, do not show here clients without trips"
+  {v:15.15, d:'2026-12-08', items:[
+    'Dashboard Account summary: a client with no trips in the dates shown is left out of the table, chart and legend, so only clients with trips get columns. Not counted in an account shows only when it has trips too. The All trips totals are the same as before.']},
+  // MANU 2026-12-08 "for the payroll view, add the distance column"
+  {v:15.14, d:'2026-12-08', items:[
+    'Payroll All trips: new Distance (km) column after DTTR, the same km the POD and Billing tabs show (the route km from the client list, or the KMS typed on the trip). It is in the CSV report too.']},
+  // MANU 2026-12-08 "for the POD, add helper on the search bar filter"
+  {v:15.13, d:'2026-12-08', items:[
+    'POD: the Search in picker before the Find box has a new Helper choice. Pick Helper and type a name to see only the trips where that person is helper 1 or helper 2.']},
+  // MANU 2026-12-08 "for the generate RDD, add the shipment # and DTTR columns"
+  {v:15.12, d:'2026-12-08', items:[
+    'Generate RDD (PDF) and Generate RDD (CSV, payroll) now have a Shipment number column and a separate DTTR column, filled from the Shipment no. and DTTR boxes of each trip.']},
+  // MANU 2026-12-04 "change name of Ask AI to Ask JMTI"
+  {v:15.11, d:'2026-12-04', items:[
+    'Ask AI is now called Ask JMTI (the button in the top bar and its question box).',
+    'Ask JMTI answers faster: it starts with the quickest Google model and lets it think less, and a quick "busy" from Google is tried once more before moving to another model.']},
   // MANU 2026-12-04 "AWA 7285 december 4, 2026 trip not showing on truckplan generate report"
   {v:15.1, d:'2026-12-04', items:[
     'Truck Plan Generate report: a truck with a finished leg and a next leg on the same day now shows the next leg (the one still running), not "No open trip". Same fix on the Truck Plan account cards.']},
@@ -5943,20 +5959,22 @@ function sumPeriods(){
 }
 function renderSummary(){
   if(!['dashboard','trips'].includes(S.tab) || !S.sum) return;
-  const s = S.sum, v = S.sumView, accs = s.accounts, P = sumPeriods();
+  const s = S.sum, v = S.sumView, P = sumPeriods();
+  // MANU 2026-12-08 (15.1.5): hide a client with no trips in the dates shown (totals unchanged, All trips still counts everything)
+  const accs = s.accounts.filter(a => P.some(p => p.acc[a] && p.acc[a].trips > 0));
   const full = P.filter(p => v==='day' ? !p.off : !p.part);
   $('sumNote').textContent = (v==='week' ? 'Saturday to Friday' : v==='day' ? 'past 7 days' : 'January to now') + (s.today && s.today !== TODAY() ? ` · saved ${fmtDay(s.today)}, no signal` : '');
-  $('sumLegend').innerHTML = accs.map((a,i) => `<span><i style="background:${accColor(i)}"></i>${esc(titleCase(a))}</span>`).join('');
+  $('sumLegend').innerHTML = accs.map((a,i) => `<span><i style="background:${accColor(i, a)}"></i>${esc(titleCase(a))}</span>`).join('');
   const max = Math.max(1, ...P.map(p => accs.reduce((x,a) => x + p.acc[a].trips, 0)));
   $('sumChart').innerHTML = P.map(p => {
     const tot = accs.reduce((x,a) => x + p.acc[a].trips, 0);
-    return `<div class="c ${p.part && v!=='day' ? 'part' : ''}" title="${esc(p.label)}: ${accs.map(a => titleCase(a) + ' ' + fmtN(p.acc[a].trips)).join(', ')}"><span class="t">${fmtN(tot)}</span><span class="stack" style="height:${tot/max*140}px">${accs.map((a,i) => p.acc[a].trips > 0 ? `<i style="height:${p.acc[a].trips/tot*100}%;background:${accColor(i)}"></i>` : '').join('')}</span><span class="l">${esc(p.short)}${p.part && v!=='day' ? '<br>so far' : ''}</span></div>`;
+    return `<div class="c ${p.part && v!=='day' ? 'part' : ''}" title="${esc(p.label)}: ${accs.map(a => titleCase(a) + ' ' + fmtN(p.acc[a].trips)).join(', ')}"><span class="t">${fmtN(tot)}</span><span class="stack" style="height:${tot/max*140}px">${accs.map((a,i) => p.acc[a].trips > 0 ? `<i style="height:${p.acc[a].trips/tot*100}%;background:${accColor(i, a)}"></i>` : '').join('')}</span><span class="l">${esc(p.short)}${p.part && v!=='day' ? '<br>so far' : ''}</span></div>`;
   }).join('');
   const sumOf = (list, f) => list.reduce((x,p) => x + (f(p)||0), 0);
   const avgOf = (list, f) => list.length ? sumOf(list, f) / list.length : null;
   const pct = (a,b) => b ? Math.round((a-b)/b*100) : null;
   const chg = n => n===null ? '' : `<span class="${n>=0?'up':'down'}">${n>=0?'▲':'▼'} ${Math.abs(n)}%</span>`;
-  const hdrAcc = (span) => accs.map((a,i) => `<th colspan="${span}" class="acc" style="--c:${accColor(i)}">${esc(titleCase(a))}</th>`).join('');
+  const hdrAcc = (span) => accs.map((a,i) => `<th colspan="${span}" class="acc" style="--c:${accColor(i, a)}">${esc(titleCase(a))}</th>`).join('');
   if(S.sumMeasure==='trips'){
     const cell = (p,a) => { const x = p.acc[a], pt = x.perTruck !== undefined ? x.perTruck : (x.trucks ? x.trips/x.trucks : null); return `<td class="num">${fmtN(x.trips)}</td><td class="num">${fmt1(x.trucks)}</td><td class="num dim">${pt !== null && pt !== undefined ? fmt1(pt) : '—'}</td>`; };
     const perDay = perWorkDay;
@@ -5985,7 +6003,7 @@ function renderSummary(){
     const LN = {srcWait:'Waiting at source', srcAfter:'Loading end → out', dstWait:'Waiting at destination', dstAfter:'Unloading end → out'};
     const wavg = (f, n) => { const xs = full.filter(p => f(p) !== null && n(p) > 0); const w = sumOf(xs, n); return w ? sumOf(xs, p => f(p) * n(p)) / w : null; };
     const head = `<thead><tr><th rowspan="2">${v==='week'?'Week':v==='day'?'Day':'Month'}</th><th colspan="${accs.length}">Average waiting per trip</th><th colspan="4">Average per trip, all accounts</th><th colspan="3">All trips</th></tr>
-      <tr>${accs.map((a,i) => `<th class="num acc" style="box-shadow:inset 0 3px 0 ${accColor(i)}">${esc(titleCase(a))}</th>`).join('')}${L.map(k => `<th class="num">${LN[k]}</th>`).join('')}<th class="num">Per trip</th><th class="num">Total hours</th><th class="num">Trips with times</th></tr></thead>`;
+      <tr>${accs.map((a,i) => `<th class="num acc" style="box-shadow:inset 0 3px 0 ${accColor(i, a)}">${esc(titleCase(a))}</th>`).join('')}${L.map(k => `<th class="num">${LN[k]}</th>`).join('')}<th class="num">Per trip</th><th class="num">Total hours</th><th class="num">Trips with times</th></tr></thead>`;
     const rows = P.map(p => `<tr class="${p.part && v!=='day' ? 'part' : ''}${p.off ? ' off' : ''}"><td>${esc(p.label)}${p.off ? ` <small class="offtag">${esc(p.off)}</small>` : ''}</td>${accs.map(a => `<td class="num">${fmtH(p.acc[a].loss)}</td>`).join('')}${L.map(k => `<td class="num dim">${fmtH(p.loss[k])}</td>`).join('')}<td class="num"><b>${fmtH(p.loss.trip)}</b></td><td class="num">${fmt1(p.loss.totalHours)}</td><td class="num dim">${p.loss.measured} of ${p.total}</td></tr>`).join('');
     const avgRow = full.length ? `<tr class="avg"><td>Average</td>${accs.map(a => `<td class="num">${fmtH(wavg(p => p.acc[a].loss, p => p.acc[a].trips))}</td>`).join('')}${L.map(k => `<td class="num">${fmtH(wavg(p => p.loss[k], p => p.loss.measured))}</td>`).join('')}<td class="num">${fmtH(wavg(p => p.loss.trip, p => p.loss.measured))}</td><td class="num">${fmt1(avgOf(full, p => p.loss.totalHours))}</td><td></td></tr>` : '';
     $('sumTbl').innerHTML = head + `<tbody>${rows}${avgRow}</tbody>`;
@@ -8274,13 +8292,13 @@ function loadPod(){
   return withTrips(f, t, list => { if($('podFrom').value!==f || $('podTo').value!==t) return; S.podTrips = list; renderPod(); }, $('podList'));
 }
 // Find "Search in" picker before each Find box (MANU 2026-11-11): Everything (as before) or one field, e.g. Truck no. 15 finds truck 15 only
-const FIND_BY_NAMES = {all:'Everything', truck:'Truck no.', plate:'Plate no.', crew:'Driver or helper', driver:'Driver', customer:'Customer', client:'Client',
+const FIND_BY_NAMES = {all:'Everything', truck:'Truck no.', plate:'Plate no.', crew:'Driver or helper', driver:'Driver', helper:'Helper', customer:'Customer', client:'Client',
   source:'Source', destination:'Destination', shipment:'Shipment no.', dttr:'DTTR', status:'Status', invoice:'Invoice no.', trip:'Trip ID', entry:'Entry, paid to, txn no.',
   remarks:'Remarks', make:'Make or model', address:'Address', name:'Name', id:'ID', username:'Username', role:'Role'};
 const FIND_BY_TIPS = {truck:'Truck no., e.g. 15 or 12, 15', plate:'Plate no., e.g. ABC 1234', shipment:'Shipment no.', dttr:'DTTR', trip:'Trip ID', invoice:'Invoice no.'};
 const FIND_BY = {
   xFind:['truck','plate','crew','customer','source','destination','shipment','dttr','status'],
-  podFind:['truck','plate','driver','customer','source','destination','shipment','dttr'],
+  podFind:['truck','plate','driver','helper','customer','source','destination','shipment','dttr'],
   billFind:['truck','plate','customer','source','destination','shipment','dttr','invoice'],
   pFind:['truck','plate','crew','customer','destination'],
   aFind:['truck','plate','crew'],
@@ -8338,7 +8356,7 @@ function renderPodNow(){
   const acc = fillAcctSelect($('podAcct'));
   const inAcc = done.filter(t => tripInAcct(t, acc));
   const cust = fillCustFilter($('podCust'), inAcc);
-  const shown = inAcc.filter(t => (!cust || t.customer===cust) && findHit('podFind', q, {truck:t.truckNo, plate:t.plateNo, driver:t.driver, customer:t.customer, source:t.source, destination:t.destination, shipment:shipNoOf(t), dttr:dttrOf(t)}, [t.truckNo,t.plateNo,t.customer,t.destination,t.shipmentNo,t.driver]));
+  const shown = inAcc.filter(t => (!cust || t.customer===cust) && findHit('podFind', q, {truck:t.truckNo, plate:t.plateNo, driver:t.driver, helper:[t.helper1,t.helper2], customer:t.customer, source:t.source, destination:t.destination, shipment:shipNoOf(t), dttr:dttrOf(t)}, [t.truckNo,t.plateNo,t.customer,t.destination,t.shipmentNo,t.driver]));
   const base = shown.filter(t => !podSent(t));   // ENDORSED TO BILLING trips have moved to Billing and leave POD (MANU)
   const POD_F = {tocheck: () => true, pending: t => podSt(t)==='PENDING', waitdocs: t => podSt(t)==='WAITING DOCS', recvdocs: t => podSt(t)==='RECEIVED DOCUMENTS', tukod: t => podSt(t)==='TUKOD'};
   const sent = shown.filter(podSent);   // Endorsed to Billing chip: trips already sent to billing stay viewable in POD (MANU 2026-10-08)
@@ -11682,8 +11700,8 @@ function pdfFromJpegs(pages){
  * Helvetica, the PDF font with the same letter widths; the title's Arial Black prints as Helvetica Bold (phones have no Arial Black).
  * Rows: CANLUBANG, SAN FERNANDO, OTHER ACCOUNTS (the trip's account, as Truck Plan counts it), trips in the order they were typed. A truck's
  * Coca Cola to Coca Cola legs that follow on from each other (next source = last destination) share one NO., as in the workbook. */
-const RDD_COLS = [122, 111, 167, 415, 397, 212, 201, 222, 222, 222, 129, 189];
-const RDD_HEAD = ['NO.', 'TRUCK NO', 'PLATE NUMBER', 'CUSTOMER', 'DESTINATION', 'SHIPMENT NUMBER', 'STATUS', 'DRIVER', 'HELPER', 'HELPER', 'MANO', 'REMARKS'];
+const RDD_COLS = [122, 111, 167, 415, 397, 212, 212, 201, 222, 222, 222, 129, 189];   // DTTR column after SHIPMENT NUMBER (MANU 2026-12-08)
+const RDD_HEAD = ['NO.', 'TRUCK NO', 'PLATE NUMBER', 'CUSTOMER', 'DESTINATION', 'SHIPMENT NUMBER', 'DTTR', 'STATUS', 'DRIVER', 'HELPER', 'HELPER', 'MANO', 'REMARKS'];
 const RDD_H = {title: 72.75, head: 88.5, sec: 55.5, row: 117.75, gap: 55.5, sign: 32.1};
 const RDD_FW = {   // Helvetica and Helvetica-Bold widths (1/1000 em) of WinAnsi codes 32..255
   R: '278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500',
@@ -11771,15 +11789,15 @@ function rddPdf(day, secs, preparedBy){
   const bands = [];
   // title (A1:L1 merged, bottom line) and the yellow header
   bands.push({h: RDD_H.title + RDD_H.head, cells: [
-    cell(0, 11, 0, RDD_H.title, rddTitle(day), {size: 48, bold: true, fill: '', box: false, under: true}),
+    cell(0, RDD_COLS.length - 1, 0, RDD_H.title, rddTitle(day), {size: 48, bold: true, fill: '', box: false, under: true}),
     ...RDD_HEAD.map((t, i) => cell(i, i, RDD_H.title, RDD_H.head, t, {bold: true, fill: 'FFFF00'}))
   ]});
-  const tripRow = (y, t) => [t.truckNo, t.plateNo, t.customer, t.destination, t.shipmentNo, statusText(t), t.driver, t.helper1, t.helper2, rddMano(t), t.remarks]
+  const tripRow = (y, t) => [t.truckNo, t.plateNo, t.customer, t.destination, shipNoOf(t), dttrOf(t), statusText(t), t.driver, t.helper1, t.helper2, rddMano(t), t.remarks]
     .map((v, i) => cell(i + 1, i + 1, y, RDD_H.row, String(v ?? '').trim()));
   const groupCells = (y0, g, no) => [cell(0, 0, y0, RDD_H.row * g.length, String(no)), ...g.flatMap((t, i) => tripRow(y0 + i * RDD_H.row, t))];
   secs.forEach(s => {
     s.groups.forEach((g, gi) => {
-      const head = gi === 0 ? [cell(0, 2, 0, RDD_H.sec, s.name, {bold: true, fill: '9FC5E8'}), ...[3,4,5,6,7,8,9,10,11].map(i => cell(i, i, 0, RDD_H.sec, '', {fill: '9FC5E8'}))] : [];
+      const head = gi === 0 ? [cell(0, 2, 0, RDD_H.sec, s.name, {bold: true, fill: '9FC5E8'}), ...RDD_COLS.slice(3).map((_, j) => cell(j + 3, j + 3, 0, RDD_H.sec, '', {fill: '9FC5E8'}))] : [];
       const top = head.length ? RDD_H.sec : 0;
       bands.push({h: top + RDD_H.row * g.length, cells: head.concat(groupCells(top, g, gi + 1))});
     });
@@ -11787,10 +11805,10 @@ function rddPdf(day, secs, preparedBy){
   // sign-off (blank row, then PREPARED BY / RECEIVED with their lines; bold Arial 24, set at the bottom of the cell)
   const so = RDD_H.gap, sh = RDD_H.sign, sg = {size: 24, bold: true, fill: '', box: false, align: 'left', valign: 'bottom'};
   bands.push({h: so + sh * 4, cells: [
-    cell(3, 3, so, sh, 'PREPARED BY:', sg), cell(4, 4, so, sh, '', {...sg, under: true}), cell(6, 6, so, sh, 'RECEIVED', sg),
+    cell(3, 3, so, sh, 'PREPARED BY:', sg), cell(4, 4, so, sh, '', {...sg, under: true}), cell(7, 7, so, sh, 'RECEIVED', sg),
     cell(4, 4, so + sh, sh, String(preparedBy || '').toUpperCase(), {...sg, align: 'center'}),
-    cell(6, 6, so + sh, sh, 'POD', sg), cell(6, 6, so + sh * 2, sh, 'BILLING', sg), cell(6, 6, so + sh * 3, sh, 'PAYROLL', sg),
-    ...[0, 1, 2, 3].map(i => cell(7, 8, so + sh * i, sh, '', {...sg, under: true}))   // sign lines under H:I of each row, as in the sheet
+    cell(7, 7, so + sh, sh, 'POD', sg), cell(7, 7, so + sh * 2, sh, 'BILLING', sg), cell(7, 7, so + sh * 3, sh, 'PAYROLL', sg),
+    ...[0, 1, 2, 3].map(i => cell(8, 9, so + sh * i, sh, '', {...sg, under: true}))   // sign lines under the two cells after RECEIVED (H:I of each row, as in the sheet
   ]});
   // pages
   const room = (PH - MT - MB) / k, pages = [];
@@ -11862,13 +11880,13 @@ function openRdd(){
  *  NO. as the RDD PDF, for a From–To range (one payroll week), as a CSV that opens in Excel. One row per trip leg, plus trip type,
  *  trip count (T1 Coca Cola → Coca Cola 0.5, TUKOD 0.5, else 1), km and MANO pesos so payroll can total per driver/helper. */
 const rddCount = t => (cokeToCoke(t) ? 0.5 : 1) * tkH(t);
-const RDD_CSV_HEAD = ['DATE', 'ACCOUNT', 'NO.', 'TRIP ID', 'TRUCK NO', 'PLATE NUMBER', 'CUSTOMER', 'DESTINATION', 'SHIPMENT NUMBER', 'STATUS', 'TRIP TYPE', 'TRIP COUNT', 'KM', 'DRIVER', 'HELPER', 'HELPER 2', 'MANO', 'REMARKS'];
+const RDD_CSV_HEAD = ['DATE', 'ACCOUNT', 'NO.', 'TRIP ID', 'TRUCK NO', 'PLATE NUMBER', 'CUSTOMER', 'DESTINATION', 'SHIPMENT NUMBER', 'DTTR', 'STATUS', 'TRIP TYPE', 'TRIP COUNT', 'KM', 'DRIVER', 'HELPER', 'HELPER 2', 'MANO', 'REMARKS'];
 function rddCsvRows(trips, from, to, pick){
   const rows = [];
   const days = []; for(let d = from; d <= to && days.length < 400; d = addDays(d, 1)) days.push(d);
   days.forEach(day => rddSections(trips, day, pick).forEach(sec => sec.groups.forEach((g, gi) => g.forEach(t => {
     const km = numOf(tripKm(t)), mano = Number(String(t.manoAmt ?? '').replace(/[^0-9.]/g, ''));
-    rows.push([day, titleCase(sec.name), gi + 1, t.tripId, t.truckNo, t.plateNo, t.customer, t.destination, t.shipmentNo, statusText(t),
+    rows.push([day, titleCase(sec.name), gi + 1, t.tripId, t.truckNo, t.plateNo, t.customer, t.destination, shipNoOf(t), dttrOf(t), statusText(t),
       tripType(t), rddCount(t), km > 0 ? km : '', t.driver, t.helper1, t.helper2, mano > 0 ? mano : '', t.remarks].map(v => String(v ?? '').trim()));
   }))));
   return rows;
@@ -11896,7 +11914,7 @@ function openRddCsv(from){   // from 'payroll': the Payroll tab's From–To and 
       const [fy, fm, fd] = from.split('-'), [ty, tm, td] = to.split('-');
       const name = (`RDD payroll ${fm}-${fd}-${fy}` + (from === to ? '' : ` to ${tm}-${td}-${ty}`) + (pick !== '' ? ' ' + accName : '') + '.csv').replace(/[\\/:*?"<>|]/g, '-');
       const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
-      const cnt = rows.reduce((a, r) => a + Number(r[11] || 0), 0);
+      const cnt = rows.reduce((a, r) => a + Number(r[RDD_CSV_HEAD.indexOf('TRIP COUNT')] || 0), 0);
       $('rdcNote').textContent = `${span}: ${rows.length} row${rows.length === 1 ? '' : 's'}, ${fmtN(cnt)} trip${cnt === 1 ? '' : 's'} counted.`;
       if(repSave(name, url)) toast('Saved ' + name); else toast('The file could not be saved on this device.', true);
       setTimeout(() => URL.revokeObjectURL(url), 10 * 60000);
@@ -16810,7 +16828,7 @@ function payTripsRender(){
     <div class="payroll-tools"><div class="chips" id="ptPodChips"></div></div>
     <div class="payroll-tools"><div class="chips" id="ptChips"></div></div>
     <p class="hint-line">Every trip in these dates, cancelled ones too, oldest first, like the POD tab. POD status shows once the trip is Completed or TUKOD. ${edit ? 'Use + Budget received to record the trip budget the crew got, and Liquidate when they hand in the receipts and change. ' : ''}Budgets are the same records as Disbursement and Accounting.</p>
-    ${list.length ? `<div class="xl-wrap"><table class="xl" id="ptTbl"><thead><tr><th class="c">#</th><th>Trip date</th><th>Truck</th><th>Plate</th><th>Customer</th><th>Destination</th><th>SHIPMENT NO.</th><th>DTTR</th><th>Driver</th><th>Helpers</th><th>Trip status</th><th>POD status</th><th>Truck Plan remarks</th><th>POD remarks</th><th class="n">Budget</th><th>Budget received</th><th>Liquidation</th></tr></thead><tbody>${list.map((r, i) => payTripRow(r, ok, edit, i, stripe(r.t))).join('')}</tbody></table></div>`
+    ${list.length ? `<div class="xl-wrap"><table class="xl" id="ptTbl"><thead><tr><th class="c">#</th><th>Trip date</th><th>Truck</th><th>Plate</th><th>Customer</th><th>Destination</th><th>SHIPMENT NO.</th><th>DTTR</th><th class="n">Distance (km)</th><th>Driver</th><th>Helpers</th><th>Trip status</th><th>POD status</th><th>Truck Plan remarks</th><th>POD remarks</th><th class="n">Budget</th><th>Budget received</th><th>Liquidation</th></tr></thead><tbody>${list.map((r, i) => payTripRow(r, ok, edit, i, stripe(r.t))).join('')}</tbody></table></div>`
       : `<div class="empty">${rows.length ? 'Nothing here. Pick All.' : 'No trips in these dates.'}</div>`}`;
   counterChips($('ptPodChips'), PT_POD.map(([k, l]) => [k, l, rows.filter(r => ptPodOk(r, k)).length]), tr.pod, f => { tr.pod = f; payTripsRender(); });
   counterChips($('ptChips'), [['all','All budgets'],['budget','With a budget'],['none','No budget received'],['notliq','Not liquidated'],['liq','Liquidated']].map(([k, l]) => [k, l, podRows.filter(F[k]).length]), tr.filter, f => { tr.filter = f; payTripsRender(); });
@@ -16831,14 +16849,14 @@ function payTripRow(r, ok, edit, i, c){
     || '<span class="dim">None yet</span>') + (edit && ok ? `<div><button class="btn alt" type="button" data-act="add" data-key="${k}">+ Budget received</button></div>` : '');
   const liq = !ok ? '…' : r.live.length ? r.live.map(e => `<div class="pt-ent">${liqTag(e)}${edit ? ` <button class="icon-btn" type="button" data-act="liq" data-key="${k}" data-en="${esc(e.entryNo)}">${liqOf(e) ? 'Change' : 'Liquidate'}</button>` : ''}</div>`).join('') : '<span class="dim">—</span>';
   const pod = payPodSt(t);
-  return `<tr data-key="${k}" class="${isTrip(t) ? '' : 'dim'}" style="--c:${c}"><td class="c rn">${i+1}</td><td>${esc(fmtDay(t.date))}${tkTag(t)}<small>${esc(t.tripId || '')}</small></td><td class="tk"><b>${t.truckNo ? tLink(t.truckNo) : '—'}</b></td><td>${plLink(t.plateNo)}</td><td>${esc(t.customer || '—')}</td><td>${esc(t.destination || '—')}</td><td>${esc(shipNoOf(t))}</td><td>${esc(dttrOf(t))}</td><td>${pLink(t.driver)}</td><td>${crewLinks([t.helper1, t.helper2], ', ')}</td><td><span class="pill" style="--c:${colorOf(stageOf(t))}">${esc(statusText(t))}</span></td><td>${pod ? podChip(pod) : '<span class="dim">Not at POD yet</span>'}</td><td style="white-space:pre-wrap">${esc(t.remarks || '')}</td><td style="white-space:pre-wrap">${esc(t.pod || '')}</td><td class="n">${r.budget ? pesoTxt(r.budget) : '—'}${ok && r.over ? `<small class="db-over">${pesoTxt(r.over)} over</small>` : ok && r.left && r.live.length ? `<small class="db-left">${pesoTxt(r.left)} not received</small>` : ''}</td><td>${got}</td><td>${liq}</td></tr>`;
+  return `<tr data-key="${k}" class="${isTrip(t) ? '' : 'dim'}" style="--c:${c}"><td class="c rn">${i+1}</td><td>${esc(fmtDay(t.date))}${tkTag(t)}<small>${esc(t.tripId || '')}</small></td><td class="tk"><b>${t.truckNo ? tLink(t.truckNo) : '—'}</b></td><td>${plLink(t.plateNo)}</td><td>${esc(t.customer || '—')}</td><td>${esc(t.destination || '—')}</td><td>${esc(shipNoOf(t))}</td><td>${esc(dttrOf(t))}</td><td class="n">${esc(tripKm(t)) || '—'}</td><td>${pLink(t.driver)}</td><td>${crewLinks([t.helper1, t.helper2], ', ')}</td><td><span class="pill" style="--c:${colorOf(stageOf(t))}">${esc(statusText(t))}</span></td><td>${pod ? podChip(pod) : '<span class="dim">Not at POD yet</span>'}</td><td style="white-space:pre-wrap">${esc(t.remarks || '')}</td><td style="white-space:pre-wrap">${esc(t.pod || '')}</td><td class="n">${r.budget ? pesoTxt(r.budget) : '—'}${ok && r.over ? `<small class="db-over">${pesoTxt(r.over)} over</small>` : ok && r.left && r.live.length ? `<small class="db-left">${pesoTxt(r.left)} not received</small>` : ''}</td><td>${got}</td><td>${liq}</td></tr>`;
 }
 function payTripsCsv(){
   const st = S.payroll, list = st.trReport || [];
   if(!list.length) return toast('Nothing to put in the report with these filters.', true);
   saveCsvFile(repFile('Payroll trips', `${st.from} to ${st.to}`, 'csv'),
-    ['Trip date','Trip ID','Truck','Plate','Customer','Destination','Shipment no.','DTTR','Driver','Helpers','Trip status','POD status','Truck Plan remarks','POD remarks','Budget','Budget received','Entries','Liquidation'],
-    list.map(r => [r.t.date, r.t.tripId, r.t.truckNo, r.t.plateNo, r.t.customer, r.t.destination, shipNoOf(r.t), dttrOf(r.t), r.t.driver, [r.t.helper1, r.t.helper2].filter(Boolean).join(', '), statusText(r.t), payPodSt(r.t) || 'Not at POD yet', r.t.remarks || '', r.t.pod || '', r.budget, r.sent,
+    ['Trip date','Trip ID','Truck','Plate','Customer','Destination','Shipment no.','DTTR','Distance (km)','Driver','Helpers','Trip status','POD status','Truck Plan remarks','POD remarks','Budget','Budget received','Entries','Liquidation'],
+    list.map(r => [r.t.date, r.t.tripId, r.t.truckNo, r.t.plateNo, r.t.customer, r.t.destination, shipNoOf(r.t), dttrOf(r.t), tripKm(r.t), r.t.driver, [r.t.helper1, r.t.helper2].filter(Boolean).join(', '), statusText(r.t), payPodSt(r.t) || 'Not at POD yet', r.t.remarks || '', r.t.pod || '', r.budget, r.sent,
       r.live.map(e => `${e.entryNo} ${e.date} ${payName(e.payType)} ${e.amount} to ${e.paidTo}`).join('; '),
       r.live.map(e => { const l = liqOf(e); return `${e.entryNo}: ${!l ? 'not liquidated' : l.status==='LIQUIDATED' ? 'liquidated' : l.status==='OWES' ? 'owes ' + l.balance : 'to give back ' + (-l.balance)}`; }).join('; ')]));
 }
