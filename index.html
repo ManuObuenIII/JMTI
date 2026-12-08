@@ -4860,7 +4860,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.15, APP_VERSION_DATE = '2026-12-08';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.16, APP_VERSION_DATE = '2026-12-08';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4891,6 +4891,10 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-08 "send to viber jpeg photos of the generate report for accounts coca cola canlubang, coca cola san fernando, century, trucks in garage every 2 hrs"
+  {v:15.16, d:'2026-12-08', items:[
+    'Viber channel: every 2 hours (12 AM, 2 AM, 4 AM … 10 PM) the Truck Plan report pictures are posted to the JMTI Viber channel: Coca Cola Canlubang, Coca Cola San Fernando, Century, and a new Trucks in garage picture. They go out at the hour itself (normally within a minute), drawn by an open JMTI page of someone who sees Truck Plan, so the app must be open on at least one phone or computer at those hours. A time with no open page is skipped, never sent late.',
+    'Admin: Settings › Viber channel has a switch for the report pictures, a tick box for each picture, and Send the pictures now.']},
   // MANU 2026-12-08 "in dashboard, do not show here clients without trips"
   {v:15.15, d:'2026-12-08', items:[
     'Dashboard Account summary: a client with no trips in the dates shown is left out of the table, chart and legend, so only clients with trips get columns. Not counted in an account shows only when it has trips too. The All trips totals are the same as before.']},
@@ -7540,7 +7544,7 @@ function repCanvas(title, subs, cols, rows, opt = {}){
   // header: logo, title, and who made it / as of when (MANU)
   const logo = $('logoMain'), LOGO_H = 64, LOGO_W = logo && logo.naturalHeight ? Math.round(logo.naturalWidth * LOGO_H / logo.naturalHeight) : 0;
   const TX = PAD + 4 + (LOGO_W ? LOGO_W + 20 + 18 : 0);
-  const who = S.me ? `Prepared by ${S.me.name || S.me.username}${S.me.role ? ' (' + titleCase(S.me.role) + ')' : ''}` : '';
+  const who = opt.who !== undefined ? opt.who : S.me ? `Prepared by ${S.me.name || S.me.username}${S.me.role ? ' (' + titleCase(S.me.role) + ')' : ''}` : '';   // opt.who: the 2-hour Viber pictures (15.1.6)
   const asOf = 'As of ' + repStamp();
   setF(true, 24); let tw = x.measureText(title).width;
   setF(false, 13); subs.forEach(t => { tw = Math.max(tw, x.measureText(t).width); });
@@ -7662,17 +7666,92 @@ function openTruckPlanReport(){
         $('repGo').disabled = false; $('repGo').textContent = 'Generate';
         const rows = truckPlanReportRows(acc, assign, trips);
         if(!rows.length) return toast('No trucks are assigned to this account.', true);
-        const cols = [{label:'Trip date', w:150}, {label:'Truck', w:70, bold:true}, {label:'Plate', w:110}, {label:'Customer', w:230},
-          {label:'Destination', w:260}, {label:'Status', w:160, pill:true}, {label:'Waiting for', w:200, wcolor:true}, {label:'Timelapse', w:110, wcolor:true}];
         const name = acc ? asgLabel(acc) : 'All accounts';
-        const chips = TP_GROUPS.map(g => ({label: g.label, n: rows.filter(r => r._grp===g.key).length, color: g.color}))
-          .concat([{label: 'Preloaded / dated ahead', n: rows.filter(r => r._ahead).length, color: '#7C3AED'}]);
-        repShow('Truck Plan report', repFile('Truck Plan', name, 'jpg'),
-          repCanvas(`${name} · latest status of trucks`, [`${rows.length} truck${rows.length===1?'':'s'} assigned · each truck's most recent trip`], cols, truckPlanLayout(rows, acc),
-            {chips, foot: `${rows.length} truck${rows.length===1?'':'s'}`}));
+        repShow('Truck Plan report', repFile('Truck Plan', name, 'jpg'), tpRepCanvas(acc, name, rows));
       })
       .catch(e => { $('repGo').disabled = false; $('repGo').textContent = 'Generate'; toast(e.message, true); });
   };
+}
+/** The Truck Plan report picture (Generate report, and the 2-hour Viber pictures). who = the line in place of "Prepared by". */
+function tpRepCanvas(acc, name, rows, who){
+  if(!rows.length) return null;
+  const cols = [{label:'Trip date', w:150}, {label:'Truck', w:70, bold:true}, {label:'Plate', w:110}, {label:'Customer', w:230},
+    {label:'Destination', w:260}, {label:'Status', w:160, pill:true}, {label:'Waiting for', w:200, wcolor:true}, {label:'Timelapse', w:110, wcolor:true}];
+  const chips = TP_GROUPS.map(g => ({label: g.label, n: rows.filter(r => r._grp===g.key).length, color: g.color}))
+    .concat([{label: 'Preloaded / dated ahead', n: rows.filter(r => r._ahead).length, color: '#7C3AED'}]);
+  return repCanvas(`${name} · latest status of trucks`, [`${rows.length} truck${rows.length===1?'':'s'} assigned · each truck's most recent trip`], cols, truckPlanLayout(rows, acc),
+    Object.assign({chips, foot: `${rows.length} truck${rows.length===1?'':'s'}`}, who !== undefined ? {who} : {}));
+}
+/* ===== Report pictures to Viber every 2 hours (MANU 2026-12-08 "send to viber jpeg photos of the generate report for accounts coca cola
+   canlubang, coca cola san fernando, century, trucks in garage every 2 hrs"). The server can't draw, so the first open page of
+   someone who sees Truck Plan gets the job with its chat check (vbRep), draws the same Truck Plan Generate report pictures and
+   sends them one by one (vbRepPic); the server posts them to the Viber channel. ===== */
+const VBR = {busy: false, slot: ''};
+const VBR_LABEL = {cocacan: 'Coca Cola Canlubang', cocasf: 'Coca Cola San Fernando', century: 'Century', garage: 'Trucks in garage'};
+const VBR_WHO = 'Sent by the JMTI app every 2 hours';
+const vbrReady = () => !!(S.me && S.boot && may('viewTrips') && !VBR.busy);
+/** Draws one picture: key = cocacan | cocasf | century | garage. Resolves null when there is nothing to show. */
+async function vbrDraw(key, data){
+  if(key === 'garage'){
+    const list = (data.gar || []).slice();
+    if(!list.length) return null;
+    const accOf = {}; (data.assign || []).forEach(a => { accOf[String(a.truckNo).trim()] = a.account; });
+    const rows = list.map(g => {
+      const n = daysSince(g.date), st = String(g.status || 'GARAGE').toUpperCase();
+      const r = [fmtDay(g.date), String(g.truckNo), g.plateNo || plateFor(g.truckNo), asgLabel(accOf[String(g.truckNo).trim()] || '') || '—', st, n ? n + ' d' : 'today'];
+      r._color = st === 'GARAGE LOADED' ? '#0EA5E9' : '#64748B'; r._wcolor = n >= 3 ? '#B91C1C' : ''; r._st = st; r._n = n || 0;
+      return r;
+    });
+    const out = [];
+    [...new Set(rows.map(r => r._st))].sort((a, b) => (a === 'GARAGE LOADED') - (b === 'GARAGE LOADED') || a.localeCompare(b)).forEach(st => {
+      const g = rows.filter(r => r._st === st).sort((p, q) => q._n - p._n || String(p[1]).localeCompare(String(q[1]), undefined, {numeric: true}));
+      out.push({_head: true, level: 1, text: st, sub: `${g.length} truck${g.length === 1 ? '' : 's'}`}, ...g);
+    });
+    const cols = [{label: 'In garage since', w: 150}, {label: 'Truck', w: 70, bold: true}, {label: 'Plate', w: 110}, {label: 'Account', w: 220}, {label: 'Garage', w: 220, pill: true}, {label: 'Days', w: 80, wcolor: true}];
+    const chips = [{label: 'Garage', n: rows.filter(r => r._st !== 'GARAGE LOADED').length, color: '#64748B'}, {label: 'Garage loaded', n: rows.filter(r => r._st === 'GARAGE LOADED').length, color: '#0EA5E9'}];
+    return repCanvas('Trucks in garage', [`${rows.length} truck${rows.length === 1 ? '' : 's'} whose latest status is a garage`], cols, out, {chips, who: VBR_WHO, foot: `${rows.length} truck${rows.length === 1 ? '' : 's'}`});
+  }
+  let acc = key === 'cocacan' ? 'COCA COLA CANLUBANG' : key === 'cocasf' ? 'COCA COLA SAN FERNANDO' : '', assign = data.assign || [], name = VBR_LABEL[key];
+  if(key === 'century'){   // the client account(s) named Century or CPFI (Century Pacific)
+    const accs = [...new Set(assign.map(a => a.account).filter(a => a && /CENTURY|CPFI/i.test(a)))];
+    if(!accs.length) return null;
+    if(accs.length === 1){ acc = accs[0]; name = asgLabel(acc); } else assign = assign.filter(a => accs.includes(a.account));
+  }
+  return tpRepCanvas(acc, name, truckPlanReportRows(acc, assign, data.trips || []), VBR_WHO);
+}
+/** A canvas as JPEG base64 small enough for Viber (about 950 KB at most): lower quality first, then smaller. */
+function vbrJpeg(cv){
+  let c = cv, q = 0.85;
+  for(let i = 0; i < 8; i++){
+    const b64 = c.toDataURL('image/jpeg', q).split(',')[1];
+    if(b64.length * 3 / 4 <= 950000) return b64;
+    if(q > 0.65){ q -= 0.1; continue; }
+    const s = document.createElement('canvas'); s.width = Math.round(c.width * 0.8); s.height = Math.round(c.height * 0.8);
+    s.getContext('2d').drawImage(c, 0, 0, s.width, s.height); c = s;
+  }
+  return c.toDataURL('image/jpeg', 0.6).split(',')[1];
+}
+/** Gets the trips and draws + sends the pictures. now = Settings › Send the pictures now (Admin). Returns how many were posted. */
+async function vbrRun(job, now){
+  if(VBR.busy) return 0;
+  VBR.busy = true;
+  let sent = 0;
+  try{
+    const today = TODAY(), from = addDays(today, -(REP_LOOKBACK - 1));
+    const [assign, trips, gar] = await Promise.all([S.assign[today] ? Promise.resolve(S.assign[today]) : call('getAssignments', today).then(l => (S.assign[today] = l)),
+      fetchTrips(from, addDays(today, AHEAD_DAYS)), job.keys.includes('garage') ? call('garageLatest', today).catch(() => []) : Promise.resolve([])]);
+    const data = {assign, trips, gar: Array.isArray(gar) ? gar : []};
+    const hh = job.slot ? Number(job.slot.slice(11, 13)) : -1;   // the slot's even hour (12 AM, 2 AM …): the caption names it
+    const when = hh >= 0 ? `${fmtDay(job.slot.slice(0, 10))}, ${hh % 12 || 12}:00 ${hh < 12 ? 'AM' : 'PM'}` : new Date().toLocaleString('en-PH', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+    for(const k of job.keys){
+      let cv = null; try{ cv = await vbrDraw(k, data); }catch(e){ cv = null; }
+      if(!cv) continue;
+      const r = await call('vbRepPic', job.slot || '', k, vbrJpeg(cv), `🚚 ${VBR_LABEL[k]} · as of ${when}`, !!now);
+      if(r && r.posted) sent++;
+      else if(r && r.why === 'late') break;
+    }
+  } finally { VBR.busy = false; }
+  return sent;
 }
 function truckPlanReportRows(acc, assign, trips){
   const now = Date.now(), want = acc ? acctSec(acc) : null;
@@ -11122,13 +11201,17 @@ async function openViber(){
     ${sw('vbChg', v.on.chg, '💸 Charges', 'New, changed and deleted charges, damages and penalties, change requests')}
     ${sw('vbDaily', v.on.daily, '📊 Daily whole-day summary', 'Trips, status counts, overdue, incident reports, charges and money sent')}
     <label class="f vb-sel">Send the summary at<select id="vbHour">${hours}</select></label>
+    ${sw('vbRep', v.on.rep, '🖼 Report pictures every 2 hours', 'The Truck Plan Generate report pictures at 12 AM, 2 AM, 4 AM … 10 PM. They go out at the hour itself, made by an open JMTI page of someone who sees Truck Plan, so keep the app open on at least one computer. A time with no open page is skipped, never sent late.')}
+    <div class="ticks vb-rep" id="vbRepKeys">${(v.rep || []).map(r => `<label><input type="checkbox" value="${esc(r.key)}"${r.on ? ' checked' : ''}> ${esc(r.label)}</label>`).join('')}</div>
+    ${v.repAt ? `<p class="hint">Last report picture: ${esc(v.repAt)}</p>` : ''}${v.repErr ? `<div class="vb-st bad">⚠️ Report pictures: ${esc(v.repErr)}</div>` : ''}
     <p class="hint">Changes are gathered and posted together about a minute after they are saved, so a busy hour is a few posts, not hundreds.${v.connected ? (v.trigger ? ' The daily summary is scheduled.' : v.on.daily ? ' The daily summary is not scheduled yet: press Save.' : '') : ''}</p>
-    <div class="vb-btns"><button class="btn alt" type="button" id="vbPrev">Preview the summary</button> ${v.connected ? '<button class="btn alt" type="button" id="vbNow">Send the summary now</button> <button class="btn alt" type="button" id="vbTest">Send a test</button> <button class="btn alt" type="button" id="vbOff">Turn off</button>' : ''}</div>
+    <div class="vb-btns"><button class="btn alt" type="button" id="vbPrev">Preview the summary</button> ${v.connected ? '<button class="btn alt" type="button" id="vbNow">Send the summary now</button> <button class="btn alt" type="button" id="vbTest">Send a test</button> <button class="btn alt" type="button" id="vbPics">Send the pictures now</button> <button class="btn alt" type="button" id="vbOff">Turn off</button>' : ''}</div>
     <pre class="vb-prev" id="vbPrevBox" hidden></pre></div>`,
     `<button class="btn alt" type="button" onclick="closePop()">Close</button> <button class="btn road" type="button" id="vbSave">Save</button>`);
   $('popBody').scrollTop = 0;
   const read = extra => Object.assign({ token: $('vbTok').value.trim(), url: $('vbUrl').value.trim(), hour: $('vbHour').value,
-    on: { esc: $('vbEsc').checked, crew: $('vbCrew').checked, trip: $('vbTrip').checked, tripAll: $('vbTripAll').value === '1', ir: $('vbIr').checked, chg: $('vbChg').checked, daily: $('vbDaily').checked } }, extra || {});
+    on: { esc: $('vbEsc').checked, crew: $('vbCrew').checked, trip: $('vbTrip').checked, tripAll: $('vbTripAll').value === '1', ir: $('vbIr').checked, chg: $('vbChg').checked, daily: $('vbDaily').checked, rep: $('vbRep').checked },
+    rep: Object.fromEntries([...document.querySelectorAll('#vbRepKeys input')].map(x => [x.value, x.checked])) }, extra || {});
   const busy = (b, on, txt) => { if(!$(b)) return; $(b).disabled = on; if(txt) $(b).textContent = txt; };
   $('vbSave').onclick = async () => { busy('vbSave', true, 'Saving…');
     try{ await call('vbSave', read()); toast('Viber channel saved'); openViber(); }catch(err){ toast(err.message, true); busy('vbSave', false, 'Save'); } };
@@ -11136,6 +11219,11 @@ async function openViber(){
     try{ await call('vbSave', read({test: true})); toast('Test sent: look in the Viber channel'); openViber(); }catch(err){ toast(err.message, true); busy('vbTest', false, 'Send a test'); } };
   if($('vbOff')) $('vbOff').onclick = async () => { if(!confirm('Stop posting to the Viber channel? The daily summary stops too.')) return; busy('vbOff', true);
     try{ await call('vbSave', {off: true}); toast('Viber channel turned off'); openViber(); }catch(err){ toast(err.message, true); busy('vbOff', false); } };
+  if($('vbPics')) $('vbPics').onclick = async () => { busy('vbPics', true, 'Drawing and sending…');
+    try{ const keys = [...document.querySelectorAll('#vbRepKeys input:checked')].map(x => x.value);
+      if(!keys.length) throw new Error('Tick at least one picture.');
+      const n = await vbrRun({slot: '', keys}, true); toast(n ? `${n} picture${n === 1 ? '' : 's'} sent: look in the Viber channel` : 'Nothing was sent (no trucks to show, or the app is busy).', !n); openViber(); }
+    catch(err){ toast(err.message, true); busy('vbPics', false, 'Send the pictures now'); } };
   $('vbPrev').onclick = async () => { busy('vbPrev', true, 'Reading…');
     try{ const r = await call('vbSummaryNow', false); $('vbPrevBox').textContent = r.text; $('vbPrevBox').hidden = false; $('vbPrevBox').scrollIntoView({block: 'nearest'}); }catch(err){ toast(err.message, true); }
     busy('vbPrev', false, 'Preview the summary'); };
@@ -12470,6 +12558,7 @@ function chatPoll(){
   if(may('users')) opt.pw = 1;   // Forgot password requests changed mark (the bell of Admin and HR, 14.9.9)
   if(may('taskView')) opt.task = 1;   // tasks changed mark (Tasks tab, bell, Today)
   if(mayCrq()) opt.crq = 1;   // charge change requests changed mark (the bell of HR Head and POD)
+  if(vbrReady()) opt.vbr = 1;   // this page may draw the 2-hour Viber report pictures (15.1.6)
   const ride = {on: !!(ON.want && mayOnline()), done: DN.want};
   if(ride.on) opt.on = 1;
   if(ride.done) opt.done = ride.done;
@@ -12486,6 +12575,7 @@ function chatPoll(){
       if(d.pwv!==undefined) pwMark(String(d.pwv));
       if(d.crqv!==undefined) crqMark(String(d.crqv));
       if(d.taskv!==undefined) taskMark(String(d.taskv));
+      if(d.vbRep && d.vbRep.slot && VBR.slot !== d.vbRep.slot){ VBR.slot = d.vbRep.slot; vbrRun(d.vbRep).then(n => { if(!n) VBR.slot = ''; }, () => { VBR.slot = ''; }); }   // nothing sent: may try again when the job comes back   // Viber report pictures, in the background
       if(CH.user===u){ if(full) CH.full = true; if(d.v) CH.v = String(d.v); chatMerge(d); if(d.rv!==undefined) CH.rv = Number(d.rv) || 0; } })
     .catch(() => { CH.fail = Math.min(3, CH.fail + 1); }).finally(() => { CH.busy = false; });
 }
