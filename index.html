@@ -2640,7 +2640,7 @@ input.onleave{border-color:#F87171!important;background:#FEF2F2!important}
       <div class="drk-bar">
         <label>From <input type="date" id="drkFrom"></label><label>To <input type="date" id="drkTo"></label>
         <div class="chips" id="drkAcct"></div><div class="chips" id="drkN"></div>
-        <button class="btn sm ghost" type="button" id="drkRefresh">↻ Refresh</button>
+        <button class="btn sm ghost" type="button" id="drkRefresh">↻ Refresh</button> <button class="btn sm alt" type="button" id="drkRep">🖼 Generate report</button>
       </div>
       <p class="hint-line drk-how">Ranked by trips, counted like the Account summary (Coca Cola to Coca Cola 0.5, TUKOD 0.5, the trip after TUKOD 1, cancelled and non-trip statuses left out). Each driver is listed under the account they drove for most. Km/L is the Fuel monitoring rule; red is under 2 km/L. "Out in 24 h" = left the destination within 24 hours of Destination time in. Drivers with fewer than 3 days with a trip are listed apart, not ranked.</p>
       <div id="drkBody"><div class="empty">Loading…</div></div>
@@ -3574,7 +3574,7 @@ function assignedClient(truck, day){
  *  destination, else the source (Coca Cola / CCBPI skipped), else the client its truck is assigned to that day, else NO CLIENT YET. */
 function tripClientAcct(t){
   const coke = v => /COCACOLA|CCBPI/.test(nameKey(v));
-  const c = [clientOf(t.destination), clientOf(t.customer)].find(v => v && !coke(v));
+  const c = [clientOf(t.destination), clientOf(t.customer)].find(v => v && !coke(v) && isClientName(v));   // only client-list names (15.1.7)
   return (c ? c.toUpperCase() : '') || assignedClient(t.truckNo, t.date) || 'NO CLIENT YET';
 }
 /** Trip counters follow Truck assignment (MANU 2026-10-08): a trip counts under the account its truck is assigned to on the trip date,
@@ -3607,8 +3607,10 @@ function clientSec(t){
   if(!t) return '';
   const coke = v => /COCACOLA|CCBPI/.test(nameKey(v));
   const c = [clientOf(t.destination), clientOf(t.customer)].find(v => v && !coke(v));
-  if(c) return c.toUpperCase();
-  const p = [t.destination, t.customer].map(v => String(v || '')).find(v => v.trim() && !v.includes('|') && !coke(v));   // "CCBPI | …" is Coca Cola's own: no fallback
+  // 15.1.7 (MANU 2026-12-09 "stop the auto sync adding on client list"): only a name that is in the client list (CLIENTS tab + CLIENT LIST
+  // clients) makes a client section. Text typed in old/synced trips ("Naka leave driver", "Under maintenance"…) no longer becomes a client.
+  if(c && isClientName(c)) return c.toUpperCase();
+  const p = [t.destination, t.customer].map(v => String(v || '')).find(v => v.trim() && !v.includes('|') && !coke(v) && isClientName(v));   // "CCBPI | …" is Coca Cola's own: no fallback
   return p ? p.trim().toUpperCase() : '';
 }
 const NO_CLIENT = 'NO CLIENT YET';
@@ -4860,7 +4862,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.16, APP_VERSION_DATE = '2026-12-08';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.18, APP_VERSION_DATE = '2026-12-10';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4891,6 +4893,15 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-10 "fix the driver ranking per account generate jpeg report, and add it on the every everyday report in viber at 6 PM" + "include it in the every 2 hr report"
+  {v:15.18, d:'2026-12-10', items:[
+    'Dashboard › Driver ranking per account: Save (JPEG or PDF) now makes a clean report picture: each account with its Top and Bottom drivers one under the other, then the drivers not ranked yet. Before, the Top and Bottom tables were drawn on top of each other. A Generate report button sits beside Refresh too.',
+    'Viber channel: the Driver ranking per account picture now goes out with the report pictures every 2 hours (12 AM, 2 AM … 6 PM … 10 PM), for the current week, Saturday to Friday. Untick it in Settings › Viber channel to stop it.',
+    'Driver ranking per account opens on This week (Saturday to Friday); This month, Last month and Dashboard dates are still there.',
+    'The driver ranking report shows each driver\'s total trips and trips on every day of the week (Sat to Fri), with an All drivers total row per account and for all accounts. Ranges longer than 10 days show the totals only.']},
+  // MANU 2026-12-09 "stop the auto sync adding on client list"
+  {v:15.17, d:'2026-12-09', items:[
+    'Client lists: only clients in the Clients tab / CLIENT LIST show as clients. Words typed in old or synced trips (like "Naka leave driver" or "Under maintenance") no longer appear as their own client in Truck Plan, Generate report, Planned trips, Dashboard or Fuel monitoring; those trips go under the truck\'s assigned client, else NO CLIENT YET.']},
   // MANU 2026-12-08 "send to viber jpeg photos of the generate report for accounts coca cola canlubang, coca cola san fernando, century, trucks in garage every 2 hrs"
   {v:15.16, d:'2026-12-08', items:[
     'Viber channel: every 2 hours (12 AM, 2 AM, 4 AM … 10 PM) the Truck Plan report pictures are posted to the JMTI Viber channel: Coca Cola Canlubang, Coca Cola San Fernando, Century, and a new Trucks in garage picture. They go out at the hour itself (normally within a minute), drawn by an open JMTI page of someone who sees Truck Plan, so the app must be open on at least one phone or computer at those hours. A time with no open page is skipped, never sent late.',
@@ -6030,11 +6041,12 @@ function renderTops(){
  * Driver ranking per account (MANU 2026-11-07 "show top performing drivers per account and bottom performing"): Code.gs
  * getDriverRanking(from, to) ranks every driver with a counted trip inside the account they drove for most, by trips (then trips a
  * day, then km), with days, km, km/L (Fuel monitoring rule, red under 2), out of the destination within 24 h and incidents beside
- * it. Period: this month by default; Last month, the Dashboard dates or any From / To. Top and bottom N side by side per account.
+ * it. Period: this week, Saturday to Friday, by default (15.1.8); This month, Last month, the Dashboard dates or any From / To. Top and bottom N side by side per account.
  */
-const DRK = {period:'month', acct:'', n:10, data:{}, busy:''};
+const DRK = {period:'week', acct:'', n:10, data:{}, busy:''};   // week = Saturday to Friday (MANU 2026-12-10)
 function drkRange(p){
   const t = TODAY(), [y, m] = t.split('-').map(Number), ym = (yy, mm) => `${yy}-${String(mm).padStart(2,'0')}`;
+  if(p==='week'){ const dow = new Date(Date.UTC(y, m - 1, Number(t.slice(8, 10)))).getUTCDay(), f = addDays(t, -((dow + 1) % 7)); return {from: f, to: addDays(f, 6)}; }   // this Saturday … Friday
   if(p==='month') return {from: ym(y, m) + '-01', to: t};
   if(p==='last'){ const ly = m===1 ? y - 1 : y, lm = m===1 ? 12 : m - 1; return {from: ym(ly, lm) + '-01', to: addDays(ym(y, m) + '-01', -1)}; }
   if(p==='dash' && S.range) return {from: S.range.from, to: S.range.to};
@@ -6042,17 +6054,18 @@ function drkRange(p){
 }
 function initDriverRank(){
   if(!$('drkPanel')) return;
-  filterChips($('drkPeriod'), [['month','This month'],['last','Last month'],['dash','Dashboard dates']], DRK.period, v => { DRK.period = v; const r = drkRange(v); $('drkFrom').value = r.from; $('drkTo').value = r.to; loadDriverRank(); });
+  filterChips($('drkPeriod'), [['week','This week (Sat–Fri)'],['month','This month'],['last','Last month'],['dash','Dashboard dates']], DRK.period, v => { DRK.period = v; const r = drkRange(v); $('drkFrom').value = r.from; $('drkTo').value = r.to; loadDriverRank(); });
   filterChips($('drkN'), [['5','5 each'],['10','10 each'],['20','20 each']], String(DRK.n), v => { DRK.n = Number(v); renderDriverRank(); });
   $('drkFrom').onchange = $('drkTo').onchange = () => { DRK.period = 'custom'; $('drkPeriod').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); loadDriverRank(); };
   $('drkRefresh').onclick = () => { DRK.data = {}; loadDriverRank(); };
-  const r = drkRange('month'); $('drkFrom').value = r.from; $('drkTo').value = r.to;
+  $('drkRep').onclick = () => drkReport('jpg');
+  const r = drkRange('week'); $('drkFrom').value = r.from; $('drkTo').value = r.to;
 }
 function loadDriverRank(){
   const box = $('drkPanel'); if(!box) return;
   box.hidden = !(may('summary') || may('viewAll')); if(box.hidden) return;
   let f = $('drkFrom').value, t = $('drkTo').value;
-  if(!f || !t){ const r = drkRange('month'); f = $('drkFrom').value = r.from; t = $('drkTo').value = r.to; }
+  if(!f || !t){ const r = drkRange('week'); f = $('drkFrom').value = r.from; t = $('drkTo').value = r.to; }
   if(f > t){ [f, t] = [t, f]; $('drkFrom').value = f; $('drkTo').value = t; }
   const k = f + '|' + t; DRK.key = k;
   const hit = DRK.data[k];
@@ -6097,6 +6110,76 @@ function renderDriverRank(){
         + `<div class="drk-side bot"><h5>▼ Bottom ${bot.length}</h5>${bot.length ? table(bot, n) : '<p class="hint-line" style="margin:0">Too few drivers for a bottom list.</p>'}</div></div>` : '<p class="hint-line" style="margin:0">No ranked driver in these dates.</p>')
       + few + `</div>`;
   }).join('') || '<div class="empty">No counted trips in these dates.</div>';
+}
+/**
+ * Driver ranking report picture (MANU 2026-12-10 "fix the driver ranking per account generate jpeg report"): drawn on a canvas like the
+ * Truck Plan report (repCanvas), not a screenshot of the panel, where the Top and Bottom tables (600 px each, side by side) were drawn on
+ * top of each other at picture width. Per account: Top N, Bottom N (same split as the panel, nobody in both), then the drivers not
+ * ranked yet. Used by Generate report / Save on the panel and by the 2-hour Viber pictures (who = the line in place of Prepared by).
+ */
+function drkRepCanvas(d, acct, n, who){
+  if(!d || !d.accounts) return null;
+  const name = a => a === 'NOT COUNTED IN AN ACCOUNT' ? 'Not counted in an account' : titleCase(a);
+  let accs = d.accounts.filter(a => a.ranked.length || a.few.length);
+  if(acct) accs = accs.filter(a => a.account === acct);
+  if(!accs.length) return null;
+  const num = v => Number(v || 0).toLocaleString('en-PH', {maximumFractionDigits: 1});
+  const incTxt = x => Object.keys(x.incTypes || {}).map(t => `${x.incTypes[t]} ${titleCase(t)}`).join(', ');
+  // trips every day (MANU 2026-12-10 "report should include total trips and number of trips everyday"): one column per date when the
+  // dates are 10 days or fewer (the Saturday to Friday week), with an "All drivers" total row per account and for all accounts
+  const dates = []; for(let dd = d.from; dd <= d.to && dates.length <= 10; dd = addDays(dd, 1)) dates.push(dd);
+  const perDay = dates.length <= 10, WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const dayLbl = dd => `${WD[new Date(dd + 'T00:00').getDay()]} ${Number(dd.slice(5, 7))}/${Number(dd.slice(8, 10))}`;
+  const dayCells = x => perDay ? dates.map(dd => { const v = (x.byDay || {})[dd]; return v ? num(v) : '—'; }) : [];
+  const sumDays = list => { const o = {}; list.forEach(x => dates.forEach(dd => { o[dd] = (o[dd] || 0) + ((x.byDay || {})[dd] || 0); })); return o; };
+  const totalRow = (label, list) => { const tot = list.reduce((m, x) => m + (Number(x.trips) || 0), 0);
+    const r = ['', label, '', num(tot), ...dayCells({byDay: sumDays(list)}), '', '', '', '', '', '']; r._color = '#1D4ED8'; r._bold = true; return r; };
+  const line = (x, total, color) => {
+    const r = [x.rank ? `${x.rank} of ${total}` : '—', titleCase(String(x.name || '')), x.truck ? String(x.truck) : '—',
+      num(x.trips) + (x.acctTrips !== undefined && x.acctTrips !== x.trips ? ` (${num(x.acctTrips)} here)` : ''), ...dayCells(x), String(x.days || 0),
+      x.perDay !== undefined ? Number(x.perDay).toFixed(1) : '—', Number(x.km || 0).toLocaleString('en-PH'),
+      x.kmPerL === null || x.kmPerL === undefined ? '—' : Number(x.kmPerL).toFixed(2),
+      x.onTimePct === null || x.onTimePct === undefined ? '—' : x.onTimePct + '%' + (x.late ? ` (${x.late} late)` : ''),
+      x.incidents ? `${x.incidents}${incTxt(x) ? ' · ' + incTxt(x) : ''}` : '—'];
+    r._color = color; r._wcolor = x.lowFuel ? '#B91C1C' : ''; return r;
+  };
+  const rows = []; let nRank = 0, nFew = 0, nLow = 0, nInc = 0;
+  accs.forEach(a => {
+    const R = a.ranked, k = R.length, nTop = Math.min(n, Math.ceil(k / 2)), nBot = Math.min(n, k - nTop);
+    const top = R.slice(0, nTop), bot = R.slice(k - nBot).reverse();
+    nRank += k; nFew += a.few.length; [...R, ...a.few].forEach(x => { if(x.lowFuel) nLow++; if(x.incidents) nInc++; });
+    rows.push({_head: true, level: 0, text: name(a.account).toUpperCase(), sub: `${k} ranked driver${k === 1 ? '' : 's'}`});   // the trips are in the All drivers row under it
+    rows.push(totalRow(`All ${R.length + a.few.length} driver${R.length + a.few.length === 1 ? '' : 's'}`, [...R, ...a.few]));
+    if(top.length){ rows.push({_head: true, level: 1, text: `▲ Top ${top.length}`, sub: 'most trips'}); top.forEach(x => rows.push(line(x, k, '#0E8A4A'))); }
+    if(bot.length){ rows.push({_head: true, level: 1, text: `▼ Bottom ${bot.length}`, sub: 'fewest trips, lowest first'}); bot.forEach(x => rows.push(line(x, k, '#C0262D'))); }
+    if(a.few.length){ rows.push({_head: true, level: 1, text: 'Not ranked', sub: `fewer than ${d.minDays} days with a trip`}); a.few.forEach(x => rows.push(line(x, k, '#94A3B8'))); }
+  });
+  if(accs.length > 1){ const all = accs.flatMap(a => [...a.ranked, ...a.few]);
+    rows.push({_head: true, level: 0, text: 'ALL ACCOUNTS', sub: `${all.length} driver${all.length === 1 ? '' : 's'}`}, totalRow('All drivers', all)); }
+  const cols = [{label: '#', w: 90}, {label: 'Driver', w: 230, bold: true}, {label: 'Truck', w: 70}, {label: 'Total trips', w: 140, align: 'right'},
+    ...(perDay ? dates.map(dd => ({label: dayLbl(dd), w: 70, align: 'right'})) : []), {label: 'Days', w: 60, align: 'right'}, {label: 'A day', w: 70, align: 'right'}, {label: 'Km', w: 90, align: 'right'},
+    {label: 'Km/L', w: 70, align: 'right', wcolor: true}, {label: 'Out in 24 h', w: 120, align: 'right'}, {label: 'Incidents', w: 200}];
+  const per = d.from === d.to ? fmtDay(d.from) : `${fmtDay(d.from)} to ${fmtDay(d.to)}`;
+  const chips = [{label: 'Accounts', n: accs.length, color: '#1D4ED8'}, {label: 'Ranked drivers', n: nRank, color: '#0E8A4A'}, {label: 'Not ranked yet', n: nFew, color: '#64748B'},
+    {label: `Under ${d.fuelRule || 2} km/L`, n: nLow, color: '#B91C1C'}, {label: 'With incidents', n: nInc, color: '#B45309'}];
+  return repCanvas(`Driver ranking per account${acct ? ' · ' + name(acct) : ''}`, [per + ` · top and bottom ${n} per account`,
+    'Ranked by total trips (counted like the Account summary), then trips a day, then km.' + (perDay ? ' Trips shown for every day.' : '') + ' Red Km/L = under ' + (d.fuelRule || 2) + ' km/L.'],
+    cols, rows, Object.assign({chips, foot: `${nRank + nFew} driver${nRank + nFew === 1 ? '' : 's'}`}, who !== undefined ? {who} : {}));
+}
+/** Generate report / Save on the Driver ranking panel: the ranking it shows now (dates, account chip, 5/10/20 each). */
+function drkReport(kind){
+  const d = DRK.data[DRK.key];
+  if(!d) return toast('The ranking is still loading. Try again in a moment.', true);
+  const cv = drkRepCanvas(d, DRK.acct, DRK.n);
+  if(!cv) return toast('No driver to show in these dates.', true);
+  const acc = DRK.acct ? (DRK.acct === 'NOT COUNTED IN AN ACCOUNT' ? 'Not counted' : titleCase(DRK.acct)) : 'All accounts';
+  const name = repFile('Driver ranking', `${acc} ${d.from} to ${d.to}`, kind === 'pdf' ? 'pdf' : 'jpg');
+  if(kind === 'pdf'){
+    const url = URL.createObjectURL(pdfFromJpegs(canvasPages(cv)));
+    closePop();
+    if(repSave(name, url)) toast('Saved ' + name); else { window.open(url, '_blank'); toast('The PDF opened in a new tab. Save it from there.'); }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } else repShow('Driver ranking per account', name, cv);
 }
 /* Monthly trip targets (MANU 2026-10-14 "add 7"): Admin sets a trip target per account per month (TARGETS tab);
    the Dashboard shows trips so far (counted like the Account summary, round trips 0.5 per leg), % of target and
@@ -7533,10 +7616,10 @@ function repCanvas(title, subs, cols, rows, opt = {}){
   const data = rows.filter(r => !r._head);
   setF(false);
   const cells = new Map();
-  data.forEach(r => cells.set(r, cols.map((cl, i) => { setF(!!cl.bold || !!cl.pill, cl.pill ? 13 : F); return repWrap(x, r[i], cl.w); })));
+  data.forEach(r => cells.set(r, cols.map((cl, i) => { setF(!!cl.bold || !!cl.pill || !!r._bold, cl.pill ? 13 : F); return repWrap(x, r[i], cl.w); })));
   const w = cols.map((cl, i) => {
     setF(true, 13); let m = x.measureText(cl.label.toUpperCase()).width;
-    (opt.wRows || data).forEach(r => { if(r._head) return; setF(!!cl.bold || !!cl.pill, cl.pill ? 13 : F); (cells.has(r) ? cells.get(r)[i] : repWrap(x, r[i], cl.w)).forEach(l => { m = Math.max(m, x.measureText(l).width + (cl.pill ? 20 : 0)); }); });
+    (opt.wRows || data).forEach(r => { if(r._head) return; setF(!!cl.bold || !!cl.pill || !!r._bold, cl.pill ? 13 : F); (cells.has(r) ? cells.get(r)[i] : repWrap(x, r[i], cl.w)).forEach(l => { m = Math.max(m, x.measureText(l).width + (cl.pill ? 20 : 0)); }); });
     return Math.min(cl.w + (cl.pill ? 20 : 0), Math.ceil(m)) + PAD * 2;
   });
   w[0] += STRIP;
@@ -7616,7 +7699,7 @@ function repCanvas(title, subs, cols, rows, opt = {}){
         x.fillStyle = col; lines.forEach((l, k) => x.fillText(l, cx + PAD + 10, y + 7 + 17 + k * 18));
       } else {
         x.textAlign = cl.align || 'left';
-        setF(!!cl.bold || (cl.wcolor && r._wcolor), F); x.fillStyle = cl.wcolor && r._wcolor ? r._wcolor : '#0F172A';
+        setF(!!cl.bold || !!r._bold || (cl.wcolor && r._wcolor), F); x.fillStyle = cl.wcolor && r._wcolor ? r._wcolor : '#0F172A';   // _bold: total rows (driver ranking 15.1.8)
         lines.forEach((l, k) => x.fillText(l, cx + (cl.align==='right' ? cw - PAD : PAD), y + 22 + k * LH));
         x.textAlign = 'left';
       }
@@ -7687,11 +7770,12 @@ function tpRepCanvas(acc, name, rows, who){
    someone who sees Truck Plan gets the job with its chat check (vbRep), draws the same Truck Plan Generate report pictures and
    sends them one by one (vbRepPic); the server posts them to the Viber channel. ===== */
 const VBR = {busy: false, slot: ''};
-const VBR_LABEL = {cocacan: 'Coca Cola Canlubang', cocasf: 'Coca Cola San Fernando', century: 'Century', garage: 'Trucks in garage'};
+const VBR_LABEL = {cocacan: 'Coca Cola Canlubang', cocasf: 'Coca Cola San Fernando', century: 'Century', garage: 'Trucks in garage', drank: 'Driver ranking per account'};   // drank: 15.1.8
 const VBR_WHO = 'Sent by the JMTI app every 2 hours';
 const vbrReady = () => !!(S.me && S.boot && may('viewTrips') && !VBR.busy);
 /** Draws one picture: key = cocacan | cocasf | century | garage. Resolves null when there is nothing to show. */
 async function vbrDraw(key, data){
+  if(key === 'drank') return data.rank ? drkRepCanvas(data.rank, '', 10, VBR_WHO) : null;   // MANU 2026-12-10, top / bottom 10 per account
   if(key === 'garage'){
     const list = (data.gar || []).slice();
     if(!list.length) return null;
@@ -7738,15 +7822,16 @@ async function vbrRun(job, now){
   let sent = 0;
   try{
     const today = TODAY(), from = addDays(today, -(REP_LOOKBACK - 1));
-    const [assign, trips, gar] = await Promise.all([S.assign[today] ? Promise.resolve(S.assign[today]) : call('getAssignments', today).then(l => (S.assign[today] = l)),
-      fetchTrips(from, addDays(today, AHEAD_DAYS)), job.keys.includes('garage') ? call('garageLatest', today).catch(() => []) : Promise.resolve([])]);
-    const data = {assign, trips, gar: Array.isArray(gar) ? gar : []};
+    const [assign, trips, gar, rank] = await Promise.all([S.assign[today] ? Promise.resolve(S.assign[today]) : call('getAssignments', today).then(l => (S.assign[today] = l)),
+      fetchTrips(from, addDays(today, AHEAD_DAYS)), job.keys.includes('garage') ? call('garageLatest', today).catch(() => []) : Promise.resolve([]),
+      job.keys.includes('drank') ? call('vbRankData', !!now).catch(() => null) : Promise.resolve(null)]);
+    const data = {assign, trips, gar: Array.isArray(gar) ? gar : [], rank};
     const hh = job.slot ? Number(job.slot.slice(11, 13)) : -1;   // the slot's even hour (12 AM, 2 AM …): the caption names it
     const when = hh >= 0 ? `${fmtDay(job.slot.slice(0, 10))}, ${hh % 12 || 12}:00 ${hh < 12 ? 'AM' : 'PM'}` : new Date().toLocaleString('en-PH', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
     for(const k of job.keys){
       let cv = null; try{ cv = await vbrDraw(k, data); }catch(e){ cv = null; }
       if(!cv) continue;
-      const r = await call('vbRepPic', job.slot || '', k, vbrJpeg(cv), `🚚 ${VBR_LABEL[k]} · as of ${when}`, !!now);
+      const r = await call('vbRepPic', job.slot || '', k, vbrJpeg(cv), `${k === 'drank' ? '🏆' : '🚚'} ${VBR_LABEL[k]} · as of ${when}`, !!now);
       if(r && r.posted) sent++;
       else if(r && r.why === 'late') break;
     }
@@ -11201,7 +11286,7 @@ async function openViber(){
     ${sw('vbChg', v.on.chg, '💸 Charges', 'New, changed and deleted charges, damages and penalties, change requests')}
     ${sw('vbDaily', v.on.daily, '📊 Daily whole-day summary', 'Trips, status counts, overdue, incident reports, charges and money sent')}
     <label class="f vb-sel">Send the summary at<select id="vbHour">${hours}</select></label>
-    ${sw('vbRep', v.on.rep, '🖼 Report pictures every 2 hours', 'The Truck Plan Generate report pictures at 12 AM, 2 AM, 4 AM … 10 PM. They go out at the hour itself, made by an open JMTI page of someone who sees Truck Plan, so keep the app open on at least one computer. A time with no open page is skipped, never sent late.')}
+    ${sw('vbRep', v.on.rep, '🖼 Report pictures every 2 hours', 'The Truck Plan Generate report pictures (and the Driver ranking per account, this week Saturday to Friday) at 12 AM, 2 AM, 4 AM … 6 PM … 10 PM. They go out at the hour itself, made by an open JMTI page of someone who sees Truck Plan, so keep the app open on at least one computer. A time with no open page is skipped, never sent late.')}
     <div class="ticks vb-rep" id="vbRepKeys">${(v.rep || []).map(r => `<label><input type="checkbox" value="${esc(r.key)}"${r.on ? ' checked' : ''}> ${esc(r.label)}</label>`).join('')}</div>
     ${v.repAt ? `<p class="hint">Last report picture: ${esc(v.repAt)}</p>` : ''}${v.repErr ? `<div class="vb-st bad">⚠️ Report pictures: ${esc(v.repErr)}</div>` : ''}
     <p class="hint">Changes are gathered and posted together about a minute after they are saved, so a busy hour is a few posts, not hundreds.${v.connected ? (v.trigger ? ' The daily summary is scheduled.' : v.on.daily ? ' The daily summary is not scheduled yet: press Save.' : '') : ''}</p>
@@ -12101,6 +12186,7 @@ function openSecSave(btn){
   $('secJpg').onclick = () => go('jpg'); $('secPdf').onclick = () => go('pdf');
 }
 async function secShot(el, title, f, kind){
+  if(el && el.id === 'drkPanel'){ drkReport(kind); return; }   // 15.1.8: its own report picture (the screenshot drew Top over Bottom)
   try{
     await loadH2C();
     const tw = Math.max(0, ...[...el.querySelectorAll('table')].map(t => t.scrollWidth + 40));
