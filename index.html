@@ -2462,6 +2462,37 @@ input.onleave{border-color:#F87171!important;background:#FEF2F2!important}
 .lg-print .tbl-wrap{max-height:none!important;overflow:visible}
 #acDisb td small,#acLiq td small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
 .lg-dc{white-space:nowrap}.lg-wrong{color:#C62828!important;font-weight:700}.lg-eq{color:#1B7F3A!important}.lg-src{margin:0 0 10px}.lg-src summary{cursor:pointer;font-weight:700;font-size:12px;margin:2px 0 8px}
+/* ---- CHRISTMAS (MANU 2026-12-11 "make it christmas theme with music until December 31") ----
+   html.xmas is set by the page from Dec 1 to Dec 31, 2026 (Manila date) unless this phone/PC turned it off in Settings.
+   Snow falls behind the app (#xmFx sits right after #bgFx), lights hang under the top bar, a Santa hat sits on the logo. */
+#xmFx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#xmFx i{position:absolute;top:-6vh;left:var(--x);font-style:normal;color:#fff;opacity:var(--o);font-size:var(--s);line-height:1;
+  text-shadow:0 0 6px rgba(255,255,255,.8);animation:xmFall var(--d) linear var(--dl) infinite;will-change:transform}
+@keyframes xmFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--w),55vh,0) rotate(180deg)}100%{transform:translate3d(0,112vh,0) rotate(360deg)}}
+html.th-day #xmFx i{color:#8FB4FF;text-shadow:0 0 4px rgba(20,60,200,.35)}
+html.noanim #xmFx i{display:none}
+@media (prefers-reduced-motion:reduce){#xmFx i{display:none}}
+.xm-lights{position:absolute;left:0;right:0;bottom:-9px;height:16px;pointer-events:none;display:flex;justify-content:space-around;z-index:2;
+  background:radial-gradient(60% 9px at 50% 0,transparent 70%,rgba(30,60,30,.85) 72% 82%,transparent 84%) 0 0/56px 12px repeat-x}
+.xm-lights b{width:7px;height:11px;border-radius:50% 50% 45% 45%;margin-top:4px;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:xmTw 1.6s ease-in-out var(--dl) infinite alternate}
+.xm-lights b:nth-child(4n+1){--c:#FF3B3B}.xm-lights b:nth-child(4n+2){--c:#FFD23F}.xm-lights b:nth-child(4n+3){--c:#2BE07A}.xm-lights b:nth-child(4n){--c:#4FC3FF}
+@keyframes xmTw{from{opacity:1}to{opacity:.35;box-shadow:none}}
+html.xmas header.top{border-bottom:3px solid transparent;border-image:repeating-linear-gradient(45deg,#E21F2B 0 12px,#fff 12px 24px,#1E9E4A 24px 36px,#fff 36px 48px) 3}
+.brand{position:relative}
+.xm-hat{position:absolute;left:-8px;top:-10px;width:30px;height:26px;pointer-events:none;transform:rotate(-18deg);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.login .card{position:relative}
+.login .card .xm-hat{left:calc(50% - 74px);top:2px;width:44px;height:38px}
+.xm-greet{margin:4px 0 2px;text-align:center;font-weight:800;font-size:15px;letter-spacing:.3px;background:linear-gradient(90deg,#E21F2B,#1E9E4A,#E21F2B);-webkit-background-clip:text;background-clip:text;color:transparent}
+#xmMus{position:fixed;left:14px;bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid #fff;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#FF5A5A,#B5121B 70%);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(120,0,0,.45)}
+#xmMus.on{animation:xmBop 1s ease-in-out infinite alternate}
+#xmMus.off{background:radial-gradient(circle at 35% 30%,#8a8f9c,#4b5161 70%)}
+#xmMus.off::after{content:'';position:absolute;width:30px;height:3px;background:#fff;transform:rotate(-45deg);border-radius:2px}
+@keyframes xmBop{from{transform:scale(1)}to{transform:scale(1.08) rotate(-6deg)}}
+@media (max-width:700px){#xmMus{width:38px;height:38px;font-size:17px;left:14px;bottom:84px}}
+html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2,10,53,.7)}
+@media (max-width:700px){header.top .xm-hat{display:none}}
 </style>
 </head>
 <body>
@@ -4013,6 +4044,8 @@ function openSettings(){
       `<div class="setr thr"><span class="si">🔠</span><span class="st">Text size<small>Bigger or smaller letters, on this phone or PC only</small><span class="tsz">${TSIZES.map(([k, n]) => `<button type="button" data-tsize="${k}" aria-pressed="${tsizeNow() === k}">${n}</button>`).join('')}</span></span></div>`,
       row('tour', '🧭', 'Show me around', 'The short tour of your screens'),
       row('anim', '✨', 'Animations', 'Moving effects and drifting logos, on this phone or PC only', ` role="switch" aria-checked="${!animOff()}"`),
+      xmSeason() ? row('xmas', '🎄', 'Christmas look', 'Snow, lights and Santa hat until December 31, on this phone or PC only', ` role="switch" aria-checked="${store('jmti_xmas') !== '0'}"`) : '',
+      xmSeason() ? row('xmusic', '🎵', 'Christmas music', 'Carols after your first tap, on this phone or PC only', ` role="switch" aria-checked="${xmMusicOn()}"`) : '',
       row('snd', '🔊', 'Sounds', 'Soft click and chime for saves, messages and alerts, on this phone or PC only', ` role="switch" aria-checked="${store('jmti_snd') === '1'}"`),
       badgeAsk() ? row('badge', '🔔', 'Show the count on the app icon', 'Unread chats on the JMTI icon') : '',
       row('tab', '↻', 'Refresh this tab', 'Read the newest data now'),
@@ -4037,6 +4070,8 @@ function openSettings(){
     const b = e.target.closest('[data-set]'); if(!b) return;
     const k = b.dataset.set;
     if(k === 'anim'){ const on = animOff(); store('jmti_noanim', on ? null : '1'); document.documentElement.classList.toggle('noanim', !on); b.setAttribute('aria-checked', String(on)); toast(on ? 'Animations on' : 'Animations off'); return; }
+    if(k === 'xmas'){ const on = store('jmti_xmas') === '0'; store('jmti_xmas', on ? null : '0'); xmApply(); b.setAttribute('aria-checked', String(on)); const mb = $('popBody').querySelector('[data-set="xmusic"]'); if(mb) mb.setAttribute('aria-checked', String(xmMusicOn())); toast(on ? 'Christmas look on' : 'Christmas look off'); return; }
+    if(k === 'xmusic'){ const on = !xmMusicOn(); if(on && store('jmti_xmas') === '0'){ store('jmti_xmas', null); xmApply(); } store('jmti_xmusic', on ? null : '0'); on ? xmPlay() : xmStop(); b.setAttribute('aria-checked', String(on)); toast(on ? 'Christmas music on' : 'Christmas music off'); return; }
     if(k === 'snd'){ const on = store('jmti_snd') !== '1'; store('jmti_snd', on ? '1' : null); b.setAttribute('aria-checked', String(on)); if(on) fxSound('chat'); toast(on ? 'Sounds on' : 'Sounds off'); return; }
     if(k === 'badge'){ Notification.requestPermission().then(() => { updateAppBadge.last = null; updateAppBadge(); b.remove(); }).catch(() => {}); return; }
     if(k === 'reload'){ closePop(); updSystem(); return; }
@@ -4862,7 +4897,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.18, APP_VERSION_DATE = '2026-12-10';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.19, APP_VERSION_DATE = '2026-12-11';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4893,6 +4928,11 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-11 "make it christmas theme with music until December 31"
+  {v:15.19, d:'2026-12-11', items:[
+    'Christmas look until December 31: falling snow, Christmas lights under the top bar, a Santa hat on the JMTI logo and a Merry Christmas greeting on the sign-in screen. On January 1 it goes away by itself.',
+    'Christmas music: old carols (Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Silent Night) play softly after your first tap, and pause when the app is in the background. The red round music button at the bottom left turns it off or on.',
+    'Settings › Christmas look and Christmas music switches turn each off on this phone or PC only.']},
   // MANU 2026-12-10 "fix the driver ranking per account generate jpeg report, and add it on the every everyday report in viber at 6 PM" + "include it in the every 2 hr report"
   {v:15.18, d:'2026-12-10', items:[
     'Dashboard › Driver ranking per account: Save (JPEG or PDF) now makes a clean report picture: each account with its Top and Bottom drivers one under the other, then the drivers not ranked yet. Before, the Top and Bottom tables were drawn on top of each other. A Generate report button sits beside Refresh too.',
@@ -18130,6 +18170,120 @@ if($('homeRefresh')) $('homeRefresh').onclick = () => { HM.at = 0; loadHome(true
   const _out = signOut;
   signOut = function(){ try{ if(!$('vgate').hidden) vgClose(); if(!$('tour').hidden){ TOUR.done = null; $('tour').hidden = true; } ALR.back = false; HM.at = 0; HM.trips = null; HM.od = HM.idle = HM.ns = HM.pl = null; }catch(e){} return _out.apply(this, arguments); };
 }
+/* ---- CHRISTMAS (MANU 2026-12-11 "make it christmas theme with music until December 31") ----
+   From Dec 1 to Dec 31, 2026 (Manila date): falling snow, Christmas lights under the top bar, a Santa hat on the logo, a greeting on
+   the sign-in card and Christmas music. The music is made by the phone/PC itself (WebAudio, old public carols, no files), plays after the
+   first tap (browsers do not let a page start sound by itself), pauses when the app is hidden, and the red round music button bottom-left
+   turns it off/on. Each phone/PC can turn the look or the music off in Settings (jmti_xmas=0, jmti_xmusic=0). On Jan 1 it all goes away. */
+const XM = {from: '2026-12-01', to: '2026-12-31', ac: null, gain: null, on: false, timer: 0, song: 0, i: 0, at: 0};
+const xmDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const xmSeason = () => { const d = xmDay(); return d >= XM.from && d <= XM.to; };
+const xmLookOn = () => xmSeason() && store('jmti_xmas') !== '0';
+const xmMusicOn = () => xmLookOn() && store('jmti_xmusic') !== '0';
+const XM_HAT = '<svg class="xm-hat" viewBox="0 0 60 52" aria-hidden="true"><path d="M8 40 C14 18 30 4 50 10 C44 16 42 26 46 38 Z" fill="#E21F2B"/><path d="M14 30 C22 18 34 10 48 11" fill="none" stroke="#FF6B6B" stroke-width="3" opacity=".6"/><rect x="4" y="36" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="51" cy="11" r="6.5" fill="#fff"/></svg>';
+function xmApply(){
+  const on = xmLookOn(), h = document.documentElement;
+  h.classList.toggle('xmas', on);
+  document.querySelectorAll('#xmFx,.xm-lights,.xm-hat,.xm-greet').forEach(e => e.remove());
+  if(on){
+    const fx = document.createElement('div'); fx.id = 'xmFx'; fx.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 700 ? 22 : 42, r = (a, b) => a + Math.random() * (b - a);
+    fx.innerHTML = Array.from({length: n}, () => `<i style="--x:${r(0, 100).toFixed(1)}vw;--s:${r(9, 22).toFixed(0)}px;--o:${r(.45, .95).toFixed(2)};--d:${r(9, 20).toFixed(1)}s;--dl:-${r(0, 20).toFixed(1)}s;--w:${r(-40, 40).toFixed(0)}px">${Math.random() < .5 ? '❄' : '•'}</i>`).join('');
+    const bg = $('bgFx'); if(bg) bg.after(fx); else document.body.prepend(fx);
+    const top = document.querySelector('header.top');
+    if(top){ const l = document.createElement('div'); l.className = 'xm-lights'; l.setAttribute('aria-hidden', 'true');
+      l.innerHTML = Array.from({length: innerWidth < 700 ? 12 : 28}, (_, i) => `<b style="--dl:-${(i * .37 % 1.6).toFixed(2)}s"></b>`).join(''); top.appendChild(l); }
+    const br = document.querySelector('header.top .brand'); if(br) br.insertAdjacentHTML('afterbegin', XM_HAT);
+    const lc = document.querySelector('#loginForm'); if(lc){ lc.insertAdjacentHTML('afterbegin', XM_HAT); const h1 = lc.querySelector('h1'); if(h1) h1.insertAdjacentHTML('afterend', '<div class="xm-greet">Merry Christmas from JMTI! 🎄</div>'); }
+  }
+  let b = $('xmMus');
+  if(on && !b){ b = document.createElement('button'); b.type = 'button'; b.id = 'xmMus'; b.textContent = '🎵'; document.body.appendChild(b);
+    b.onclick = e => { e.stopPropagation(); const want = !XM.on; store('jmti_xmusic', want ? null : '0'); want ? xmPlay() : xmStop(); toast(want ? 'Christmas music on' : 'Christmas music off'); }; }
+  if(!on && b) b.remove();
+  if(!xmMusicOn()) xmStop(); else xmBtn();
+}
+function xmBtn(){ const b = $('xmMus'); if(!b) return; b.classList.toggle('on', XM.on); b.classList.toggle('off', !XM.on);
+  b.title = XM.on ? 'Christmas music: on (tap to turn off)' : 'Christmas music: off (tap to play)'; b.setAttribute('aria-label', b.title); }
+
+/* Old carols (public domain), notes as NAME+OCTAVE:beats, R = rest. bpm = beats per minute of the numbers used. */
+const XM_SONGS = [
+  {n: 'Jingle Bells', bpm: 200, bell: 1, m: 'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 ' +
+    'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4'},
+  {n: 'We Wish You a Merry Christmas', bpm: 170, m: 'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 ' +
+    'D4:1 G4:1 G4:1 G4:1 F#4:2 F#4:1 G4:1 F#4:1 E4:1 D4:2 A4:1 B4:1 A4:.5 A4:.5 G4:.5 G4:.5 D5:1 D4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3'},
+  {n: 'Deck the Halls', bpm: 150, m: 'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 ' +
+    'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 ' +
+    'D4:1.5 E4:.5 F4:1 D4:1 E4:1.5 F4:.5 G4:1 D4:1 E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 ' +
+    'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4:1 D4:1 C4:2'},
+  {n: 'Silent Night', bpm: 150, m: 'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 ' +
+    'A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:5'}
+].map(s => ({...s, notes: s.m.split(' ').map(t => { const [p, b] = t.split(':'); return [p, Number(b)]; })}));
+function xmHz(p){
+  if(p === 'R') return 0;
+  const m = /^([A-G])(#?)(\d)$/.exec(p); if(!m) return 0;
+  const midi = 12 * (Number(m[3]) + 1) + {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11}[m[1]] + (m[2] ? 1 : 0);
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+/* music-box note: a sine with a soft bell overtone that fades out */
+function xmNote(f, t, len){
+  const ac = XM.ac;
+  [[f, .16, 'sine'], [f * 2, .05, 'sine'], [f * 3.01, .025, 'triangle']].forEach(([hz, v, ty]) => {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = ty; o.frequency.value = hz;
+    const end = t + Math.max(.35, Math.min(len * 1.4, 1.6));
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, end);
+    o.connect(g).connect(XM.gain); o.start(t); o.stop(end + .05);
+  });
+}
+/* soft low note under the melody on each bar start, and sleigh bells (short bright noise) for Jingle Bells */
+function xmBass(f, t){ const ac = XM.ac, o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f / 2;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+  o.connect(g).connect(XM.gain); o.start(t); o.stop(t + 1); }
+function xmJingle(t){
+  const ac = XM.ac; if(!XM.noise){ const b = ac.createBuffer(1, ac.sampleRate * .2, ac.sampleRate), d = b.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; XM.noise = b; }
+  const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = XM.noise; hp.type = 'highpass'; hp.frequency.value = 7000;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+  s.connect(hp).connect(g).connect(XM.gain); s.start(t); s.stop(t + .15);
+}
+function xmTick(){
+  const ac = XM.ac; if(!ac || !XM.on) return;
+  while(XM.at < ac.currentTime + .6){
+    const s = XM_SONGS[XM.song], beat = 60 / s.bpm;
+    if(XM.i >= s.notes.length){ XM.song = (XM.song + 1) % XM_SONGS.length; XM.i = 0; XM.beat = 0; XM.at += 2.2; continue; }
+    const [p, b] = s.notes[XM.i++], f = xmHz(p), len = b * beat;
+    if(f){ xmNote(f, XM.at, len); if((XM.beat || 0) % 4 === 0) xmBass(f, XM.at); }
+    if(s.bell) for(let k = 0; k < b; k++) xmJingle(XM.at + k * beat);
+    XM.beat = (XM.beat || 0) + b; XM.at += len;
+  }
+}
+function xmPlay(){
+  if(!xmLookOn()) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!XM.ac){ XM.ac = new AC(); XM.gain = XM.ac.createGain(); XM.gain.gain.value = .55; XM.gain.connect(XM.ac.destination); }
+    if(XM.ac.state === 'suspended') XM.ac.resume();
+    if(!XM.on){ XM.on = true; XM.at = XM.ac.currentTime + .15; clearInterval(XM.timer); XM.timer = setInterval(xmTick, 120); xmTick(); }
+  }catch(e){}
+  xmBtn();
+}
+function xmStop(){
+  XM.on = false; clearInterval(XM.timer); XM.timer = 0;
+  if(XM.ac){ try{ XM.gain.disconnect(); XM.gain = XM.ac.createGain(); XM.gain.gain.value = .55; XM.gain.connect(XM.ac.destination); XM.ac.suspend(); }catch(e){} }
+  xmBtn();
+}
+/* the first tap or key anywhere starts the music (browsers allow sound only after one) */
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, function xmFirst(e){
+  if(e.target && e.target.closest && e.target.closest('#xmMus')) return;
+  if(XM.started) return; XM.started = true;
+  if(xmMusicOn()) xmPlay();
+}, {capture: true, passive: true}));
+document.addEventListener('visibilitychange', () => {
+  if(!XM.ac) return;
+  if(document.hidden){ if(XM.on){ XM.paused = true; xmStop(); } }
+  else if(XM.paused){ XM.paused = false; if(xmMusicOn()) xmPlay(); }
+});
+xmApply();
+setInterval(() => { const on = xmLookOn(); if(on !== document.documentElement.classList.contains('xmas')) xmApply(); }, 10 * 60e3);   // Jan 1: the look goes away by itself
+
 window.__JMTI_READY = true;
 { const _be = document.getElementById('bootErr'); if(_be && !window.__jmtiErr) _be.style.display = 'none'; }   // 14.6.2: started fine, so no start-up bar
 start();
