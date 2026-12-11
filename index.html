@@ -2493,6 +2493,31 @@ html.xmas header.top{border-bottom:3px solid transparent;border-image:repeating-
 @media (max-width:700px){#xmMus{width:38px;height:38px;font-size:17px;left:14px;bottom:84px}}
 html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2,10,53,.7)}
 @media (max-width:700px){header.top .xm-hat{display:none}}
+/* ---- CHRISTMAS DANCER (MANU 2026-12-11 "until december 31, when submitting, generate a dancing body with the head of the user wearing a christmas costume") ---- */
+#xmDance{position:fixed;left:50%;bottom:18px;z-index:2147483000;pointer-events:none;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;
+  animation:xmDIn .35s cubic-bezier(.2,1.4,.4,1) both}
+#xmDance.out{animation:xmDOut .4s ease-in both}
+#xmDance svg{width:170px;height:255px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+#xmDance svg g{transform-box:view-box}
+#xmDance .xd-all{animation:xmDBob .42s ease-in-out infinite alternate;transform-origin:100px 250px}
+#xmDance .xd-head{animation:xmDHead .42s ease-in-out infinite alternate;transform-origin:100px 96px}
+#xmDance .xd-al{animation:xmDArmL .42s ease-in-out infinite alternate;transform-origin:68px 108px}
+#xmDance .xd-ar{animation:xmDArmR .42s ease-in-out -.21s infinite alternate;transform-origin:132px 108px}
+#xmDance .xd-ll{animation:xmDLegL .42s ease-in-out infinite alternate;transform-origin:88px 188px}
+#xmDance .xd-lr{animation:xmDLegR .42s ease-in-out infinite alternate;transform-origin:112px 188px}
+#xmDance .xd-cap{margin-top:-4px;background:linear-gradient(90deg,#C8102E,#1E8E3E);color:#fff;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;
+  border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.3);text-align:center;max-width:86vw}
+#xmDance .xd-sp{position:absolute;font-size:20px;animation:xmDSp 1.1s ease-out infinite;opacity:0}
+@keyframes xmDIn{from{transform:translateX(-50%) translateY(120%) scale(.6);opacity:0}to{transform:translateX(-50%);opacity:1}}
+@keyframes xmDOut{to{transform:translateX(-50%) translateY(130%) scale(.7);opacity:0}}
+@keyframes xmDBob{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-10px) rotate(5deg)}}
+@keyframes xmDHead{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes xmDArmL{from{transform:rotate(25deg)}to{transform:rotate(150deg)}}
+@keyframes xmDArmR{from{transform:rotate(-25deg)}to{transform:rotate(-150deg)}}
+@keyframes xmDLegL{from{transform:rotate(-4deg)}to{transform:rotate(28deg)}}
+@keyframes xmDLegR{from{transform:rotate(-28deg)}to{transform:rotate(4deg)}}
+@keyframes xmDSp{0%{opacity:0;transform:translateY(0) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+@media (max-width:700px){#xmDance svg{width:130px;height:195px}#xmDance{bottom:12px}#xmDance .xd-cap{font-size:12.5px;padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -4046,6 +4071,7 @@ function openSettings(){
       row('anim', '✨', 'Animations', 'Moving effects and drifting logos, on this phone or PC only', ` role="switch" aria-checked="${!animOff()}"`),
       xmSeason() ? row('xmas', '🎄', 'Christmas look', 'Snow, lights and Santa hat until December 31, on this phone or PC only', ` role="switch" aria-checked="${store('jmti_xmas') !== '0'}"`) : '',
       xmSeason() ? row('xmusic', '🎵', 'Christmas music', 'Carols after your first tap, on this phone or PC only', ` role="switch" aria-checked="${xmMusicOn()}"`) : '',
+      xmSeason() ? row('xdance', '💃', 'Dancing after save', 'You in a Christmas costume, after each save, until December 31', ` role="switch" aria-checked="${store('jmti_xdance') !== '0'}"`) : '',
       row('snd', '🔊', 'Sounds', 'Soft click and chime for saves, messages and alerts, on this phone or PC only', ` role="switch" aria-checked="${store('jmti_snd') === '1'}"`),
       badgeAsk() ? row('badge', '🔔', 'Show the count on the app icon', 'Unread chats on the JMTI icon') : '',
       row('tab', '↻', 'Refresh this tab', 'Read the newest data now'),
@@ -4071,6 +4097,7 @@ function openSettings(){
     const k = b.dataset.set;
     if(k === 'anim'){ const on = animOff(); store('jmti_noanim', on ? null : '1'); document.documentElement.classList.toggle('noanim', !on); b.setAttribute('aria-checked', String(on)); toast(on ? 'Animations on' : 'Animations off'); return; }
     if(k === 'xmas'){ const on = store('jmti_xmas') === '0'; store('jmti_xmas', on ? null : '0'); xmApply(); b.setAttribute('aria-checked', String(on)); const mb = $('popBody').querySelector('[data-set="xmusic"]'); if(mb) mb.setAttribute('aria-checked', String(xmMusicOn())); toast(on ? 'Christmas look on' : 'Christmas look off'); return; }
+    if(k === 'xdance'){ const on = store('jmti_xdance') === '0'; store('jmti_xdance', on ? null : '0'); b.setAttribute('aria-checked', String(on)); toast(on ? 'Dancing after save on' : 'Dancing after save off'); if(on){ XM.danceAt = 0; xmDance(); } return; }
     if(k === 'xmusic'){ const on = !xmMusicOn(); if(on && store('jmti_xmas') === '0'){ store('jmti_xmas', null); xmApply(); } store('jmti_xmusic', on ? null : '0'); on ? xmPlay() : xmStop(); b.setAttribute('aria-checked', String(on)); toast(on ? 'Christmas music on' : 'Christmas music off'); return; }
     if(k === 'snd'){ const on = store('jmti_snd') !== '1'; store('jmti_snd', on ? '1' : null); b.setAttribute('aria-checked', String(on)); if(on) fxSound('chat'); toast(on ? 'Sounds on' : 'Sounds off'); return; }
     if(k === 'badge'){ Notification.requestPermission().then(() => { updateAppBadge.last = null; updateAppBadge(); b.remove(); }).catch(() => {}); return; }
@@ -4897,7 +4924,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.19, APP_VERSION_DATE = '2026-12-11';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.2, APP_VERSION_DATE = '2026-12-11';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4928,6 +4955,10 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-11 "until december 31, when submitting, generate a dancing body wth the head of the user wearing a christmas costume"
+  {v:15.2, d:'2026-12-11', items:[
+    'Until December 31: after you save or submit something, a little dancer pops up at the bottom of the screen for 3 seconds, with your profile photo as the head (your initials if you have no photo), dressed as Santa, an elf or a reindeer. It never blocks your work.',
+    'It does not dance after deletes, cancels, chat or My day. Settings › Dancing after save turns it off on this phone or PC; turning Animations off stops it too.']},
   // MANU 2026-12-11 "make it christmas theme with music until December 31"
   {v:15.19, d:'2026-12-11', items:[
     'Christmas look until December 31: falling snow, Christmas lights under the top bar, a Santa hat on the JMTI logo and a Merry Christmas greeting on the sign-in screen. On January 1 it goes away by itself.',
@@ -18283,6 +18314,56 @@ document.addEventListener('visibilitychange', () => {
 });
 xmApply();
 setInterval(() => { const on = xmLookOn(); if(on !== document.documentElement.classList.contains('xmas')) xmApply(); }, 10 * 60e3);   // Jan 1: the look goes away by itself
+
+/* ---- CHRISTMAS DANCER (MANU 2026-12-11 "until december 31, when submitting, generate a dancing body with the head of the user wearing a christmas costume") ----
+   After a save the person started (Save / Submit / Add …) works, a cartoon body dances at the bottom of the screen for about 3 seconds,
+   with the person's profile photo as the head (initials if no photo), in a Santa, elf or reindeer costume picked at random. Never blocks a tap.
+   Only in the Christmas season (xmLookOn), with Animations on, and not after deletes, cancels, chat, My day or read marks. Settings › Dancing after save turns it off (jmti_xdance=0). */
+const XD_SKIP = /^(chat|myday|md|mark|acctRead)|Seen$|Read|React|Delete|delete|Cancel|cancel|Dismiss/;
+const xdOn = () => xmLookOn() && store('jmti_xdance') !== '0' && fxOn();
+const XD_SUITS = [
+  {n: 'santa', suit: '#D2202F', dark: '#9E1622', trim: '#FFFFFF', glove: '#1C1C1C', boot: '#1C1C1C'},
+  {n: 'elf', suit: '#1E9E4A', dark: '#137034', trim: '#D2202F', glove: '#D2202F', boot: '#7A3E12'},
+  {n: 'deer', suit: '#8A5A2E', dark: '#5E3B1C', trim: '#F4E6CF', glove: '#5E3B1C', boot: '#3B2412'}
+];
+function xdSvg(photo, name, c){
+  const ini = String(name || '?').split(/[\s,]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const id = 'xd' + Date.now();
+  const face = photo
+    ? `<clipPath id="${id}c"><circle cx="100" cy="66" r="31"/></clipPath><circle cx="100" cy="66" r="33" fill="#fff"/><image href="${esc(photo)}" x="69" y="35" width="62" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}c)"/>`
+    : `<circle cx="100" cy="66" r="33" fill="#F3C9A1" stroke="#fff" stroke-width="2"/><text x="100" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="#7A3E12" font-family="system-ui,sans-serif">${esc(ini)}</text>`;
+  const hat = c.n === 'santa'
+    ? `<path d="M70 50 Q86 8 124 16 Q148 22 158 50 L148 52 Q138 34 124 32 L130 50 Z" fill="#D2202F"/><rect x="64" y="42" width="72" height="13" rx="6.5" fill="#fff"/><circle cx="156" cy="52" r="8" fill="#fff"/>`
+    : c.n === 'elf'
+    ? `<path d="M70 48 Q96 30 130 48 Q138 20 164 8 Q118 6 70 48 Z" fill="#1E9E4A"/><path d="M66 44 L134 44 L134 54 L66 54 Z" fill="#D2202F"/><path d="M70 44 L78 54 M86 44 L94 54 M102 44 L110 54 M118 44 L126 54" stroke="#fff" stroke-width="3"/><circle cx="165" cy="9" r="6" fill="#F5C518" stroke="#B8860B"/>`
+    : `<g fill="none" stroke="#7A4A1E" stroke-width="6" stroke-linecap="round"><path d="M80 40 L66 8 M72 22 L56 18 M68 12 L60 2"/><path d="M120 40 L134 8 M128 22 L144 18 M132 12 L140 2"/></g><circle cx="100" cy="86" r="6" fill="#E21F2B" stroke="#fff" stroke-width="1.5"/>`;
+  const arm = (x, cls) => `<g class="${cls}"><rect x="${x - 8}" y="102" width="16" height="58" rx="8" fill="${c.suit}"/><rect x="${x - 9}" y="146" width="18" height="8" rx="3" fill="${c.trim}"/><circle cx="${x}" cy="164" r="9" fill="${c.glove}"/></g>`;
+  const leg = (x, bx, cls) => `<g class="${cls}"><rect x="${x - 9}" y="184" width="18" height="62" rx="8" fill="${c.dark}"/><ellipse cx="${bx}" cy="250" rx="15" ry="9" fill="${c.boot}"/>${c.n === 'elf' ? `<circle cx="${bx + (bx < 100 ? -14 : 14)}" cy="244" r="4" fill="#F5C518"/>` : ''}</g>`;
+  return `<svg viewBox="0 0 200 262" aria-hidden="true"><g class="xd-all">
+    ${leg(88, 84, 'xd-ll')}${leg(112, 116, 'xd-lr')}
+    <path d="M66 100 Q100 92 134 100 L142 190 Q100 198 58 190 Z" fill="${c.suit}"/>
+    <path d="M58 182 Q100 190 142 182 L143 194 Q100 202 57 194 Z" fill="${c.trim}"/>
+    <rect x="96" y="100" width="8" height="84" fill="${c.trim}" opacity=".9"/>
+    <rect x="61" y="150" width="78" height="12" fill="#1C1C1C"/><rect x="90" y="147" width="20" height="18" rx="3" fill="none" stroke="#F5C518" stroke-width="3.5"/>
+    ${arm(68, 'xd-al')}${arm(132, 'xd-ar')}
+    <g class="xd-head"><rect x="92" y="92" width="16" height="10" fill="${c.trim}"/>${face}${hat}</g>
+  </g></svg>`;
+}
+function xmDance(){
+  if(!xdOn() || !S.me || document.hidden) return;
+  const now = Date.now(); if(now - (XM.danceAt || 0) < 6000) return; XM.danceAt = now;
+  const old = $('xmDance'); if(old) old.remove();
+  const c = XD_SUITS[Math.floor(Math.random() * XD_SUITS.length)];
+  const first = (w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '')(String(S.me.name || '').split(/[\s,]+/).filter(Boolean)[0]);
+  const d = document.createElement('div'); d.id = 'xmDance'; d.setAttribute('aria-hidden', 'true');
+  const sp = ['✨', '🎄', '⭐', '🎁', '❄'].map((e, i) => `<span class="xd-sp" style="left:${[8, 82, 18, 72, 45][i]}%;top:${[30, 20, 60, 55, 5][i]}%;animation-delay:${i * .22}s">${e}</span>`).join('');
+  d.innerHTML = xdSvg(photoOf(S.me.username), S.me.name, c) + sp + `<div class="xd-cap">Saved! Merry Christmas${first ? ', ' + esc(first) : ''}! 🎄</div>`;
+  document.body.appendChild(d);
+  setTimeout(() => d.classList.add('out'), 3000);
+  setTimeout(() => d.remove(), 3450);
+}
+{ const _svEnd2 = svEnd;
+  svEnd = function(fn, b, ok){ _svEnd2(fn, b, ok); if(ok && !SV_QUIET.includes(fn) && !XD_SKIP.test(fn)) setTimeout(xmDance, 250); }; }
 
 window.__JMTI_READY = true;
 { const _be = document.getElementById('bootErr'); if(_be && !window.__jmtiErr) _be.style.display = 'none'; }   // 14.6.2: started fine, so no start-up bar
