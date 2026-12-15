@@ -11,11 +11,35 @@
    frame to the full length of the page, so the chat button, the endorsement button and the phone top bar scrolled away with the page.
    There the page now scrolls inside its own body, so things pinned to the screen stay pinned. The GitHub app is not in a frame: no change. */
 (function(){ var d = document.documentElement; try{ if(window.self !== window.top && matchMedia('(pointer:coarse)').matches) d.classList.add('inframe'); }catch(e){} })();
+/* Faster mode (15.2.1, MANU 2026-12-14 "do step 3"): on slow phones and PCs the moving effects (blur behind glass, drifting logos,
+   snow, Christmas music and dancer, animations) cost more than the app itself, so they are left out. Settings > Faster mode:
+   jmti_lite '1' on, '0' off, nothing = Auto (on when the browser says the device has 4 GB of memory or less, Data saver is on,
+   or this app measured slow frames here before: jmti_slow, see liteProbe). */
+function liteAuto(){ try{ var n = navigator, m = n.deviceMemory, c = n.connection; return (m && m <= 4) || !!(c && c.saveData) || localStorage.getItem('jmti_slow') === '1'; }catch(e){ return false; } }
+function liteOn(){ var v = null; try{ v = localStorage.getItem('jmti_lite'); }catch(e){} return v === '1' || (v !== '0' && liteAuto()); }
+document.documentElement.classList.toggle('lite', liteOn());
 function pgY(){ return window.scrollY || (document.body && document.body.scrollTop) || 0; }   // how far the page is scrolled (either way)
 function pgTop(){ window.scrollTo(0, 0); if(document.body) document.body.scrollTop = 0; }
 </script>
 <style>
 html.inframe{height:100%;overflow:hidden}
+/* Faster mode (15.2.1): nothing blurs what is behind it (the costliest effect on slow phones); panels get solid backgrounds */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite #bgFx .bglogo,html.lite #xmFx{display:none!important}
+html.lite .panel,html.lite .kpi,html.lite .tbl-wrap,html.lite .xcard,html.lite .popbox,html.lite .drawer,html.lite .login .card{background:#fff}
+html.lite header.top{background:rgba(4,16,74,.96)}
+/* Seamless saving (15.2.2, MANU 2026-12-14 "when submitting, it loads a long time, how can you make it seamless"): the Submitting box
+   no longer covers the screen. A small "Saving…" pill sits at the bottom while the save runs (taps pass through, people keep working),
+   then turns into a green "Saved" check. The pressed button still spins and can't be pressed twice. */
+html body .submit-ov{inset:auto;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:none!important;padding:0;cursor:auto;pointer-events:none;z-index:9600;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .submit-box{flex-direction:row;gap:10px;padding:9px 16px 9px 10px;width:auto;max-width:calc(100vw - 32px);border-radius:999px;box-shadow:0 10px 30px -8px rgba(2,10,53,.45);text-align:left}
+html body .submit-box .logo-load{display:none}
+html body .submit-box > b:not(.sv-ok-t)::before{content:"";display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border-radius:50%;border:2.5px solid rgba(46,91,255,.25);border-top-color:#2E5BFF;animation:svSpin .8s linear infinite}
+@keyframes svSpin{to{transform:rotate(360deg)}}
+html body .submit-box .submit-sec,html body .submit-box small{display:none}
+html body .submit-box b{font-size:14px;white-space:nowrap}
+html body .submit-ov.sv-ok .sv-ok-ic{width:26px;height:26px;font-size:15px}
+html body .submit-ov.sv-ok .submit-box b.sv-ok-t{font-size:14px}
 :where(html.inframe) body{height:100%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 /* charge change requests (MANU 2026-11-18) */
 .crq-note{margin:8px 0;padding:9px 12px;border-radius:12px;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.45);font-size:13px;line-height:1.45}
@@ -3400,8 +3424,8 @@ html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2
     <div class="popfoot" id="popFoot"></div>
   </div>
 </div>
-<div class="submit-ov" id="submitOv" hidden role="alertdialog" aria-live="assertive" aria-label="Submitting">
-  <div class="submit-box"><div class="logo-load"><img class="logo-copy" alt=""><span class="lroad"></span></div><span class="submit-sec" id="submitSec">5</span><b>Submitting… please wait</b><small>Saving to the sheet. Don't close or refresh the page.</small><span class="sv-ok-ic" aria-hidden="true">✓</span><b class="sv-ok-t">Saved</b></div>
+<div class="submit-ov" id="submitOv" hidden role="status" aria-live="polite" aria-label="Saving">
+  <div class="submit-box"><div class="logo-load"><img class="logo-copy" alt=""><span class="lroad"></span></div><span class="submit-sec" id="submitSec">…</span><b>Saving…</b><small>Saving to the sheet. Don't close or refresh the page.</small><span class="sv-ok-ic" aria-hidden="true">✓</span><b class="sv-ok-t">Saved</b></div>
 </div>
 <div class="logo-loader" id="loadLogo" hidden aria-live="polite"><div class="logo-load"><img class="logo-copy" alt=""><span class="lroad"></span></div><span>Loading…</span></div>
 <div class="toast" id="toast" role="status"></div>
@@ -3486,6 +3510,13 @@ const HOLD_ST = ['garage', 'garage meycauayan', 'garage canlubang', 'garage san 
 const isHoldRow = t => HOLD_ST.includes(statusText(t).toLowerCase().replace(/\s+/g, ' ').trim());   // GARAGE LOADED: not a trip, but the truck counts as active (MANU 2026-10-13)
 /** Status choices with the garages together at the end (MANU 2026-10-28 "add status garage canlubang, garage meycauayan, garage san fernando"). */
 const GARAGE_PICK = ['GARAGE CANLUBANG', 'GARAGE MEYCAUAYAN', 'GARAGE SAN FERNANDO', 'GARAGE LOADED CANLUBANG', 'GARAGE LOADED MEYCAUAYAN', 'GARAGE LOADED SAN FERNANDO', 'GARAGE LOADED'];
+/** GARAGE reason (15.2.3, MANU 2026-12-14): any status that starts with GARAGE asks why; the reason (t.garWhy, GARAGE REASON column) shows in WAITING FOR. */
+const isGarSt = s => /^garage\b/i.test(String(s || '').trim());
+const GAR_WHY_HINTS = ['NO SHIPMENT', 'NO DRIVER', 'NO HELPER', 'FOR REPAIR', 'PMS', 'WAITING FOR SCHEDULE', 'WAITING FOR DOCUMENTS'];
+function garWhyBox(pre, t, shown, dataK){
+  return `<label class="f full gar-why" id="${pre}GarW"${shown ? '' : ' hidden'}>Why is the truck in the garage? <span class="hint" style="display:inline">(shows in WAITING FOR)</span><input id="${pre}Gar"${dataK ? ' data-k="garWhy"' : ''} list="${pre}GarL" maxlength="150" autocomplete="off" placeholder="e.g. NO SHIPMENT" value="${esc((t && t.garWhy) || '')}"><datalist id="${pre}GarL">${GAR_WHY_HINTS.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>`;
+}
+const GAR_WHY_TOAST = 'Type why the truck is in the garage. It shows in WAITING FOR.';
 function statusOpts(list, cur){
   list = list.filter(x => x.toUpperCase() !== 'GARAGE' || x === cur);   // plain "Garage" only shows on a trip that already has it (MANU 2026-11-02)
   const isG = x => /^garage\b/i.test(x), g = GARAGE_PICK.filter(x => !list.some(y => y.toUpperCase()===x)).concat(list.filter(isG));
@@ -3752,7 +3783,8 @@ function toast(msg, err, ms){
   const t=$('toast'); t.textContent=msg; t.className='toast'+(err?' err':''); t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms || (err?6000:2600)); }
 
 const WRITES = ['payMoneySave','irClaimSave','pwReqReset','pwReqDismiss','taskSave','taskStatus','taskSeen','leaveSave','leaveDelete','mpContactSave','chargeSave','chargeDelete','chargeRequest','chargeReqDecide','chargeReqCancel','savePlannedTrips','deleteTrip','restoreTrip','saveAppRules','markShiftRead','editShiftNote','saveClient','setIdleReason','applyInactive','addTrips','editTrip','cancelTrip','encodeTrip','podSave','uploadPod','billingSave','saveRoute','saveAssignments','saveManpower','saveUser','saveTruck','changePassword','podCheckMany','billingCheckMany','dispatchAddTrip','acctSave','acctCancel','acctReadPhoto','payrollSave','savePayrollRates','savePayRates','saveClientInfo','saveClientDetails','saveRates','routeHardshipSave','saveRouteKm','savePayment','cancelPayment','opsSave','truckDocSave','socialSave','vbSave'];
-const SUBMIT_MS = 5000;
+window.addEventListener('beforeunload', e => { if(typeof submitting !== 'undefined' && submitting > 0){ e.preventDefault(); e.returnValue = ''; } });   // a save still running: the browser asks before the page closes (15.2.2)
+const SUBMIT_MS = 0;   // no fixed 5-second wait any more (15.2.2, MANU 2026-12-14 "remove the 5 seconds loading"): the box shows only while the save runs
 let submitting = 0, submitUntil = 0, submitTimer = null;
 /* Save buttons (MANU 2026-11-06 pick 13): the button pressed just before a save gets a spinner, then a green check,
    and can't be pressed again while it saves; the Submitting box ends with a green "Saved" check. */
@@ -3950,6 +3982,10 @@ function callFast(fn, args, apply, have){
   return call(fn, ...args).then(v => { fresh = true; apply(v); return v; });
 }
 
+/** Opens faster (15.2.1, MANU 2026-12-14 "do step 2"): this browser's saved answer for a read, or undefined (never waits for the server).
+ *  Tabs that used to show "Loading…" until the server answered now draw the saved copy at once and swap in the fresh answer. */
+function rcFirst(fn, args){ return rcGet(fn, args || []).then(r => r ? r.v : undefined, () => undefined); }
+
 function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
 function lsGet(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
 function lsSet(k, v){
@@ -3964,7 +4000,7 @@ function lsSet(k, v){
     }
   }
 }
-function lsClearData(){ try{ Object.keys(localStorage).filter(k => /^jmti_(t_|tkeys|d_|dkeys|dh|boot|fleet|people|sum|rem|pay)/.test(k)).forEach(k => localStorage.removeItem(k)); }catch(e){} }
+function lsClearData(){ try{ Object.keys(localStorage).filter(k => /^jmti_(t_|tkeys|d_|dkeys|dh|boot|fleet|people|sum|rem|pay|tk_)/.test(k)).forEach(k => localStorage.removeItem(k)); }catch(e){} }
 
 let pendingPw = '';
 function showLogin(msg){
@@ -4028,7 +4064,7 @@ $('helloCard').onclick = e => { if(e.target.closest('[data-myprof]')) openProfil
 /* Settings (MANU 2026-11-06 "add settings gear button"): one gear in the top bar holds the things that were spread around
    the app: profile, password, version / What changed, animations on/off, app-icon count, reload, who is online, sign out.
    Only settings that already existed; Animations is saved on this phone/PC (localStorage jmti_noanim). */
-const animOff = () => store('jmti_noanim') === '1';
+const animOff = () => store('jmti_noanim') === '1' || liteOn();   // Faster mode stops them too (15.2.1)
 document.documentElement.classList.toggle('noanim', animOff());
 const THEMES = [['std', 'Standard'], ['day', '☀️ Day'], ['night', '🌙 Night'], ['color', '🎨 My color']];
 /* My color: C, M, Y, K 0–100 saved as "c,m,y,k" (jmti_tcolor); RGB = 255 × (1 − C) × (1 − K) and so on */
@@ -4053,6 +4089,34 @@ function themeSet(t){
   const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = t === 'day' ? '#0A27B5' : t === 'color' ? getComputedStyle(h).getPropertyValue('--tc3').trim() || '#020A35' : '#020A35';
 }
 themeSet(themeNow());
+/** Faster mode on or off from Settings (15.2.1). On: the effects stop now. Off: the page reloads so the logos and snow come back. */
+function liteSet(on){
+  store('jmti_lite', on ? '1' : '0'); if(!on) store('jmti_slow', null);
+  if(on){ liteApply(); toast('Faster mode on: fewer effects on this phone or PC.'); return; }
+  toast('Faster mode off. Reloading with the effects…'); setTimeout(() => location.reload(), 900);
+}
+function liteApply(){
+  const h = document.documentElement; h.classList.add('lite'); h.classList.add('noanim');
+  document.querySelectorAll('#bgFx .bglogo,#xmFx,#xmDance').forEach(e => e.remove());
+  if(typeof xmStop === 'function' && typeof XM !== 'undefined' && XM.on && store('jmti_xmusic') !== '1') xmStop();
+}
+/** Slow phones that do not say how much memory they have (iPhones, most PCs): a few seconds after the app opens, the time between
+ *  screen frames is measured once per open. Under about 25 frames a second means a slow device: Faster mode turns on by itself
+ *  (jmti_slow), with a notice; Settings > Faster mode turns it off again. */
+function liteProbe(){
+  if(liteProbe.done || liteOn() || store('jmti_lite') === '0' || store('jmti_noanim') === '1' || !window.requestAnimationFrame) return;
+  liteProbe.done = 1;
+  setTimeout(() => {
+    if(document.hidden || liteOn()) return;
+    const gaps = []; let last = 0;
+    const step = t => { if(document.hidden) return; if(last) gaps.push(t - last); last = t; if(gaps.length < 90) requestAnimationFrame(step); else judge(); };
+    const judge = () => {
+      gaps.sort((a, b) => a - b); const mid = gaps[gaps.length >> 1];
+      if(mid > 40){ store('jmti_slow', '1'); liteApply(); toast('⚡ Faster mode turned on: this phone or PC was slow with the moving effects. Settings > Faster mode turns it off.', false, 7000); }
+    };
+    requestAnimationFrame(step);
+  }, 6000);
+}
 function openSettings(){
   if(S.odLocked && !$('pop').hidden && $('pop').classList.contains('odlock')) return;   // the overdue lock stays on top
   const row = (k, ic, t, sub, extra) => `<button type="button" class="setr${k==='out' ? ' danger' : ''}" data-set="${k}"${extra || ''}><span class="si">${ic}</span><span class="st">${t}${sub ? `<small>${sub}</small>` : ''}</span>${extra && extra.includes('switch') ? '<span class="sw"></span>' : '<span class="sa">›</span>'}</button>`;
@@ -4068,7 +4132,8 @@ function openSettings(){
       `<div class="setr thr"><span class="si">🎨</span><span class="st">Theme<small>Saved on this phone or PC only</small><span class="thc">${THEMES.map(([k, n]) => `<button type="button" data-theme="${k}" aria-pressed="${themeNow() === k}">${n}</button>`).join('')}</span><span class="cmyk" id="cmykBox"${themeNow() === 'color' ? '' : ' hidden'}>${['C', 'M', 'Y', 'K'].map((n, i) => `<label title="${['Cyan', 'Magenta', 'Yellow', 'Black (key)'][i]}"><span>${n}</span><input type="range" min="0" max="100" step="1" data-cm="${i}" value="${cmykGet()[i]}" aria-label="${['Cyan', 'Magenta', 'Yellow', 'Black'][i]}"><input type="number" min="0" max="100" data-cmn="${i}" value="${cmykGet()[i]}" aria-label="${['Cyan', 'Magenta', 'Yellow', 'Black'][i]} %"></label>`).join('')}<span class="cm-prev"><span class="cm-sw" id="cmSw"></span><span class="hint" id="cmTxt"></span></span><span class="cm-pre">${CMYK_PRESETS.map(([n, v]) => `<button type="button" data-cmpre="${v.join(',')}" title="${n}" aria-label="${n}" style="background:${rgbHex(cmykRgb(v))}"></button>`).join('')}</span></span></span></div>`,
       `<div class="setr thr"><span class="si">🔠</span><span class="st">Text size<small>Bigger or smaller letters, on this phone or PC only</small><span class="tsz">${TSIZES.map(([k, n]) => `<button type="button" data-tsize="${k}" aria-pressed="${tsizeNow() === k}">${n}</button>`).join('')}</span></span></div>`,
       row('tour', '🧭', 'Show me around', 'The short tour of your screens'),
-      row('anim', '✨', 'Animations', 'Moving effects and drifting logos, on this phone or PC only', ` role="switch" aria-checked="${!animOff()}"`),
+      row('lite', '⚡', 'Faster mode', 'Fewer effects so slow phones and PCs run smoothly: no blur, moving logos, animations, snow, music or dancing' + (store('jmti_lite') === null && liteAuto() ? '. Turned on by itself for this phone or PC' : '') + '. On this phone or PC only', ` role="switch" aria-checked="${liteOn()}"`),
+      row('anim', '✨', 'Animations', liteOn() ? 'Off while Faster mode is on' : 'Moving effects and drifting logos, on this phone or PC only', ` role="switch" aria-checked="${!animOff()}"`),
       xmSeason() ? row('xmas', '🎄', 'Christmas look', 'Snow, lights and Santa hat until December 31, on this phone or PC only', ` role="switch" aria-checked="${store('jmti_xmas') !== '0'}"`) : '',
       xmSeason() ? row('xmusic', '🎵', 'Christmas music', 'Carols after your first tap, on this phone or PC only', ` role="switch" aria-checked="${xmMusicOn()}"`) : '',
       xmSeason() ? row('xdance', '💃', 'Dancing after save', 'You in a Christmas costume, after each save, until December 31', ` role="switch" aria-checked="${store('jmti_xdance') !== '0'}"`) : '',
@@ -4095,10 +4160,12 @@ function openSettings(){
     if(th){ themeSet(th.dataset.theme); $('cmykBox').hidden = th.dataset.theme !== 'color'; if(th.dataset.theme === 'color') cmykApply(cmykGet()); $('popBody').querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === th))); toast('Theme: ' + th.textContent.replace(/^\S+ /, '')); return; }
     const b = e.target.closest('[data-set]'); if(!b) return;
     const k = b.dataset.set;
+    if(k === 'lite'){ liteSet(!liteOn()); b.setAttribute('aria-checked', String(liteOn())); return; }
+    if(k === 'anim' && liteOn()) return toast('Turn off Faster mode first to have animations.');
     if(k === 'anim'){ const on = animOff(); store('jmti_noanim', on ? null : '1'); document.documentElement.classList.toggle('noanim', !on); b.setAttribute('aria-checked', String(on)); toast(on ? 'Animations on' : 'Animations off'); return; }
     if(k === 'xmas'){ const on = store('jmti_xmas') === '0'; store('jmti_xmas', on ? null : '0'); xmApply(); b.setAttribute('aria-checked', String(on)); const mb = $('popBody').querySelector('[data-set="xmusic"]'); if(mb) mb.setAttribute('aria-checked', String(xmMusicOn())); toast(on ? 'Christmas look on' : 'Christmas look off'); return; }
     if(k === 'xdance'){ const on = store('jmti_xdance') === '0'; store('jmti_xdance', on ? null : '0'); b.setAttribute('aria-checked', String(on)); toast(on ? 'Dancing after save on' : 'Dancing after save off'); if(on){ XM.danceAt = 0; xmDance(); } return; }
-    if(k === 'xmusic'){ const on = !xmMusicOn(); if(on && store('jmti_xmas') === '0'){ store('jmti_xmas', null); xmApply(); } store('jmti_xmusic', on ? null : '0'); on ? xmPlay() : xmStop(); b.setAttribute('aria-checked', String(on)); toast(on ? 'Christmas music on' : 'Christmas music off'); return; }
+    if(k === 'xmusic'){ const on = !xmMusicOn(); if(on && store('jmti_xmas') === '0'){ store('jmti_xmas', null); xmApply(); } store('jmti_xmusic', on ? '1' : '0'); on ? xmPlay() : xmStop(); b.setAttribute('aria-checked', String(on)); toast(on ? 'Christmas music on' : 'Christmas music off'); return; }
     if(k === 'snd'){ const on = store('jmti_snd') !== '1'; store('jmti_snd', on ? '1' : null); b.setAttribute('aria-checked', String(on)); if(on) fxSound('chat'); toast(on ? 'Sounds on' : 'Sounds off'); return; }
     if(k === 'badge'){ Notification.requestPermission().then(() => { updateAppBadge.last = null; updateAppBadge(); b.remove(); }).catch(() => {}); return; }
     if(k === 'reload'){ closePop(); updSystem(); return; }
@@ -4502,7 +4569,7 @@ function enterApp(me){
   document.body.classList.toggle('planview', !may('dispatch'));   // POD in Truck Plan: view only (MANU 2026-11-04)
   $('loginScreen').hidden = true; $('app').hidden = false; $('loadErr').hidden = true;
   $('meName').textContent = me.name; $('meRole').textContent = me.role;
-  onlineStart(); profileStart(); setTimeout(() => bdayCheck(0), 2500); shiftStart();
+  onlineStart(); profileStart(); setTimeout(() => bdayCheck(0), 2500); shiftStart(); liteProbe();
   // POD late documents (review 2026-11-04 #10) now come in Today's alerts at sign-in (signinFlow, MANU 2026-11-07)
   S.rules = lsGet('jmti_rules') || null; call('appRules').then(r => { S.rules = r; lsSet('jmti_rules', r); }).catch(() => {});   // odometer / driver rest rules (review 2026-11-04b)
   S.pay = may('payView') ? lsGet('jmti_pay') || null : null; PAYR.at = 0; PAYR.off = false; payRatesLoad();   // salary rates for the estimated income (MANU 2026-11-16)
@@ -4924,7 +4991,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.2, APP_VERSION_DATE = '2026-12-11';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.23, APP_VERSION_DATE = '2026-12-14';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -4955,6 +5022,22 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  // MANU 2026-12-14 "when changing the status to garage, ask for reason, and the reason goes on the waiting for column"
+  {v:15.23, d:'2026-12-14', items:[
+    'Garage reason: when a trip\'s status is changed to any GARAGE (also Garage loaded), or a Garage row is added in Add trip, a box asks why the truck is in the garage. The status can\'t be saved without it.',
+    'The garage reason shows in the WAITING FOR column of the Truck Plan report and its Viber pictures. Changing the status away from the garage clears it.',
+  ]},
+  // MANU 2026-12-14 "remove the 5 seconds loading"
+  {v:15.22, d:'2026-12-14', items:[
+    'Saving is faster: the "Submitting… please wait" box no longer counts down 5 seconds after every save.',
+    'Saving no longer covers the screen: a small "Saving…" pill shows at the bottom while it saves, then a green "Saved" check. You can keep working; the button you pressed spins and cannot be pressed twice. If you try to close the page while a save is still running, the browser asks first.',
+  ]},
+  // MANU 2026-12-14 "do step 2 and step 3" (open from the saved copy at once; lighter page and effects off on slow phones)
+  {v:15.21, d:'2026-12-14', items:[
+    'Opens faster: Charges and IR, HR analytics, Accounting, System analytics and Tasks now show what this phone or PC saw last time right away, then change to the newest data when the server answers (before, they showed "Loading…" for a few seconds).',
+    'New Settings > Faster mode: no blur, drifting logos, animations, snow, Christmas music or dancing, so slow phones and PCs open and scroll smoothly. It turns on by itself on phones with 4 GB of memory or less, with Data saver on, or when the app sees the screen running slow; you can turn it off or on in Settings.',
+    'In Faster mode the Christmas music only plays if you turn it on yourself (the music button or Settings).',
+  ]},
   // MANU 2026-12-11 "until december 31, when submitting, generate a dancing body wth the head of the user wearing a christmas costume"
   {v:15.2, d:'2026-12-11', items:[
     'Until December 31: after you save or submit something, a little dancer pops up at the bottom of the screen for 3 seconds, with your profile photo as the head (your initials if you have no photo), dressed as Santa, an elf or a reindeer. It never blocks your work.',
@@ -7027,6 +7110,7 @@ function openDispatchAdd(truckNo, opt){
       <label class="f">Truck #<input id="naTruck" list="dlTrucks" autocomplete="off"></label>
       <label class="f">Plate<input id="naPlate" readonly placeholder="From the truck"></label>
       <label class="f">Status<select id="naSt"></select></label>
+      ${garWhyBox('na', null, false)}
       <label class="f naRoute"><span id="naShipLbl">Shipment no.</span><input id="naShip" autocomplete="off"></label>
       <label class="f naRoute">DTTR<input id="naDttr" autocomplete="off"></label>
       <label class="f">Driver<input id="naDrv" readonly placeholder="From Truck assignment"></label>
@@ -7044,6 +7128,7 @@ function openDispatchAdd(truckNo, opt){
   const stKey = () => $('naSt').value;
   const showRoute = () => { const k = stKey();
     document.querySelectorAll('#drawer .naRoute').forEach(el => { el.hidden = NO_ROUTE_ST.includes(k); });
+    $('naGarW').hidden = !GARAGE_KEYS.includes(k);   // GARAGE reason (15.2.3)
     $('naDstLbl').textContent = SRC_ONLY_ST.includes(k) ? 'Destination (optional)' : 'Destination'; };
   const fillSt = () => {   // the choices follow the truck's account on the trip date
     const no = $('naTruck').value.trim(), list = isCokeTruck(day(), no) ? ADD_ST_COKE : ADD_ST_OTHER, cur = stKey() || stWant;
@@ -7087,6 +7172,8 @@ function openDispatchAdd(truckNo, opt){
     if(!no || !plateFor(no)) return toast('Pick a truck from the list.', true);
     { const o = openTripOf(d, no, NO_ROUTE_ST.includes(stKey()) ? '' : $('naSrc').value.trim()); if(o){ toast(isHoldRow(o) ? `Truck ${no} is in ${statusText(o)} on ${fmtDay(d)}. Change that row's status instead.` : `Truck ${no} already has an open trip on ${fmtDay(d)}. It is open now.`, true); closeDrawer(); return setTimeout(() => openDispatch(o), 250); } }
     const k = stKey(), noRoute = NO_ROUTE_ST.includes(k), hold = holdOf(plateFor(no));
+    const garWhy = GARAGE_KEYS.includes(k) ? ($('naGar').value || '').replace(/\s+/g, ' ').trim().toUpperCase() : '';   // GARAGE reason (15.2.3)
+    if(GARAGE_KEYS.includes(k) && !garWhy){ $('naGarW').hidden = false; $('naGar').focus(); return toast(GAR_WHY_TOAST, true); }
     if(hold && !NO_ROUTE_ST.includes(k) && k!=='waiting for shipment') return toast(`Truck ${no} is under maintenance (${hold.jo}, ${joClassText(hold)}). Only roadworthy trucks and Minor (roadworthy) job orders can be dispatched.`, true);
     let route = {customer:'', destination:''};
     if(!noRoute){
@@ -7098,7 +7185,7 @@ function openDispatchAdd(truckNo, opt){
     { const lv = crewLeave(d, crewFor(d, no) || {}), sig = lvSig(d, no, lv);   // crew on leave: the first press warns, the second ("Add trip anyway") adds
       if(lv.length && $('naSave').dataset.lvok !== sig){ $('naSave').dataset.lvok = sig; $('naSave').textContent = 'Add trip anyway'; const w = $('naLeave'); w.hidden = false; w.innerHTML = lvWarnHtml(d, lv); w.classList.remove('lv-flash'); void w.offsetWidth; w.classList.add('lv-flash');
         return toast(`${lv.map(x => x.n).join(' and ')} ${lv.length > 1 ? 'are' : 'is'} on leave on ${fmtDay(d)}. Change the crew in Truck assignment, or press Add trip anyway.`, true, 8000); } }
-    const data = {date:d, truckNo:no, status:k, customer:route.customer, destination:route.destination, shipmentNo:noRoute ? '' : $('naShip').value.trim().toUpperCase(), dttr:noRoute ? '' : $('naDttr').value.trim().toUpperCase(), remarks:$('naRem').value.trim()};
+    const data = {date:d, truckNo:no, status:k, customer:route.customer, destination:route.destination, shipmentNo:noRoute ? '' : $('naShip').value.trim().toUpperCase(), dttr:noRoute ? '' : $('naDttr').value.trim().toUpperCase(), remarks:$('naRem').value.trim(), garWhy};
     const c = crewFor(d, no) || {};
     const temp = {...emptyMs(), ...data, plateNo:plateFor(no), kms:noRoute ? '' : kmFor(route.customer, route.destination), driver:c.driver||'', helper1:c.helper1||'', helper2:c.helper2||'', status:stName(k), tripId:'', row:0, key:`tmp-${Date.now()}`, _pending:true};
     closeDrawer();
@@ -7938,7 +8025,8 @@ function truckPlanReportRows(acc, assign, trips){
       const e = t ? lastTime(t) : null; since = e ? waited(e.v) : '';
       if(!since){ const n = daysSince(t ? t.date : (S.boot.lastTrip || {})[no] || ''); if(n){ since = n + ' d'; ms = n * 864e5; } }
     }
-    else if(hd){ wait = statusText(t).toUpperCase(); const n = daysSince(t.date); if(n){ since = n + ' d'; ms = n * 864e5; } }   // garage / under maintenance / waiting crew: since that row's date
+    else if(hd){ wait = (isGarSt(statusText(t)) && t.garWhy ? String(t.garWhy) : statusText(t)).toUpperCase(); const n = daysSince(t.date); if(n){ since = n + ' d'; ms = n * 864e5; } }   // garage / under maintenance / waiting crew: since that row's date; a garage shows its reason (15.2.3)
+    else if(gl && t.garWhy){ wait = String(t.garWhy).toUpperCase(); const n = daysSince(t.date); if(n){ since = n + ' d'; ms = n * 864e5; } }   // Garage loaded: its reason (15.2.3)
     else if(st === 'At Source'){ wait = 'WAITING FOR LOADING'; since = waited(t.srcArrive); }
     else if(st === 'At Destination'){ wait = 'WAITING FOR UNLOADING'; since = waited(t.destArrive); }
     const lt = (S.boot.lastTrip || {})[no];
@@ -8255,6 +8343,7 @@ function openDispatch(t){
     <div class="sec">Status</div>
     <label class="f">${esc(hdr(8,'STATUS'))}<select data-k="status" id="drStatus"${(locked('status', t) && !odStatusOk(t)) || fedKey(t, 'status') ? ' disabled' : ''}>${statusOpts(statuses, statusText(t))}</select>
       <span class="hint">${fedKey(t, 'status') ? 'The status comes from GENERAL DATABASE 2.0. Times below save without changing it.' : 'Filling in a time below sets the status for you. Pick one here for anything else (Gas Station, Garage…).'}</span></label>
+    ${fedKey(t, 'status') ? '' : garWhyBox('dr', t, isGarSt(statusText(t)), true)}
     <div class="sec">Times</div>
     <div class="ms">${MS_KEYS.map(k => {
       const v = t[k]||''; const legacy = v && !isIso(v);
@@ -8298,7 +8387,7 @@ function openDispatch(t){
     if(n){ const i = body.querySelector(`input[data-k="${n}"]`); i.value = nowLocal(); i.dataset.legacy=''; i.closest('.ms-row').classList.add('done'); }
     if(c){ const i = body.querySelector(`input[data-k="${c}"]`); i.value=''; i.dataset.legacy=''; i.dataset.cleared='1'; i.closest('.ms-row').classList.remove('done'); }
   };
-  body.querySelector('#drStatus').onchange = e => e.target.dataset.manual = '1';
+  body.querySelector('#drStatus').onchange = e => { e.target.dataset.manual = '1'; if($('drGarW')) $('drGarW').hidden = !isGarSt(e.target.value); };   // GARAGE reason box (15.2.3)
   fillDest(t.customer || ''); body.querySelector('input[data-k="customer"]').oninput = e => fillDest(e.target.value.trim());
   ensureCrew(t.date);
   const dateIn = body.querySelector('input[data-k="date"]');
@@ -8352,7 +8441,7 @@ function openCellEditor(t, k, td){
   const list = {customer:'dlCustomers', destination:'dlDest', truckNo:'dlTrucks', plateNo:'dlPlates', driver:'dlDrivers', helper1:'dlHelpers', helper2:'dlHelpers'}[k];
   const statuses = S.boot.statuses.includes(statusText(t)) ? S.boot.statuses : [statusText(t)].concat(S.boot.statuses);
   const field = k==='status'
-    ? `<select id="ceVal" size="${Math.min(12, statuses.length + 1)}">${statusOpts(statuses, cur)}</select>`
+    ? `<select id="ceVal" size="${Math.min(12, statuses.length + 1)}">${statusOpts(statuses, cur)}</select>${garWhyBox('ce', t, isGarSt(cur))}`
     : k==='destination' ? `<select id="ceVal">${destOptions(t.customer, cur)}</select>`
     : isDate ? `<input id="ceVal" type="date" value="${esc(cur)}" min="${esc(addDays(t.date, -DATE_MOVE_DAYS))}" max="${esc(addDays(t.date, DATE_MOVE_DAYS))}"><div class="hint">Moves the trip to that date, up to ${DATE_MOVE_DAYS} days either way. Trip ID, times and crew stay the same.</div>`
     : isTime ? `<input id="ceVal" type="datetime-local" value="${esc(cur)}">${!isIso(t[k]) && t[k] ? `<div class="hint">In the sheet: ${esc(t[k])}</div>` : ''}`
@@ -8376,6 +8465,11 @@ function openCellEditor(t, k, td){
     if(isDate){ const why = dateMoveErr(t, v); if(why) return toast(why, true); }
     if(k==='mano' && v){ v = v.replace(/,/g,'').replace(/\s*(L|LTRS?|LITERS?)$/,''); if(!/^[0-9]+(\.[0-9]+)?$/.test(v)) return toast('Fuel: type the liters as a number, e.g. 45.5', true); }
     const fx = {};   // Fuel (L) cell: odometer and price per liter too (review 2026-11-04 #9)
+    if(k==='status' && isGarSt(v)){   // GARAGE reason (15.2.3)
+      const gw = ($('ceGar').value || '').replace(/\s+/g, ' ').trim().toUpperCase();
+      if(!gw){ $('ceGarW').hidden = false; $('ceGar').focus(); return toast(GAR_WHY_TOAST, true); }
+      if(gw !== String(t.garWhy || '')) fx.garWhy = gw;
+    } else if(k==='status' && t.garWhy && v !== cur) fx.garWhy = '';   // leaving the garage clears the reason (the server does too)
     if(k==='mano'){
       const o = ($('ceOdo').value || '').replace(/[,\s]/g,'').replace(/KMS?$/i,''), pr = ($('cePrice').value || '').replace(/[₱,\s]/g,'').replace(/\/L$/i,'');
       if(o && !/^[0-9]+(\.[0-9]+)?$/.test(o)) return toast('Odometer: type the km reading, e.g. 152340', true);
@@ -8412,7 +8506,9 @@ function openCellEditor(t, k, td){
     saveOptimistic(next, t, () => callQ('encodeTrip', refOf(t), patch), savedMsg);
   };
   $('ceSave').onclick = save;
-  p.addEventListener('keydown', e => { if(e.key==='Enter' && !(k==='status' && e.target.tagName!=='SELECT')){ e.preventDefault(); save(); } if(e.key==='Escape'){ e.stopPropagation(); closeCellEditor(); } });
+  if(k==='status') inp.addEventListener('change', () => { $('ceGarW').hidden = !isGarSt(inp.value);   // GARAGE reason box (15.2.3), kept on screen
+    const b = p.getBoundingClientRect(); if(b.bottom > window.innerHeight - 8) p.style.top = Math.max(8, window.innerHeight - b.height - 8) + 'px'; });
+  p.addEventListener('keydown', e => { if(e.key==='Enter' && !(k==='status' && e.target.tagName!=='SELECT' && e.target.id!=='ceGar')){ e.preventDefault(); save(); } if(e.key==='Escape'){ e.stopPropagation(); closeCellEditor(); } });
   if(k==='status') inp.addEventListener('dblclick', save);
 }
 document.addEventListener('mousedown', e => { const p = $('cellEd'); if(p && !p.contains(e.target) && !e.target.closest('td.ed')) closeCellEditor(); });
@@ -8463,6 +8559,9 @@ async function saveDispatch(){
   });
   dttrPatch(t, patch);
   if(patch.status === statusText(t)) delete patch.status;
+  { const stNew = patch.status !== undefined ? patch.status : statusText(t);   // GARAGE reason (15.2.3)
+    if(!isGarSt(stNew)){ if(t.garWhy) patch.garWhy = ''; else delete patch.garWhy; }   // leaving the garage clears the reason (the server does too)
+    else if(patch.status !== undefined && !String(patch.garWhy !== undefined ? patch.garWhy : (t.garWhy || '')).trim()){ if($('drGarW')){ $('drGarW').hidden = false; $('drGar').focus(); } return toast(GAR_WHY_TOAST, true); } }
   if(doneLocked(t)) Object.keys(patch).forEach(k => { if(!DONE_OPEN_KEYS.includes(k)) delete patch[k]; });   // Completed: only the refuel is sent
   if(patch.customer !== undefined || patch.destination !== undefined){
     const route = pickRoute(patch.customer ?? t.customer, patch.destination ?? t.destination);
@@ -8788,7 +8887,8 @@ function initAnalytics(){
 }
 function loadAnalytics(force){
   const f = $('anFrom').value, t = $('anTo').value; $('anRange')._mark(f,t);
-  if(!AN.data || AN.data.from!==f || AN.data.to!==t) $('anBody').innerHTML = '<div class="empty">Loading…</div>';
+  if(!AN.data || AN.data.from!==f || AN.data.to!==t){ $('anBody').innerHTML = '<div class="empty">Loading…</div>';
+    rcFirst('systemAnalytics', [f, t]).then(v => { if(v && AN.busy && $('anFrom').value===f && $('anTo').value===t && (!AN.data || AN.data.from!==f || AN.data.to!==t)){ AN.data = v; renderAnalytics(); } }); }   // saved copy first (15.2.1)
   AN.busy = true;
   return call('systemAnalytics', f, t).then(d => { AN.busy = false; if($('anFrom').value!==f || $('anTo').value!==t) return; AN.data = d; renderAnalytics(); if(force) toast('Analytics refreshed.'); })
     .catch(e => { AN.busy = false; $('anBody').innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
@@ -8959,10 +9059,13 @@ function loadHrStats(fresh){
   if(!f || !t || f > t){ $('hsBody').innerHTML = '<div class="empty">Pick a From date on or before the To date.</div>'; return; }
   const k = f + '|' + t;
   if(!fresh && HS.data && HS.k===k && Date.now() - HS.data.at < 120000) return renderHrStats();
-  if(HS.k !== k || !HS.data) $('hsBody').innerHTML = '<div class="empty">Loading…</div>';
-  const my = ++HS.busy;
+  const my = ++HS.busy, wantCh = can('charges') || may('viewAll');
+  if(HS.k !== k || !HS.data){ $('hsBody').innerHTML = '<div class="empty">Loading…</div>';
+    Promise.all([rcFirst('listManpower', []), wantCh ? rcFirst('chargeList', [f, t]) : null, rcFirst('driverScores', [f, t])]).then(([mp, ch, sc]) => {   // saved copy first (15.2.1)
+      if(my !== HS.busy || !mp || !sc || (wantCh && !ch) || (HS.k===k && HS.data)) return;
+      HS.data = {mp, ch, sc, at: 0, f, t}; HS.k = k; renderHrStats(); }); }
   const opt = p => p.then(v => v, e => ({_err: e.message}));
-  Promise.all([opt(call('listManpower')), can('charges') || may('viewAll') ? opt(call('chargeList', f, t)) : Promise.resolve(null), opt(call('driverScores', f, t))]).then(([mp, ch, sc]) => {
+  Promise.all([opt(call('listManpower')), wantCh ? opt(call('chargeList', f, t)) : Promise.resolve(null), opt(call('driverScores', f, t))]).then(([mp, ch, sc]) => {
     if(my !== HS.busy) return;
     if(Array.isArray(mp)){ S.people = mp; lsSet('jmti_people', mp); }
     HS.data = {mp, ch, sc, at: Date.now(), f, t}; HS.k = k; renderHrStats();
@@ -9291,7 +9394,7 @@ function loadCharges(){
   if(!$('chBody')) return;
   if(mayCrqList() && !CRQ.at) loadCrq();   // the "change requested" marks and the Change requests view
   const f = $('chFrom').value, t = $('chTo').value, k = chgKey();
-  if(CHG.k !== k){ CHG.data = null; renderCharges(); }
+  if(CHG.k !== k){ CHG.data = null; renderCharges(); rcFirst('chargeList', [f, t]).then(v => { if(v && !CHG.data && chgKey()===k){ CHG.data = v; CHG.k = k; renderCharges(); } }); }   // saved copy first (15.2.1)
   return call('chargeList', f, t).then(d => { if(chgKey() !== k) return; CHG.data = d; CHG.k = k; renderCharges(); })
     .catch(e => { if(chgKey()===k && !CHG.data){ $('chNote').textContent = e.message; $('chBody').innerHTML = ''; } });
 }
@@ -10427,6 +10530,7 @@ function tkSet(r){
   const before = TK.known;
   TK.mine = r.mine || []; TK.made = r.made || []; TK.canMake = !!r.canMake; if(r.users) TK.users = r.users; TK.v = String(r.v || TK.v || ''); TK.at = Date.now();
   TK.known = new Set(TK.mine.map(t => t.id));
+  lsSet(tkKey(), {mine: TK.mine, made: TK.made, canMake: TK.canMake});   // opens at once next time (15.2.1)
   if(before){   // a new task for me while the app is open: a short notice
     const fresh = TK.mine.filter(t => !before.has(t.id) && tkLive(t) && !t.seen);
     if(fresh.length) toast(fresh.length > 1 ? `📋 ${fresh.length} new tasks for you` : `📋 New task from ${fresh[0].by}: ${fresh[0].title}`.slice(0, 160), false, 6000);
@@ -10491,7 +10595,13 @@ function initTasks(){
   $('tkNew').onclick = () => taskForm(null);
   $('tkRefresh').onclick = () => loadTasks(true);
 }
-function loadTasksTab(){ initTasks(); renderTasks(); loadTasks(true); }
+function loadTasksTab(){ initTasks(); tkRestore(); renderTasks(); loadTasks(true); }
+/** the tasks this phone saw last time, shown at once while the server is asked (15.2.1); no "new task" notice comes from them */
+const tkKey = () => 'jmti_tk_' + tkMe();
+function tkRestore(){
+  if(TK.at || !S.me) return; const c = lsGet(tkKey()); if(!c) return;
+  TK.mine = c.mine || []; TK.made = c.made || []; TK.canMake = !!c.canMake; TK.at = 1;
+}
 /** one task: what, who, status; the person given it: In progress / Done (+ note); the maker / Admin: Change, Cancel, Reopen */
 function taskOpen(id){
   const t = tkAll().find(x => x.id===id); if(!t) return toast('That task is not on this phone yet. Refresh.', true);
@@ -12340,7 +12450,7 @@ const OB = {sending:false};
    every tab opens from what this phone kept (trips per date, lists, summary, chat) and the actions above wait in the
    outbox. Everything else (users, fleet, manpower, maintenance, accounting, clients, uploads) needs signal and says so. */
 const NET = {down:false};
-const READ_FNS = /^(get|list|routeHardList|fuelMonitor|fleetUnitsView|opsFund|truckDocs|truckDocFile|socialLinks|chatList|reminders|truckHistory|personHistory|personPhoto|acctData|payrollData|clientBook|statementOfAccount|profitReport|manpowerTripCounts|fleetWorkDays|longWaiting|overdue|idle)/;
+const READ_FNS = /^(get|list|chargeList|driverScores|systemAnalytics|mpContactList|taskList|routeHardList|fuelMonitor|fleetUnitsView|opsFund|truckDocs|truckDocFile|socialLinks|chatList|reminders|truckHistory|personHistory|personPhoto|acctData|payrollData|clientBook|statementOfAccount|profitReport|manpowerTripCounts|fleetWorkDays|longWaiting|overdue|idle)/;
 const syncAgo = () => { const t = Number(store('jmti_sync')); if(!t) return ''; const d = new Date(t); return ` (last updated ${fmtDay(ymdOf(d))} ${d.toTimeString().slice(0,5)})`; };
 const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const obKey = () => 'jmti_outbox_' + (S.me ? S.me.username : '');
@@ -16014,7 +16124,7 @@ function loadAcct(){
   if(f > t){ [f, t] = [t, f]; $('acFrom').value = f; $('acTo').value = t; }
   $('acRange')._mark(f, t);
   const k = f + '|' + t;
-  if(AC.key !== k){ AC.key = k; AC.data = null; }
+  if(AC.key !== k){ AC.key = k; AC.data = null; rcFirst('acctData', [f, t]).then(v => { if(v && !AC.data && AC.key===k){ AC.data = v; renderAcct(); } }); }   // saved copy first (15.2.1)
   renderAcct();
   $('acSum').classList.add('loading');
   call('acctData', f, t).then(d => { if(AC.key===k){ AC.data = d; renderAcct(); } }).catch(e => toast(e.message, true))
@@ -18210,13 +18320,13 @@ const XM = {from: '2026-12-01', to: '2026-12-31', ac: null, gain: null, on: fals
 const xmDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const xmSeason = () => { const d = xmDay(); return d >= XM.from && d <= XM.to; };
 const xmLookOn = () => xmSeason() && store('jmti_xmas') !== '0';
-const xmMusicOn = () => xmLookOn() && store('jmti_xmusic') !== '0';
+const xmMusicOn = () => xmLookOn() && store('jmti_xmusic') !== '0' && (!liteOn() || store('jmti_xmusic') === '1');   // Faster mode: only when turned on by hand (15.2.1)
 const XM_HAT = '<svg class="xm-hat" viewBox="0 0 60 52" aria-hidden="true"><path d="M8 40 C14 18 30 4 50 10 C44 16 42 26 46 38 Z" fill="#E21F2B"/><path d="M14 30 C22 18 34 10 48 11" fill="none" stroke="#FF6B6B" stroke-width="3" opacity=".6"/><rect x="4" y="36" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="51" cy="11" r="6.5" fill="#fff"/></svg>';
 function xmApply(){
   const on = xmLookOn(), h = document.documentElement;
   h.classList.toggle('xmas', on);
   document.querySelectorAll('#xmFx,.xm-lights,.xm-hat,.xm-greet').forEach(e => e.remove());
-  if(on){
+  if(on && !liteOn()){   // no snow in Faster mode (15.2.1); lights and hat stay, standing still
     const fx = document.createElement('div'); fx.id = 'xmFx'; fx.setAttribute('aria-hidden', 'true');
     const n = innerWidth < 700 ? 22 : 42, r = (a, b) => a + Math.random() * (b - a);
     fx.innerHTML = Array.from({length: n}, () => `<i style="--x:${r(0, 100).toFixed(1)}vw;--s:${r(9, 22).toFixed(0)}px;--o:${r(.45, .95).toFixed(2)};--d:${r(9, 20).toFixed(1)}s;--dl:-${r(0, 20).toFixed(1)}s;--w:${r(-40, 40).toFixed(0)}px">${Math.random() < .5 ? '❄' : '•'}</i>`).join('');
@@ -18229,7 +18339,7 @@ function xmApply(){
   }
   let b = $('xmMus');
   if(on && !b){ b = document.createElement('button'); b.type = 'button'; b.id = 'xmMus'; b.textContent = '🎵'; document.body.appendChild(b);
-    b.onclick = e => { e.stopPropagation(); const want = !XM.on; store('jmti_xmusic', want ? null : '0'); want ? xmPlay() : xmStop(); toast(want ? 'Christmas music on' : 'Christmas music off'); }; }
+    b.onclick = e => { e.stopPropagation(); const want = !XM.on; store('jmti_xmusic', want ? '1' : '0'); want ? xmPlay() : xmStop(); toast(want ? 'Christmas music on' : 'Christmas music off'); }; }
   if(!on && b) b.remove();
   if(!xmMusicOn()) xmStop(); else xmBtn();
 }
@@ -18407,7 +18517,7 @@ start();
       let scT = 0; const root = document.documentElement;
       document.addEventListener('scroll', () => { if(!scT) root.classList.add('scrolling'); clearTimeout(scT); scT = setTimeout(() => { scT = 0; root.classList.remove('scrolling'); }, 300); }, {capture:true, passive:true});
     };
-    const go = () => setTimeout(make, 1500);   // after the first screen is drawn (Faster loading)
+    const go = () => setTimeout(() => { if(!(window.liteOn && liteOn())) make(); }, 1500);   // after the first screen is drawn (Faster loading); none in Faster mode (15.2.1)
     if(src.complete && src.naturalWidth) go(); else src.addEventListener('load', go, {once:true});
   }catch(e){ /* decoration only */ }
 })();
