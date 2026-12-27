@@ -72,6 +72,53 @@ html body .submit-ov.sv-ok .submit-box b.sv-ok-t{font-size:14px}
 .tk-u small{display:block;color:var(--muted);font-size:11.5px}
 .tk-u input[type=checkbox]{width:18px !important;height:18px !important;min-height:0 !important;min-width:18px;padding:0 !important;margin:2px 0 0 !important;flex:0 0 18px;box-shadow:none !important;accent-color:#2E5BFF}
 .lw-item.tk-item{border-left-color:#2E5BFF}
+
+/* DRIVER PORTAL (15.3) */
+.dp{max-width:560px;margin:0 auto;padding-bottom:30px}
+.dp-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 6px 18px rgba(2,10,53,.10)}
+.dp-card h3{margin:0 0 4px;font-size:18px}.dp-card h4{margin:10px 0 6px}
+.dp-hello{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;color:var(--ink)}
+.dp-hello small{display:block;opacity:.8}.dp-hello b{display:block;font-size:20px}.dp-hello span{font-size:12px;opacity:.9}
+.dp-hello .btn{width:auto;padding:8px 14px}
+.dp-big{display:block;width:100%;margin:12px 0 4px;padding:16px;font-size:17px;font-weight:800;border:0;border-radius:14px;background:linear-gradient(180deg,#2E5BFF,#0A27B5);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(46,91,255,.35);white-space:normal}
+.dp-big:disabled{opacity:.6}
+.dp-big-num{font-size:30px;font-weight:800;margin:6px 0}.dp-big-num small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.dp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:4px 0}
+.dp-pill{background:#E8EEFF;color:#0A27B5;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px}
+.dp-route{margin:10px 0;padding:10px 12px;border-radius:12px;background:#F4F7FF}
+.dp-route small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em}.dp-route b{display:block;font-size:16px;line-height:1.3}
+.dp-arrow{color:#2E5BFF;font-weight:800;margin:2px 0 2px 4px}
+.dp-facts{display:flex;flex-wrap:wrap;gap:6px}.dp-facts span,.dp-tag{background:#F1F3F8;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:600}
+.dp-sos{display:block;width:100%;margin:8px 0;padding:12px;font-size:16px;font-weight:800;border:0;border-radius:14px;background:linear-gradient(180deg,#E53935,#B71C1C);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(198,40,40,.35)}
+.dp-sos-on{border:2px solid #C62828;background:#FFEBEE!important;color:#7F1010}.dp-sos-on b{display:block}
+.dp-pend{border:2px solid #E65100;background:#FFF3E0!important;color:#5D2E00}.dp-pend>b{display:block;color:#B23B00}
+.dp-ex{border:1px dashed rgba(10,30,90,.25);border-radius:12px;padding:8px;margin:6px 0}
+.dp-sig{display:block;width:100%;max-width:600px;height:180px;background:#fff;border:1px solid rgba(10,30,90,.3);border-radius:10px;touch-action:none;margin:4px 0}
+.dp-sum{background:#EEF3FF;border-radius:10px;padding:8px 10px;color:var(--ink)}
+tr.do-sos td{background:#FFEBEE}
+.dp-tag{display:inline-block;margin:2px 2px 2px 0;color:#8A5A00;background:#FFF4DB}.dp-tag.ok{color:#0B6B2F;background:#E3F6EA}.dp-tag.bad{color:#fff;background:#C62828}
+.dp-steps{list-style:none;padding:0;margin:10px 0}.dp-steps li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.dp-steps li span{width:20px;text-align:center}.dp-steps li b{margin-left:auto;font-size:12px}
+.dp-steps li.done{color:#0B6B2F}.dp-steps li.next{color:#0A27B5;font-weight:800}
+.dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.dp-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;text-align:left;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:normal}
+.dp-tile i{font-style:normal;font-size:22px}.dp-tile small{font-weight:500;font-size:11px;color:var(--muted)}
+.dp-back{background:none;border:0;color:var(--ink);font-weight:700;font-size:15px;padding:8px 0;cursor:pointer}
+.dp-duty{display:flex;flex-direction:column;gap:4px}.dp-duty.on{border-left:6px solid #1E9E50}.dp-duty .btn{width:auto;align-self:flex-start;margin:6px 0 0}
+.dp-form{display:flex;flex-direction:column;gap:10px;margin-top:8px}.dp-form .f{flex:none;min-width:0}
+.dp-form input,.dp-form select,.dp-form textarea{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.dp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dp-check{display:flex;gap:8px;align-items:center;font-weight:600}
+.dp-ok{color:#0B6B2F;font-weight:700}.dp-warn{color:#C62828;font-weight:700}
+.dp-bar{height:14px;background:#E8EEFF;border-radius:999px;overflow:hidden;margin:8px 0}.dp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2E5BFF,#1E9E50)}.dp-bar.sm{height:8px;margin:2px 0;min-width:90px}
+.dp-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dp-tbl{width:100%}.do-tbl td{vertical-align:top}.do-ph{width:auto;padding:4px 8px;margin:2px}.do-n{background:#C62828;color:#fff;border-radius:999px;padding:0 6px;font-size:10px}
+body.portal #askBtn,body.portal #shBtn,body.portal #onBtn{display:none!important}
+/* Tab access editors (16.0 / 15.3.2, Users tab) */
+.acc-box{margin-top:16px;padding-top:12px;border-top:1px solid rgba(14,42,92,.15)}
+.acc-grid select{min-width:110px;padding:6px 8px;border-radius:10px}
+.acc-grid tr.acc-diff td{background:rgba(255,214,0,.22)}
+.acc-grid .acc-note{font-size:12px;color:#8a6d00;white-space:normal}
 </style>
 <title>JMTI Operations</title>
 <link rel="manifest" href="manifest.json">
@@ -82,8 +129,7 @@ html body .submit-ov.sv-ok .submit-box b.sv-ok-t{font-size:14px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JMTI">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://35-198-237-195.sslip.io">
 <script>
 /* Keeps the app on the phone (sw.js): it opens at once from the kept page. When GitHub has a newer page (MANU 2026-11-02
    "faster user experience"), the app switches to it by itself: at once on the sign-in screen, otherwise the next time the
@@ -118,7 +164,7 @@ if ('serviceWorker' in navigator) {
 /* Opened from GitHub (manuobueniii.github.io/JMTI, MANU 2026-10-13): there is no google.script.run, so the same calls go
    to the Apps Script web app (doPost in Code.gs) as fetch requests. On the Apps Script page itself this does nothing. */
 (function(){
-  var API = 'https://script.google.com/macros/s/AKfycbwOSjMBYolkEesACiseK0eyHGq_yR3nrytA3zoaaw4UBfZjCRdV7nEsNEFM9GoEjXZWZg/exec';
+  var API = 'https://35-198-237-195.sslip.io/exec';
   // ERROR LOG 2026-11-10: most "did not answer" rows came in bursts (5-7 requests in the same minute from one person): the phone
   // locked or switched apps and cut every request in flight. The page notes when it was last hidden so callServer can ask again.
   window.JMTI_HID = 0;
@@ -2962,6 +3008,19 @@ html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2
   </section>
 
   <!-- ================= TASKS (every user; Admin, Boss, HR Head give tasks; MANU 2026-11-19) ================= -->
+  <!-- ================= DRIVER PORTAL (15.3): the crew's own screen (DRIVER / HELPER) and the office tab ================= -->
+  <section class="view" id="v-driver"><div class="dp" id="dpBody"><div class="empty">Loading…</div></div></section>
+  <section class="view" id="v-drivers">
+    <div class="bar">
+      <div class="chips" id="doViews"></div>
+      <label class="f">From<input type="date" id="doFrom"></label>
+      <label class="f">To<input type="date" id="doTo"></label>
+      <label class="f grow">Find<input id="doFind" placeholder="Driver, truck, trip"></label>
+      <button class="btn alt" type="button" id="doRefresh" title="Ask the server again">↻ Refresh</button>
+    </div>
+    <div id="doBody"><div class="empty">Loading…</div></div>
+  </section>
+
   <section class="view" id="v-tasks">
     <div class="bar">
       <div class="chips" id="tkWho"></div>
@@ -3127,7 +3186,7 @@ html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2
     <div class="sysh" id="sysHealth" hidden></div>
     <div class="cols2">
       <div>
-        <div class="bar"><label class="f grow">Find<input id="uFind" placeholder="Username, name or role"></label><button class="btn alt" type="button" id="socEdit" hidden>Viber and Messenger buttons</button></div>
+        <div class="bar"><label class="f grow">Find<input id="uFind" placeholder="Username, name or role"></label><button class="btn alt" type="button" id="uTplBtn" hidden>Tab templates</button><button class="btn alt" type="button" id="socEdit" hidden>Viber and Messenger buttons</button></div>
         <div class="tbl-wrap"><table id="uTbl"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Last sign-in</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="panel">
@@ -3144,6 +3203,7 @@ html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2
             <button class="btn alt" type="button" id="uReset">Clear</button>
           </div>
         </form>
+        <div class="acc-box" id="uAccess" hidden></div>
       </div>
     </div>
   </section>
@@ -3207,7 +3267,7 @@ html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2
       </div>
       <div class="kpis kpis4" id="prKpi"></div>
       <div class="hint-line" id="prNote" style="margin:0 0 10px"></div>
-      <div class="tbl-wrap" style="max-height:640px"><table id="prTbl"><thead><tr><th>Truck</th><th class="n">Trips</th><th class="n">Revenue (rates)</th><th class="n">Trip budgets</th><th class="n">Job orders</th><th class="n">Profit</th><th class="n">Margin</th></tr></thead><tbody></tbody></table></div>
+      <div class="tbl-wrap" style="max-height:640px"><table id="prTbl"><thead><tr><th>Truck</th><th class="n">Trips</th><th class="n">Revenue (rates)</th><th class="n">Trip budgets</th><th class="n">Diesel (driver report)</th><th class="n">Job orders</th><th class="n">Profit</th><th class="n">Margin</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
   <!-- CLIENTS-SECTION-END -->
@@ -3468,7 +3528,7 @@ const MS_KEYS = ['srcArrive','loadStart','loadEnd','srcDepart','destArrive','unl
 const MS_COL = {srcArrive:12,loadStart:13,loadEnd:14,srcDepart:15,destArrive:16,unloadStart:17,unloadEnd:18,destDepart:19};
 const MS_LABEL = {srcArrive:'Source time in',loadStart:'Loading start',loadEnd:'Loading end',srcDepart:'Source time out',
   destArrive:'Destination time in',unloadStart:'Unloading start',unloadEnd:'Unloading end',destDepart:'Destination time out'};
-const TAB_NAME = {home:'Today',dashboard:'Dashboard',trips:'Trip analytics',fleet:'Fleet',assign:'Truck assignment',planner:'Supervisor',dispatcher:'Truck Plan',hardship:'Trip hardship',fuel:'Fuel monitoring',pod:'POD',podstats:'POD analytics',hrstats:'HR analytics',charges:'Charges and IR',billing:'Billing',disbursement:'Disbursement',accounting:'Accounting',payroll:'Payroll',clients:'Clients',manpower:'Manpower',contacts:'Manpower contacts',maintenance:'Maintenance',users:'Users',analytics:'System analytics',tasks:'Tasks'};
+const TAB_NAME = {home:'Today',dashboard:'Dashboard',trips:'Trip analytics',fleet:'Fleet',assign:'Truck assignment',planner:'Supervisor',dispatcher:'Truck Plan',hardship:'Trip hardship',fuel:'Fuel monitoring',pod:'POD',podstats:'POD analytics',hrstats:'HR analytics',charges:'Charges and IR',billing:'Billing',disbursement:'Disbursement',accounting:'Accounting',payroll:'Payroll',clients:'Clients',manpower:'Manpower',contacts:'Manpower contacts',maintenance:'Maintenance',users:'Users',analytics:'System analytics',tasks:'Tasks',driver:'My truck',drivers:'Driver portal'};
 const NO_AUTH = ['login','getAppUrl','appVersion','pwForgot'];
 
 const S = { sum:null, sumAt:0, sumView:'week', sumMeasure:'trips', topView:'p7', me:null, boot:null, trips:[], range:{}, tab:'', stageFilter:'', shown:150,
@@ -3782,7 +3842,7 @@ function toast(msg, err, ms){
   if(/^No signal\. Showing/.test(msg)){ if(Date.now() - (toast._ns || 0) < 60000) return; toast._ns = Date.now(); err = false; ms = 4000; }
   const t=$('toast'); t.textContent=msg; t.className='toast'+(err?' err':''); t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms || (err?6000:2600)); }
 
-const WRITES = ['payMoneySave','irClaimSave','pwReqReset','pwReqDismiss','taskSave','taskStatus','taskSeen','leaveSave','leaveDelete','mpContactSave','chargeSave','chargeDelete','chargeRequest','chargeReqDecide','chargeReqCancel','savePlannedTrips','deleteTrip','restoreTrip','saveAppRules','markShiftRead','editShiftNote','saveClient','setIdleReason','applyInactive','addTrips','editTrip','cancelTrip','encodeTrip','podSave','uploadPod','billingSave','saveRoute','saveAssignments','saveManpower','saveUser','saveTruck','changePassword','podCheckMany','billingCheckMany','dispatchAddTrip','acctSave','acctCancel','acctReadPhoto','payrollSave','savePayrollRates','savePayRates','saveClientInfo','saveClientDetails','saveRates','routeHardshipSave','saveRouteKm','savePayment','cancelPayment','opsSave','truckDocSave','socialSave','vbSave'];
+const WRITES = ['dpSos','dpSosDone','dpReturn','dpStep','dpDuty','dpReport','dpDoc','dpProblem','dpGcash','dpSign','dpProblemSave','dpSettings','dpMakeUsers','payMoneySave','irClaimSave','pwReqReset','pwReqDismiss','taskSave','taskStatus','taskSeen','leaveSave','leaveDelete','mpContactSave','chargeSave','chargeDelete','chargeRequest','chargeReqDecide','chargeReqCancel','savePlannedTrips','deleteTrip','restoreTrip','saveAppRules','markShiftRead','editShiftNote','saveClient','setIdleReason','applyInactive','addTrips','editTrip','cancelTrip','encodeTrip','podSave','uploadPod','billingSave','saveRoute','saveAssignments','saveManpower','saveUser','saveTruck','changePassword','podCheckMany','billingCheckMany','dispatchAddTrip','acctSave','acctCancel','acctReadPhoto','payrollSave','savePayrollRates','savePayRates','saveClientInfo','saveClientDetails','saveRates','routeHardshipSave','saveRouteKm','savePayment','cancelPayment','opsSave','truckDocSave','socialSave','vbSave'];
 window.addEventListener('beforeunload', e => { if(typeof submitting !== 'undefined' && submitting > 0){ e.preventDefault(); e.returnValue = ''; } });   // a save still running: the browser asks before the page closes (15.2.2)
 const SUBMIT_MS = 0;   // no fixed 5-second wait any more (15.2.2, MANU 2026-12-14 "remove the 5 seconds loading"): the box shows only while the save runs
 let submitting = 0, submitUntil = 0, submitTimer = null;
@@ -4567,13 +4627,15 @@ function enterApp(me){
   Object.assign(TK, {mine: [], made: [], users: [], canMake: false, v: '', at: 0, known: null, who: 'mine', st: 'open', q: ''});   // Tasks: nothing from the last person who signed in on this phone
   document.body.classList.toggle('viewonly', may('viewAll'));   // BOSS: every tab, no edit buttons
   document.body.classList.toggle('planview', !may('dispatch'));   // POD in Truck Plan: view only (MANU 2026-11-04)
+  document.body.classList.toggle('portal', ['DRIVER','HELPER'].includes(me.role));   // Driver portal (15.3)
+  if(!['DRIVER','HELPER'].includes(me.role)){ clearInterval(DP.gpsT); DP.gpsT = null; } DP.d = null; DP.view = 'home'; DO.d = null;
   $('loginScreen').hidden = true; $('app').hidden = false; $('loadErr').hidden = true;
   $('meName').textContent = me.name; $('meRole').textContent = me.role;
   onlineStart(); profileStart(); setTimeout(() => bdayCheck(0), 2500); shiftStart(); liteProbe();
   // POD late documents (review 2026-11-04 #10) now come in Today's alerts at sign-in (signinFlow, MANU 2026-11-07)
   S.rules = lsGet('jmti_rules') || null; call('appRules').then(r => { S.rules = r; lsSet('jmti_rules', r); }).catch(() => {});   // odometer / driver rest rules (review 2026-11-04b)
   S.pay = may('payView') ? lsGet('jmti_pay') || null : null; PAYR.at = 0; PAYR.off = false; payRatesLoad();   // salary rates for the estimated income (MANU 2026-11-16)
-  $('askBtn').hidden = !ASK_ON;
+  $('askBtn').hidden = !ASK_ON || ['DRIVER','HELPER'].includes(me.role);
   const tabs = me.tabs;
   $('tabs').innerHTML = tabs.filter(t => TAB_NAME[t]).map(t => `<button class="tab" role="tab" data-tab="${t}" type="button">${TAB_NAME[t]}</button>`).join('');   // a tab this page doesn't know is never shown as "undefined"
   $('tabs').onclick = e => { const b = e.target.closest('.tab'); if(b){ tabMenu(false); spdAdd('Tab: ' + (TAB_NAME[b.dataset.tab] || b.dataset.tab), 0); showTab(b.dataset.tab); } };   // Tab: … = tabs opened (System analytics)
@@ -4810,8 +4872,8 @@ function showTab(t){
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id==='v-'+view));
   { const v = $('v-'+view); if(v){ v.classList.remove('anim-in'); void v.offsetWidth; v.classList.add('anim-in'); clearTimeout(showTab._a); showTab._a = setTimeout(() => v.classList.remove('anim-in'), 1500); } }   // animations on tab open only (MANU 2026-11-06)
   if(t==='maintenance') return loadMaintenance();
-  if(!S.boot && !['home','manpower','contacts','users','analytics','charges','hrstats','tasks'].includes(t) && !(t==='fleet' && !may('fleet'))) return;   // Maintenance has no trip data: Fleet shows only its Units part
-  ({home:loadHome, dashboard:loadDashboard, trips:loadDashboard, fleet:loadFleetTab, assign:loadAssign, planner:loadPlanner, dispatcher:loadDispatcher, hardship:loadHardTab, fuel:loadFuelTab, pod:loadPod, podstats:loadPodStats, hrstats:loadHrStats, charges:loadCharges, analytics:loadAnalytics, billing:loadBilling, clients:loadBook, disbursement:loadDisb, accounting:loadAcct, payroll:loadPayroll, manpower:loadManpower, contacts:loadContacts, users:loadUsers, tasks:loadTasksTab})[t]();
+  if(!S.boot && !['home','manpower','contacts','users','analytics','charges','hrstats','tasks','driver','drivers'].includes(t) && !(t==='fleet' && !may('fleet'))) return;   // Maintenance has no trip data: Fleet shows only its Units part
+  ({home:loadHome, dashboard:loadDashboard, trips:loadDashboard, fleet:loadFleetTab, assign:loadAssign, planner:loadPlanner, dispatcher:loadDispatcher, hardship:loadHardTab, fuel:loadFuelTab, pod:loadPod, podstats:loadPodStats, hrstats:loadHrStats, charges:loadCharges, analytics:loadAnalytics, billing:loadBilling, clients:loadBook, disbursement:loadDisb, accounting:loadAcct, payroll:loadPayroll, manpower:loadManpower, contacts:loadContacts, users:loadUsers, tasks:loadTasksTab, driver:loadDriverTab, drivers:loadDriversTab})[t]();
   if(['dashboard','manpower'].includes(t) || (t==='fleet' && may('fleet'))) loadReminders();
 }
 
@@ -4991,7 +5053,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.23, APP_VERSION_DATE = '2026-12-14';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.34, APP_VERSION_DATE = '2026-12-26';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -5022,6 +5084,37 @@ function verCheck(){
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
+  {v: 15.34, d: '2026-12-26', items: [
+    'Driver portal: the trip report asks for the trip ticket / DR number and its photo, the diesel and its receipt photos, each expense with its own receipt photo (tolls are found by themselves), the odometer, a 2nd drop and the TUKOD box (site, arrival, check-out, 24 hours or more, photo of the tukod letter).',
+    'Driver portal: diesel is for reporting only (it is on PO). It is not taken from the trip budget; left to return = budget sent minus the expenses.',
+    'Driver portal: completed trips of the last 21 days without a trip report show in red on the home screen, with a Send report button for each.',
+    'Driver portal: SOS button (accident, breakdown, holdup, sick). The office chat, the drivers chat and the Viber channel get it with the map link. The office marks it handled.',
+    'Driver portal: Proof of return (DR number, photos, the receiver\'s name and signature on the screen).',
+    'Driver portal › Settings (Admin): trip report rules: trip ticket photo, diesel receipt, a receipt for each expense, TUKOD hours, days to ask for a missing report.',
+    'Clients › Profit (Admin, Accounting): the diesel the drivers report is taken out of each trip\'s profit. Profit stays only there.']},
+  {v: 15.33, d: '2026-12-26', items: [
+    'Viber channel: Daily alerts at 7 AM. Trucks with no trip for 2 or more days (Sundays not counted) with their status now, and yesterday\'s refuels more than 10% over the same-trip average. Admin can change the days and the % in Settings › Viber channel.',
+    'Viber channel: Weekly summary every Saturday at 7 AM for the week Saturday to Friday: trips per account vs the week before, trucks with no trip, diesel liters, km/L and cost, money sent, charges and incident reports.',
+    'No company income or profit is posted to Viber. Preview buttons show both before sending. Admin presses Save in Settings › Viber channel once to schedule them.'
+  ]},
+  {v: 15.32, d: '2026-12-26', items: [
+    'Users tab: Tab templates. Admin sets, for each user type, which tabs show and View or Edit on each tab. Until you change one, every type works as before.',
+    'Users tab: Tab access in each user\'s form. Change tabs for one person on top of their type\'s template (Hidden, View or Edit). Yellow rows differ from the template.',
+    'The server checks it on every save, so a tab set to View cannot change anything. A person whose tabs change is signed out once and gets the new tabs at the next sign-in. ADMIN always keeps every tab.'
+  ]},
+  // MANU 2026-12-22 "dont include the lto" (then "Video and app")
+  {v:15.31, d:'2026-12-22', items:[
+    'Driver portal: no more LTO part. Stages, the medical / drug test / assessment / LTO exam checks, added hours for lapses and the hours-per-stage setting are gone. Driving hours (phone GPS or trip times) and the sign-off stay.',
+  ]},
+  // MANU 2026-12-22 "check the driver portal ... and DSBER and create something like that ... ten wheeler wing van ... with the source and destination"; "the process is yes, the dispatch, generally"
+  {v:15.3, d:'2026-12-22', items:[
+    'Driver portal: drivers and helpers sign in to this same app (new roles DRIVER and HELPER) and see only their portal: their truck and crew today, the trip the dispatcher added with its source and destination, the budget sent, and the steps.',
+    'The driver taps the next step (Truck in source, Loading start … Completed). Each tap puts the time in Truck Plan, the same as ▶ next step. The dispatcher still adds every trip and can still change any time.',
+    'Trip report (diesel liters and pesos, toll, other expenses, odometer, TUKOD, receipt photos), signed documents straight to POD (POD FILE), truck problems to Maintenance (chat line in the Maintenance group), My trips and pay for the cut-off, GCash number, Start / End duty with a selfie.',
+    'Driving hours: the phone\'s GPS while the driver is on duty with the app open; the trip times (truck out source to truck in destination) when there is no GPS. Team leader, Supervisor or Admin signs them off in the new Driver portal tab, then they are locked.',
+    'New Driver portal tab (Admin, Boss, Supervisor, Team leader, HR, Maintenance): Sign off hours, Drivers (hours signed and waiting), Trip reports, Truck problems, On duty today, Sign-ins (one button makes a sign-in for every active driver and helper, first password 000000), Settings (office hotline).',
+    'Chat: new group Drivers & helpers (with Dispatch, Team leaders, Supervisors, Maintenance). Drivers and helpers do not see the office Team chat.',
+  ]},
   // MANU 2026-12-14 "when changing the status to garage, ask for reason, and the reason goes on the waiting for column"
   {v:15.23, d:'2026-12-14', items:[
     'Garage reason: when a trip\'s status is changed to any GARAGE (also Garage loaded), or a Garage row is added in Add trip, a box asks why the truck is in the garage. The status can\'t be saved without it.',
@@ -11467,6 +11560,11 @@ async function openViber(){
     ${sw('vbChg', v.on.chg, '💸 Charges', 'New, changed and deleted charges, damages and penalties, change requests')}
     ${sw('vbDaily', v.on.daily, '📊 Daily whole-day summary', 'Trips, status counts, overdue, incident reports, charges and money sent')}
     <label class="f vb-sel">Send the summary at<select id="vbHour">${hours}</select></label>
+    ${sw('vbAlerts', v.on.alerts, '🚨 Daily alerts at 7 AM', 'Trucks with no trip for too many days (with their status now), and yesterday\'s refuels well over the same-trip average (Fuel monitoring rule). No income or profit is ever posted.')}
+    <div class="vb-btns"><label class="f vb-sel">No trip for at least (days, Sundays not counted)<input id="vbIdle" type="number" min="1" max="14" value="${v.idleDays || 2}"></label> <label class="f vb-sel">Diesel over the average by more than (%)<input id="vbFuelPct" type="number" min="5" max="100" value="${v.fuelPct || 10}"></label></div>
+    ${sw('vbWeekly', v.on.weekly, '📅 Weekly summary, Saturdays 7 AM', 'The week Saturday to Friday: trips per account vs the week before, active trucks, trucks with no trip, diesel liters, km/L and cost, money sent, charges, incident reports. No income or profit.')}
+    ${v.alertsAt || v.weeklyAt ? `<p class="hint">${v.alertsAt ? 'Last daily alerts: ' + esc(v.alertsAt) : ''}${v.alertsAt && v.weeklyAt ? ' · ' : ''}${v.weeklyAt ? 'Last weekly summary: ' + esc(v.weeklyAt) : ''}</p>` : ''}${v.connected && (v.on.alerts || v.on.weekly) && !v.morning ? '<p class="hint">The 7 AM alerts are not scheduled yet: press Save.</p>' : ''}
+    <div class="vb-btns"><button class="btn alt" type="button" id="vbAlPrev">Preview the alerts</button> <button class="btn alt" type="button" id="vbWkPrev">Preview the weekly</button>${v.connected ? ' <button class="btn alt" type="button" id="vbAlNow">Send the alerts now</button> <button class="btn alt" type="button" id="vbWkNow">Send the weekly now</button>' : ''}</div>
     ${sw('vbRep', v.on.rep, '🖼 Report pictures every 2 hours', 'The Truck Plan Generate report pictures (and the Driver ranking per account, this week Saturday to Friday) at 12 AM, 2 AM, 4 AM … 6 PM … 10 PM. They go out at the hour itself, made by an open JMTI page of someone who sees Truck Plan, so keep the app open on at least one computer. A time with no open page is skipped, never sent late.')}
     <div class="ticks vb-rep" id="vbRepKeys">${(v.rep || []).map(r => `<label><input type="checkbox" value="${esc(r.key)}"${r.on ? ' checked' : ''}> ${esc(r.label)}</label>`).join('')}</div>
     ${v.repAt ? `<p class="hint">Last report picture: ${esc(v.repAt)}</p>` : ''}${v.repErr ? `<div class="vb-st bad">⚠️ Report pictures: ${esc(v.repErr)}</div>` : ''}
@@ -11476,7 +11574,8 @@ async function openViber(){
     `<button class="btn alt" type="button" onclick="closePop()">Close</button> <button class="btn road" type="button" id="vbSave">Save</button>`);
   $('popBody').scrollTop = 0;
   const read = extra => Object.assign({ token: $('vbTok').value.trim(), url: $('vbUrl').value.trim(), hour: $('vbHour').value,
-    on: { esc: $('vbEsc').checked, crew: $('vbCrew').checked, trip: $('vbTrip').checked, tripAll: $('vbTripAll').value === '1', ir: $('vbIr').checked, chg: $('vbChg').checked, daily: $('vbDaily').checked, rep: $('vbRep').checked },
+    on: { esc: $('vbEsc').checked, crew: $('vbCrew').checked, trip: $('vbTrip').checked, tripAll: $('vbTripAll').value === '1', ir: $('vbIr').checked, chg: $('vbChg').checked, daily: $('vbDaily').checked, rep: $('vbRep').checked, alerts: $('vbAlerts').checked, weekly: $('vbWeekly').checked },
+    idleDays: $('vbIdle').value, fuelPct: $('vbFuelPct').value,
     rep: Object.fromEntries([...document.querySelectorAll('#vbRepKeys input')].map(x => [x.value, x.checked])) }, extra || {});
   const busy = (b, on, txt) => { if(!$(b)) return; $(b).disabled = on; if(txt) $(b).textContent = txt; };
   $('vbSave').onclick = async () => { busy('vbSave', true, 'Saving…');
@@ -11490,6 +11589,12 @@ async function openViber(){
       if(!keys.length) throw new Error('Tick at least one picture.');
       const n = await vbrRun({slot: '', keys}, true); toast(n ? `${n} picture${n === 1 ? '' : 's'} sent: look in the Viber channel` : 'Nothing was sent (no trucks to show, or the app is busy).', !n); openViber(); }
     catch(err){ toast(err.message, true); busy('vbPics', false, 'Send the pictures now'); } };
+  // daily alerts + weekly summary (15.3.3): preview in the same box, or post now
+  const alRun = (id, which, send, label) => { if(!$(id)) return; $(id).onclick = async () => { busy(id, true, send ? 'Sending…' : 'Reading…');
+    try{ const r = await call('vbAlertsNow', which, send); $('vbPrevBox').textContent = r.text; $('vbPrevBox').hidden = false; $('vbPrevBox').scrollIntoView({block: 'nearest'}); if(send) toast('Sent: look in the Viber channel'); }catch(err){ toast(err.message, true); }
+    busy(id, false, label); }; };
+  alRun('vbAlPrev', 'alerts', false, 'Preview the alerts'); alRun('vbWkPrev', 'weekly', false, 'Preview the weekly');
+  alRun('vbAlNow', 'alerts', true, 'Send the alerts now'); alRun('vbWkNow', 'weekly', true, 'Send the weekly now');
   $('vbPrev').onclick = async () => { busy('vbPrev', true, 'Reading…');
     try{ const r = await call('vbSummaryNow', false); $('vbPrevBox').textContent = r.text; $('vbPrevBox').hidden = false; $('vbPrevBox').scrollIntoView({block: 'nearest'}); }catch(err){ toast(err.message, true); }
     busy('vbPrev', false, 'Preview the summary'); };
@@ -11917,8 +12022,8 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('keydown', e => { if(e.key==='Enter' && e.target.matches && e.target.matches('[data-person],[data-truckpop],[data-platepop]')) e.target.click(); });
 
-const ALL_ROLES = ['ADMIN','BOSS','SUPERVISOR','TEAM LEADER','DISPATCHER','POD','POD HEAD','BILLING','BILLING HEAD','ACCOUNTING','PAYROLL','HR','HR HEAD','HR ASSISTANT 1','HR ASSISTANT 2','MAINTENANCE'];
-const ROLE_NOTE = {'ADMIN':'Everything, including users.','BOSS':'Sees everything Admin sees, changes nothing (view only).',
+const ALL_ROLES = ['ADMIN','BOSS','SUPERVISOR','TEAM LEADER','DISPATCHER','POD','POD HEAD','BILLING','BILLING HEAD','ACCOUNTING','PAYROLL','HR','HR HEAD','HR ASSISTANT 1','HR ASSISTANT 2','MAINTENANCE','DRIVER','HELPER'];
+const ROLE_NOTE = {'DRIVER':'Driver portal only: their trips, status steps, trip report, documents, driving hours, pay.','HELPER':'Driver portal only (no status steps, no driving hours).','ADMIN':'Everything, including users.','BOSS':'Sees everything Admin sees, changes nothing (view only).',
   'SUPERVISOR':'Dashboard, Truck assignment and Truck Plan; in Truck Plan changes only source and destination, and adds trips.','TEAM LEADER':'Dashboard, Fleet (view only), Truck assignment and Truck Plan.',
   'DISPATCHER':'Truck Plan only.','POD':'Checks completed trips, uploads scanned documents, endorses to billing.','POD HEAD':'Everything POD does, plus the POD analytics tab.','BILLING HEAD':'Checks trips POD sent, invoice numbers; source, destination, distance and clients.','BILLING':'View only: sees Billing and Clients, changes nothing.',
   'HR':'Drivers and helpers (Manpower) and users, except Admin and Boss accounts; Truck Plan view only.','HR HEAD':'Everything HR does, plus the HR analytics tab.','HR ASSISTANT 1':'Everything HR does except Charges.','HR ASSISTANT 2':'The same as HR.','MAINTENANCE':'Maintenance dashboard only.',
@@ -11935,9 +12040,10 @@ function initUsers(){
   $('uTbl').onclick = e => { const tr = e.target.closest('tr[data-u]'); if(tr) editUser(S.users.find(u => u.username===tr.dataset.u)); };
   $('userForm').onsubmit = saveUserForm;
   $('uReset').onclick = resetUser;
+  $('uTplBtn').onclick = () => openAccTemplates();
 }
 function loadUsers(){
-  loadSysHealth();
+  loadSysHealth(); loadAccess();
   if(S.users) renderUsers(); else $('uTbl').classList.add('loading');
   callFast('listUsers', [], u => { S.users = u; $('uTbl').classList.remove('loading'); renderUsers(); }, () => S.users).catch(e => toast(e.message, true)).finally(() => $('uTbl').classList.remove('loading'));
 }
@@ -11953,7 +12059,7 @@ function loadSysHealth(){
     const missing = ['syncOct20','dailyBackup'].filter(f => !h.triggers.includes(f));
     box.innerHTML = `<details${t.min >= h.warnAt || bad.length || (h.alerts[0] && h.alerts[0].at.slice(0,10)===h.today) ? ' open' : ''}><summary><b>System health</b> · background time today <b class="${t.min >= h.warnAt ? 'sysh-bad' : ''}">${n2(t.min)} min</b> of ${h.limit}${bad.length ? ' · <b class="sysh-bad">' + bad.length + ' failed run' + (bad.length>1?'s':'') + '</b>' : ''}${h.alerts.length ? ' · ' + h.alerts.length + ' wrong-password alert' + (h.alerts.length>1?'s':'') : ''}</summary>
       <div class="sysh-bar"><span style="width:${pct}%" class="${t.min >= h.warnAt ? 'bad' : ''}"></span></div>
-      <p class="hint">Google gives your account ${h.limit} minutes a day for background jobs, shared by every app on the same Google account (JMTI and DSBER too). This shows JMTI only. If the time runs out, the October sync and the backup stop until the next day.${missing.length ? ` <b class="sysh-bad">Not running: ${missing.map(f => f==='syncOct20' ? 'October sync' : 'daily backup').join(', ')}.</b>` : ''}</p>
+      <p class="hint">Google gives your account ${h.limit} minutes a day for background jobs, shared by every app on the same Google account. This shows JMTI only. If the time runs out, the October sync and the backup stop until the next day.${missing.length ? ` <b class="sysh-bad">Not running: ${missing.map(f => f==='syncOct20' ? 'October sync' : 'daily backup').join(', ')}.</b>` : ''}</p>
       <table class="poptbl"><thead><tr><th>Day</th><th>Job</th><th class="n">Runs</th><th class="n">Minutes</th><th>Problems</th></tr></thead><tbody>${h.days.slice(0, 7).map(d => d.list.map((x, i) => `<tr><td>${i ? '' : esc(fmtDay(d.date)) + `<small>${n2(d.min)} min</small>`}</td><td>${esc(x.name)}<small>last ${esc(String(x.last).slice(11))}</small></td><td class="n">${x.runs}</td><td class="n">${n2(x.min)}</td><td>${x.failed ? `<span class="sysh-bad">${x.failed} failed</span><small>${esc(x.error)}</small>` : '—'}</td></tr>`).join('')).join('') || '<tr><td colspan="5" class="hint">No background runs recorded yet.</td></tr>'}</tbody></table>
       ${S.me.role==='ADMIN' ? `<div class="sec">Rules</div><div class="sysh-rules">
         <label class="f">Driver rest between trips (hours)<input id="ruRest" inputmode="decimal" value="${esc(S.rules ? S.rules.restH : 8)}"></label>
@@ -11971,7 +12077,7 @@ function loadSysHealth(){
 function renderUsers(){
   const q = $('uFind').value.toLowerCase().trim();
   const list = (S.users||[]).filter(u => findHit('uFind', q, {username:u.username, name:u.name, role:u.role}, [u.username,u.name,u.role]));
-  $('uTbl').tBodies[0].innerHTML = list.map(u => `<tr class="rowbtn" data-u="${esc(u.username)}"><td><b>${esc(u.username)}</b></td><td>${esc(u.name)}</td><td>${esc(u.role)}</td><td><span class="docstate ${u.status==='ACTIVE'?'ok':''}">${esc(u.status)}</span>${u.mustChange?' <span class="hint">new password pending</span>':''}</td><td>${esc(u.lastLogin||'—')}</td></tr>`).join('');
+  $('uTbl').tBodies[0].innerHTML = list.map(u => `<tr class="rowbtn" data-u="${esc(u.username)}"><td><b>${esc(u.username)}</b></td><td>${esc(u.name)}</td><td>${esc(u.role)}${ACC.d && ACC.d.users[u.username] ? ' <span class="hint">own tabs</span>' : ''}</td><td><span class="docstate ${u.status==='ACTIVE'?'ok':''}">${esc(u.status)}</span>${u.mustChange?' <span class="hint">new password pending</span>':''}</td><td>${esc(u.lastLogin||'—')}</td></tr>`).join('');
 }
 function editUser(u){
   if(!u) return;
@@ -11980,20 +12086,102 @@ function editUser(u){
   const f = $('userForm'); f._edit = u;
   f.username.value = u.username; f.username.readOnly = true; f.name.value = u.name; f.role.value = u.role; f.status.value = u.status; f.password.value = '';
   $('uPwLbl').textContent = 'New temporary password (leave blank to keep)'; $('uRoleNote').textContent = ROLE_NOTE[u.role] || '';
-  $('uTitle').textContent = 'Edit ' + u.username; $('uSave').textContent = 'Save changes';
+  $('uTitle').textContent = 'Edit ' + u.username; $('uSave').textContent = 'Save changes'; renderUserAccess(u);
   const r = $('uTitle').getBoundingClientRect();   // on a phone the form sits under the list: bring it into view
   if(r.top < 70 || r.top > innerHeight - 160) $('uTitle').scrollIntoView({behavior:'smooth', block:'start'});
 }
-function resetUser(){ const f = $('userForm'); f.reset(); f._edit = null; f.username.readOnly = false; $('uPwLbl').textContent = 'Temporary password'; $('uTitle').textContent = 'Add user'; $('uSave').textContent = 'Add user'; $('uRoleNote').textContent = ROLE_NOTE[$('uRole').value] || ''; }
+function resetUser(){ const f = $('userForm'); f.reset(); f._edit = null; renderUserAccess(null); f.username.readOnly = false; $('uPwLbl').textContent = 'Temporary password'; $('uTitle').textContent = 'Add user'; $('uSave').textContent = 'Add user'; $('uRoleNote').textContent = ROLE_NOTE[$('uRole').value] || ''; }
 async function saveUserForm(e){
   e.preventDefault();
   const f = e.target, ed = f._edit;
   const user = {username:f.username.value, name:f.name.value, role:f.role.value, status:f.status.value, password:f.password.value};
   if(!ed && !user.password) return toast('Give the new user a temporary password.', true);
   $('uSave').disabled = true;
-  try{ S.users = await call('saveUser', user, !ed); resetUser(); renderUsers(); toast(ed ? 'User saved' : `User ${user.username.toLowerCase()} added`); }
+  try{ S.users = await call('saveUser', user, !ed); resetUser(); renderUsers(); loadAccess(); toast(ed ? 'User saved' : `User ${user.username.toLowerCase()} added`); }
   catch(err){ toast(err.message, true); }
   $('uSave').disabled = false;
+}
+
+/* ---- Tab access per user type and per user (16.0, MANU 2026-12-26 "on the user tab, I want to have a control on what users can view,
+   what tabs, and then if they can edit or view those tabs", "it's just like a template ... if they can edit or view per tab").
+   Admin: "Tab templates" (one per user type) and, in a user's form, "Tab access" (changes on top of the template). The server
+   (Code.gs accessSetup / saveAccessTemplate / saveUserAccess, permOk_) enforces it; this only draws the editors. ---- */
+const ACC = {d:null};
+const accName = t => TAB_NAME[t] || t;
+function accGrid(id, map, base, ro, lbl){
+  lbl = lbl || 'Template';
+  const d = ACC.d; if(!d) return '';
+  const rows = d.tabs.map(t => {
+    const v = map[t.key] || 'none', b = base ? (base[t.key] || 'none') : v, diff = base && v !== b;
+    const opts = [['none','Hidden'],['view','View']].concat(t.edit ? [['edit','Edit']] : []);
+    return `<tr data-tab="${esc(t.key)}"${diff ? ' class="acc-diff"' : ''}><td><b>${esc(accName(t.key))}</b>${t.edit ? '' : '<small>view only tab</small>'}</td>
+      <td><select data-tab="${esc(t.key)}"${ro ? ' disabled' : ''}>${opts.map(o => `<option value="${o[0]}"${o[0]===v ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></td>
+      <td class="acc-note">${base ? (diff ? `${lbl}: ${esc(b==='none' ? 'Hidden' : b==='edit' ? 'Edit' : 'View')}` : '') : ''}</td></tr>`;
+  }).join('');
+  return `<div class="tbl-wrap acc-grid" id="${id}" style="max-height:none"><table class="poptbl"><thead><tr><th>Tab</th><th>Access</th><th>${base ? 'Changed from' : ''}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function accRead(id){ const o = {}; document.querySelectorAll('#' + id + ' select[data-tab]').forEach(s => { o[s.dataset.tab] = s.value; }); return o; }
+function accTplMap(m){ const o = {}; Object.keys(m).forEach(t => { if(m[t]==='view' || m[t]==='edit') o[t] = m[t]; }); return o; }
+function loadAccess(){
+  if(!S.me || !['ADMIN','BOSS'].includes(S.me.role)){ $('uTplBtn').hidden = true; return Promise.resolve(null); }
+  $('uTplBtn').hidden = false;
+  return call('accessSetup').then(d => { ACC.d = d; renderUsers(); const f = $('userForm'); if(f._edit) renderUserAccess(f._edit); return d; })
+    .catch(e => { $('uTplBtn').hidden = true; console.warn('accessSetup: ' + e.message); return null; });
+}
+function userAccessOf(u){
+  const d = ACC.d; if(!d) return null;
+  const tpl = Object.assign({}, d.templates[u.role] || {}), own = d.users[u.username] || {};
+  Object.keys(own).forEach(t => { if(own[t]==='none') delete tpl[t]; else tpl[t] = own[t]; });
+  return tpl;
+}
+function renderUserAccess(u){
+  const box = $('uAccess'); if(!box) return;
+  const d = ACC.d;
+  if(!u || !d || !['ADMIN','BOSS'].includes(S.me.role) || u.role==='ADMIN' || u.role==='DRIVER' || u.role==='HELPER'){ box.hidden = true; box.innerHTML = ''; return; }
+  const ro = !d.canEdit, own = d.users[u.username];
+  box.hidden = false;
+  box.innerHTML = `<h3>Tab access · ${esc(u.username)}</h3>
+    <p class="hint">Starts from the <b>${esc(u.role)}</b> template. Change a tab here for this person only; rows in yellow differ from the template. Hidden = the tab is not shown, View = can open it but not change anything, Edit = can change things there (what their user type allows).${own ? ' <b>This person has their own changes.</b>' : ''}</p>
+    ${accGrid('uAccGrid', userAccessOf(u), d.templates[u.role] || {}, ro)}
+    ${ro ? '' : `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="uAccSave">Save tab access</button><button class="btn alt" type="button" id="uAccTpl"${own ? '' : ' disabled'}>Use the template only</button><button class="btn alt" type="button" id="uAccOpenTpl">Edit the ${esc(u.role)} template</button></div>
+    <p class="hint">After you save, ${esc(u.name || u.username)} is signed out once and gets the new tabs at the next sign-in.</p>`}`;
+  if(ro) return;
+  $('uAccGrid').onchange = e => { const s = e.target.closest('select[data-tab]'); if(!s) return; const b = (d.templates[u.role] || {})[s.dataset.tab] || 'none', tr = s.closest('tr');
+    tr.classList.toggle('acc-diff', s.value !== b); tr.querySelector('.acc-note').textContent = s.value !== b ? 'Template: ' + (b==='none' ? 'Hidden' : b==='edit' ? 'Edit' : 'View') : ''; };
+  const save = async map => { const b1 = $('uAccSave'), b2 = $('uAccTpl'); b1.disabled = b2.disabled = true;
+    try{ ACC.d = await call('saveUserAccess', u.username, map); renderUsers(); renderUserAccess(u); toast(map ? 'Tab access saved for ' + u.username + '.' : u.username + ' now follows the ' + u.role + ' template.'); }
+    catch(err){ toast(err.message, true); b1.disabled = false; b2.disabled = !own; } };
+  $('uAccSave').onclick = () => save(accRead('uAccGrid'));
+  $('uAccTpl').onclick = () => save(null);
+  $('uAccOpenTpl').onclick = () => openAccTemplates(u.role);
+}
+async function openAccTemplates(role){
+  if(!ACC.d){ toast('Loading tab access…'); await loadAccess(); if(!ACC.d) return toast('Tab access could not load.', true); }
+  const d = ACC.d, ro = !d.canEdit;
+  role = role && d.roles.includes(role) ? role : (ACC.tplRole || d.roles[0]);
+  const draw = () => {
+    ACC.tplRole = role;
+    const tpl = d.templates[role] || {}, saved = d.saved.includes(role), n = (S.users || []).filter(u => u.role===role).length;
+    $('popBody').innerHTML = `<div class="form"><label class="f full">User type<select id="accRole">${d.roles.map(r => `<option${r===role ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label></div>
+      <p class="hint">${saved ? '<b>Changed template.</b> ' : 'Built-in template (as the app was before). '}Every ${esc(role)} user (${n}) gets these tabs, except tabs changed for that one person in their Tab access. Yellow rows differ from the built-in template. ADMIN always keeps every tab.</p>
+      ${accGrid('accTplGrid', tpl, d.builtIn[role] || {}, ro, 'Built-in')}`;
+    $('popFoot').innerHTML = ro ? '<button class="btn alt" type="button" id="accBack">Close</button>' : `<button class="btn alt" type="button" id="accBack">Close</button> <button class="btn alt" type="button" id="accReset"${saved ? '' : ' disabled'}>Back to built-in</button> <button class="btn road" type="button" id="accSave">Save ${esc(role)} template</button>`;
+    $('accRole').onchange = e => { role = e.target.value; draw(); };
+    $('accBack').onclick = () => closePop();
+    if(ro) return;
+    $('accTplGrid').onchange = e => { const s = e.target.closest('select[data-tab]'); if(!s) return; const b = (d.builtIn[role] || {})[s.dataset.tab] || 'none', tr = s.closest('tr');
+      tr.classList.toggle('acc-diff', s.value !== b); tr.querySelector('.acc-note').textContent = s.value !== b ? 'Built-in: ' + (b==='none' ? 'Hidden' : b==='edit' ? 'Edit' : 'View') : ''; };
+    const save = async map => {
+      if(n && !confirm(`Save the ${role} template? ${n} ${role} user${n>1 ? 's are' : ' is'} signed out once to get the new tabs.`)) return;
+      $('accSave').disabled = $('accReset').disabled = true;
+      try{ const r = await call('saveAccessTemplate', role, map); Object.assign(d, r); ACC.d = d; renderUsers(); const f = $('userForm'); if(f._edit) renderUserAccess(f._edit); draw(); toast(map ? role + ' template saved.' : role + ' is back to the built-in template.'); }
+      catch(err){ toast(err.message, true); draw(); }
+    };
+    $('accSave').onclick = () => save(accTplMap(accRead('accTplGrid')));
+    $('accReset').onclick = () => save(null);
+  };
+  openPop('Tab templates', 'Which tabs each user type sees, and View or Edit on each', '<p class="hint">Loading…</p>');
+  draw();
 }
 
 /* ---- Save PDF on information pop-ups (MANU 2026-10-08: "all pop-ups can generate report in PDF") ----
@@ -12661,7 +12849,7 @@ function chatTick(){
   if(CH.user !== S.me.username) loadSoc();   // Viber and Messenger buttons: once per sign-in or page load
   if(CH.user !== S.me.username) setTimeout(flushOutbox, 2000);   // a new sign-in: send what waits from before
   if(CH.user !== S.me.username){
-    Object.assign(CH, {view:'list', full:false, g:null, out:[], sendQ:null, up:[], thumbs:{}, thumbWant:{}, typSig:'', msgs:[], users:[], groups:[], me:'', last:0, conv:'#team', loaded:false, busy:false, at:0, user:S.me.username, seenN:0, v:'', fail:0, typing:[], typAt:0, typSent:0, typTo:'', reads:{}, rv:0, rdOk:false, rdSig:'', cs:0, act:null, actOff:0, actAt:0, re:null, seenSent:{}, seenQ:{}, hide:new Set(), hidePend:new Set()});
+    Object.assign(CH, {view:'list', full:false, g:null, out:[], sendQ:null, up:[], thumbs:{}, thumbWant:{}, typSig:'', msgs:[], users:[], groups:[], me:'', last:0, conv:dpPortal() ? '#crew' : '#team', loaded:false, busy:false, at:0, user:S.me.username, seenN:0, v:'', fail:0, typing:[], typAt:0, typSent:0, typTo:'', reads:{}, rv:0, rdOk:false, rdSig:'', cs:0, act:null, actOff:0, actAt:0, re:null, seenSent:{}, seenQ:{}, hide:new Set(), hidePend:new Set()});
     const kept = lsGet('jmti_chat_' + CH.user); if(kept && kept.msgs) chatMerge({...kept, kept:true});   // what this phone kept: shows without signal
   }
   b.hidden = false; renderSoc();
@@ -13211,7 +13399,7 @@ function renderChatList(){
   const q = ($('chFind') ? $('chFind').value : '').trim().toLowerCase();
   const last = {}; CH.msgs.forEach(m => { if(!CH.hide.has(m.id)) last[convOf(m)] = m; });
   const typ = convTyping(); CH.typSig = JSON.stringify(typ);
-  let convs = ['#team', ...CH.groups.map(g => g.id)];
+  let convs = [...(dpPortal() ? [] : ['#team']), ...CH.groups.map(g => g.id)];
   Object.keys(last).forEach(c => { if(!convs.includes(c)) convs.push(c); });
   if(q) convs = convs.concat(CH.users.map(u => u.username).filter(u => !convs.includes(u)))
     .filter(c => (chatName(c) + ' ' + ((CH.users.find(u => u.username===c) || {}).role || '')).toLowerCase().includes(q));
@@ -13463,7 +13651,7 @@ function chatForwardOpen(m){
     const box = $('chFwdL'); if(!box) return;
     const q = ($('chFwdQ') ? $('chFwdQ').value : '').trim().toLowerCase(), last = {};
     CH.msgs.forEach(x => { last[convOf(x)] = x.id; });
-    const l = [...new Set(['#team', ...CH.groups.map(g => g.id), ...Object.keys(last), ...CH.users.map(u => u.username)])]
+    const l = [...new Set([...(dpPortal() ? [] : ['#team']), ...CH.groups.map(g => g.id), ...Object.keys(last), ...CH.users.map(u => u.username)])]
       .filter(c => c!==CH.me && (!q || (chatName(c) + ' ' + ((CH.users.find(u => u.username===c) || {}).role || '')).toLowerCase().includes(q)))
       .sort((a, b) => (last[b] || 0) - (last[a] || 0));
     box.innerHTML = l.map(c => `<div class="ch-fw-row">${avOn(chatAv(c, true), c!=='#team' && !isGroup(c) && isActive(c))}<span class="ms-mid"><b>${esc(chatName(c))}</b><small>${esc(convSub(c))}</small></span><button type="button" class="ch-fw-send" data-fw="${esc(c)}"${sent.has(c) ? ' disabled' : ''}>${sent.has(c) ? 'Sent' : 'Send'}</button></div>`).join('')
@@ -15447,32 +15635,33 @@ const pct1 = (a, b) => b ? Math.round(a / b * 1000) / 10 + '%' : '—';
 function renderProfit(){
   if(S.tab!=='clients' || CL.sub!=='profit') return;
   const d = CL.profit, body = $('prTbl').tBodies[0];
-  if(!d){ $('prKpi').innerHTML = ''; $('prNote').textContent = 'Working out the profit…'; body.innerHTML = '<tr><td colspan="7" class="empty-cell">Loading…</td></tr>'; return; }
+  if(!d){ $('prKpi').innerHTML = ''; $('prNote').textContent = 'Working out the profit…'; body.innerHTML = '<tr><td colspan="8" class="empty-cell">Loading…</td></tr>'; return; }
   const q = $('prFind').value.toLowerCase().trim(), T = d.totals;
   const list = d.trucks.filter(x => findHit('prFind', q, {truck:x.truckNo, plate:x.plateNo}, [x.truckNo, x.plateNo]));
   $('prKpi').innerHTML = kpiHtml([
     [pesoTxt(T.revenue), 'Revenue', `${T.trips} trips at their route rate`],
     [pesoTxt(T.budget), 'Trip budgets', 'BUDGET of each trip'],
+    [pesoTxt(T.diesel || 0), 'Diesel', 'From the drivers\' trip reports (on PO)'],
     [pesoTxt(T.joCost), 'Job orders', 'Completed job orders in these dates'],
     [pesoTxt(T.profit), 'Profit', `Margin ${pct1(T.profit, T.revenue)}`]]);
   $('prNote').textContent = 'Driver and helper pay is not taken out yet (Payroll is still being set up). Tap a truck to see its trips.'
     + (T.noRate ? ` ${plural(T.noRate, 'trip')} with no rate for its route and date add no revenue.` : '');
-  body.innerHTML = list.length ? list.map(x => `<tr class="rowbtn" data-truck="${esc(x.truckNo)}"><td><b>${esc(x.truckNo)}</b><small>${esc(x.plateNo || '')}</small></td><td class="n">${x.trips}${x.noRate ? `<small>${x.noRate} no rate</small>` : ''}</td><td class="n">${pesoTxt(x.revenue)}</td><td class="n">${pesoTxt(x.budget)}</td><td class="n">${x.joCost ? pesoTxt(x.joCost) : '—'}${x.jo ? `<small>${x.jo} job order${x.jo===1 ? '' : 's'}</small>` : ''}</td><td class="n">${x.profit < 0 ? `<b class="db-over">${pesoTxt(x.profit)}</b>` : `<b>${pesoTxt(x.profit)}</b>`}</td><td class="n">${pct1(x.profit, x.revenue)}</td></tr>`).join('')
-    : '<tr><td colspan="7" class="empty-cell">No trip in these dates.</td></tr>';
+  body.innerHTML = list.length ? list.map(x => `<tr class="rowbtn" data-truck="${esc(x.truckNo)}"><td><b>${esc(x.truckNo)}</b><small>${esc(x.plateNo || '')}</small></td><td class="n">${x.trips}${x.noRate ? `<small>${x.noRate} no rate</small>` : ''}</td><td class="n">${pesoTxt(x.revenue)}</td><td class="n">${pesoTxt(x.budget)}</td><td class="n">${x.diesel ? pesoTxt(x.diesel) : '—'}</td><td class="n">${x.joCost ? pesoTxt(x.joCost) : '—'}${x.jo ? `<small>${x.jo} job order${x.jo===1 ? '' : 's'}</small>` : ''}</td><td class="n">${x.profit < 0 ? `<b class="db-over">${pesoTxt(x.profit)}</b>` : `<b>${pesoTxt(x.profit)}</b>`}</td><td class="n">${pct1(x.profit, x.revenue)}</td></tr>`).join('')
+    : '<tr><td colspan="8" class="empty-cell">No trip in these dates.</td></tr>';
 }
 function openProfitTruck(truckNo){
   const d = CL.profit; if(!d) return;
   const x = d.trucks.find(y => y.truckNo===truckNo); if(!x) return;
   const l = d.trips.filter(t => (t.truckNo || '—')===truckNo);
   openPop(`Profit · Truck ${truckNo}`, `${esc(x.plateNo || '')} · ${esc(fmtDay(d.from))} to ${esc(fmtDay(d.to))}`, `
-    <div class="ds-sum"><span>Revenue <b>${pesoTxt(x.revenue)}</b></span><span>Trip budgets <b>${pesoTxt(x.budget)}</b></span><span>Job orders <b>${pesoTxt(x.joCost)}</b></span><span>Profit <b>${pesoTxt(x.profit)}</b></span></div>
-    ${l.length ? `<div class="tbl-wrap" style="margin-top:10px"><table class="poptbl"><thead><tr><th>Trip date</th><th>Client</th><th>Route</th><th>Status</th><th class="n">Rate</th><th class="n">Budget</th><th class="n">Profit</th></tr></thead><tbody>${l.map(t => `<tr><td>${esc(fmtDay(t.date))}<small>${esc(t.tripId || '')}</small></td><td>${esc(t.client)}</td><td>${esc(t.source)}<small>→ ${esc(plainDest(t.destination))}</small></td><td>${esc(t.status || 'Clip Board')}</td><td class="n">${rateTxt(t.revenue)}</td><td class="n">${t.budget ? pesoTxt(t.budget) : '—'}</td><td class="n">${t.profit===null ? '—' : pesoTxt(t.profit)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">No trip in these dates; the amounts are job orders only.</p>'}`,
+    <div class="ds-sum"><span>Revenue <b>${pesoTxt(x.revenue)}</b></span><span>Trip budgets <b>${pesoTxt(x.budget)}</b></span><span>Diesel <b>${pesoTxt(x.diesel || 0)}</b></span><span>Job orders <b>${pesoTxt(x.joCost)}</b></span><span>Profit <b>${pesoTxt(x.profit)}</b></span></div>
+    ${l.length ? `<div class="tbl-wrap" style="margin-top:10px"><table class="poptbl"><thead><tr><th>Trip date</th><th>Client</th><th>Route</th><th>Status</th><th class="n">Rate</th><th class="n">Budget</th><th class="n">Diesel</th><th class="n">Profit</th></tr></thead><tbody>${l.map(t => `<tr><td>${esc(fmtDay(t.date))}<small>${esc(t.tripId || '')}</small></td><td>${esc(t.client)}</td><td>${esc(t.source)}<small>→ ${esc(plainDest(t.destination))}</small></td><td>${esc(t.status || 'Clip Board')}</td><td class="n">${rateTxt(t.revenue)}</td><td class="n">${t.budget ? pesoTxt(t.budget) : '—'}</td><td class="n">${t.diesel ? pesoTxt(t.diesel) : '—'}</td><td class="n">${t.profit===null ? '—' : pesoTxt(t.profit)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">No trip in these dates; the amounts are job orders only.</p>'}`,
     `<button class="btn alt" type="button" onclick="closePop()">Close</button>`, true);
 }
 function profitCsv(){
   const d = CL.profit; if(!d) return toast('Still working out the profit.');
-  saveCsvFile(`Profit ${d.from} to ${d.to}.csv`, ['Truck', 'Plate', 'Trips', 'Trips with no rate', 'Revenue', 'Trip budgets', 'Job orders', 'Job order cost', 'Profit', 'Margin'],
-    d.trucks.map(x => [x.truckNo, x.plateNo, x.trips, x.noRate, x.revenue, x.budget, x.jo, x.joCost, x.profit, pct1(x.profit, x.revenue)]));
+  saveCsvFile(`Profit ${d.from} to ${d.to}.csv`, ['Truck', 'Plate', 'Trips', 'Trips with no rate', 'Revenue', 'Trip budgets', 'Diesel (driver report)', 'Job orders', 'Job order cost', 'Profit', 'Margin'],
+    d.trucks.map(x => [x.truckNo, x.plateNo, x.trips, x.noRate, x.revenue, x.budget, x.diesel || 0, x.jo, x.joCost, x.profit, pct1(x.profit, x.revenue)]));
 }
 function bookCsv(){
   const d = CL.data; if(!d) return toast('Still getting the routes.');
@@ -17338,6 +17527,419 @@ function payMoneyCsv(){
     m.P.map(p => m.ca ? [p.name, p.caGiven, p.caPaid, p.caDraft, p.caOwed] : [p.name, p.bondIn, p.bondPay, p.bondOut, p.bond]));
 }
 /* PAYROLL-END */
+
+
+/* ================= DRIVER PORTAL (15.3, MANU 2026-12-22 "create something like DSBER ... ten wheeler wing van ... with the source and destination") =================
+   Drivers and helpers sign in here and see only this. The dispatcher adds the trip in Truck Plan; the driver taps the next step
+   (it stamps the time, like ▶ next step), sends the trip report, photos of the signed documents, truck problems.
+   Driving hours: the phone's GPS every 2 minutes while on duty and the app is open. */
+const DP = {d:null, view:'home', busy:false, gpsT:null, gpsLast:0, pay:null, probs:null, wake:null, rep:'', ex:1};
+const DP_EX_HINTS = ['Toll','RFID load','Parking','Meal','Vulcanizing','Weighing','Escort','Pass / gate fee','Car wash','Other'];
+const DP_KIND = ['DR (delivery receipt)','Invoice','TUKOD letter','Trip ticket','Other'];
+const dpPortal = () => !!(S.me && ['DRIVER','HELPER'].includes(S.me.role));
+const dpT = iso => { const s = String(iso || ''); if(!s) return ''; const m = /T?(\d{2}):(\d{2})/.exec(s.slice(10)); if(!m) return s; let h = +m[1]; const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return `${h}:${m[2]} ${ap}`; };
+const dpPlace = p => esc(String(p || '—').replace(/^[^|]*\|\s*/, ''));
+const dpNm = n => titleCase(String(n || '').includes(',') ? String(n).split(',').map(x => x.trim()).filter(Boolean).reverse().join(' ') : n);   // "MONDERO , JEROME" → Jerome Mondero
+const dpH = n => (Math.round((Number(n) || 0) * 10) / 10).toLocaleString('en-PH');
+function loadDriverTab(){
+  if(!$('dpBody')) return;
+  initDriver();
+  if(!DP.d) $('dpBody').innerHTML = '<div class="empty">Loading…</div>';
+  return call('dpHome').then(d => { DP.d = d; dpGps(); if(DP.view==='home') dpDraw(); }).catch(e => { if(!DP.d) $('dpBody').innerHTML = `<div class="empty">${esc(e.message)}<br><button class="btn alt" type="button" onclick="loadDriverTab()">Try again</button></div>`; else toast(e.message, true); });
+}
+function dpGo(v){ DP.view = v; dpDraw(); try{ window.scrollTo(0, 0); }catch(e){} }
+function dpDraw(){
+  const d = DP.d, el = $('dpBody'); if(!d || !el) return;
+  const back = `<button class="dp-back" type="button" data-dp="home">‹ Back</button>`;
+  const v = DP.view;
+  if(v==='home') el.innerHTML = dpHomeHtml(d);
+  else if(v==='report') { el.innerHTML = back + dpReportHtml(d); dpRepCalc(); }
+  else if(v==='return') { el.innerHTML = back + dpReturnHtml(d); dpSigInit(); }
+  else if(v==='docs') el.innerHTML = back + dpDocsHtml(d);
+  else if(v==='hours') el.innerHTML = back + dpHoursHtml(d.hours);
+  else if(v==='pay') { el.innerHTML = back + '<div class="dp-card"><div class="empty">Loading…</div></div>'; dpPayLoad(); }
+  else if(v==='problem') { el.innerHTML = back + dpProbHtml(); dpProbsLoad(); }
+  else if(v==='profile') el.innerHTML = back + dpProfileHtml(d);
+}
+function dpTripCard(t, d){
+  if(!t) return `<div class="dp-card"><h3>No trip yet</h3><p class="hint">The dispatcher adds your trip in Truck Plan. Pull down or tap ↻ to check again.</p></div>`;
+  const steps = d.steps.map(s => { const at = t.times[s.key]; return `<li class="${at ? 'done' : s.key===t.next ? 'next' : ''}"><span>${at ? '✓' : s.key===t.next ? '▶' : '○'}</span>${esc(s.label)}<b>${at ? esc(dpT(at)) : ''}</b></li>`; }).join('');
+  const nextLbl = t.next ? (d.steps.find(s => s.key===t.next) || {}).label : '';
+  return `<div class="dp-card dp-trip">
+    <div class="dp-row"><span class="dp-pill">${esc(t.status)}</span><span class="hint">${esc(fmtDay(t.date))} · Truck ${esc(t.truckNo || '—')}${t.plateNo ? ' · ' + esc(t.plateNo) : ''}</span></div>
+    <div class="dp-route"><div><small>SOURCE</small><b>${dpPlace(t.source)}</b></div><div class="dp-arrow">↓</div><div><small>DESTINATION</small><b>${dpPlace(t.destination)}</b></div></div>
+    <div class="dp-facts">${t.kms ? `<span>${esc(t.kms)} km</span>` : ''}${t.shipmentNo ? `<span>Shipment ${esc(t.shipmentNo)}</span>` : ''}${t.budget ? `<span>Budget sent ${esc(pesoTxt(t.budget))}</span>` : ''}${t.fuel ? `<span>Fuel ${esc(t.fuel)} L</span>` : ''}</div>
+    ${t.remarks ? `<p class="hint">Dispatcher note: ${esc(t.remarks)}</p>` : ''}
+    ${d.canStep && t.next ? `<button class="dp-big" type="button" data-dpstep="${esc(t.next)}">Next step: ${esc(nextLbl)}</button>` : !t.open ? `<p class="dp-ok">${t.status==='Completed' ? '✓ Completed. Send the trip report and the signed documents.' : 'This trip is ' + esc(t.status) + '.'}</p>` : !d.canStep ? '<p class="hint">The driver updates the status. You can send documents and receipts.</p>' : ''}
+    <ol class="dp-steps">${steps}</ol>
+    <div class="dp-row">${t.report ? '<span class="dp-tag ok">Trip report sent</span>' : '<span class="dp-tag">No trip report yet</span>'}${t.docs ? `<span class="dp-tag ok">${t.docs} document photo${t.docs > 1 ? 's' : ''}</span>` : '<span class="dp-tag">Needs documents</span>'}</div>
+  </div>`;
+}
+function dpHomeHtml(d){
+  const me = d.me, tr = d.truck, h = d.hours;
+  const duty = d.duty ? `<div class="dp-card dp-duty on"><b>On duty since ${esc(dpT(d.duty.start.replace(' ', 'T')))}</b>${me.role==='driver' ? `<span class="hint">${DP.gpsLast ? 'GPS on · last point ' + new Date(DP.gpsLast).toLocaleTimeString('en-PH', {hour:'numeric', minute:'2-digit'}) : 'GPS: allow location so your driving hours count'}</span>` : ''}<button class="btn alt" type="button" data-dpduty="end">End duty</button></div>`
+    : `<div class="dp-card dp-duty"><b>Off duty</b><span class="hint">Start duty when you get to the truck${me.role==='driver' ? '. Your driving hours count only while you are on duty with the app open' : ''}.</span><button class="dp-big" type="button" data-dpduty="start">Start duty</button></div>`;
+  return `<div class="dp-hello"><div><small>Good day,</small><b>${esc(dpNm(me.name))}</b><span>${me.role==='driver' ? 'Driver' : 'Helper'}${tr ? ' · Truck ' + esc(tr.truckNo) + (tr.plateNo ? ' · ' + esc(tr.plateNo) : '') : ''}</span></div><button class="btn alt" type="button" data-dp="refresh" title="Check again">↻</button></div>
+    ${d.sos ? `<div class="dp-card dp-sos-on"><b>🆘 SOS sent ${esc(d.sos.at)} · ${esc(d.sos.type)}</b><span class="hint">The office has it. Stay safe and keep your phone on. They will call or message you.</span></div>` : ''}
+    <button class="dp-sos" type="button" data-dpsos="1">🆘 SOS · Emergency</button>
+    ${(d.pending || []).length ? `<div class="dp-card dp-pend"><b>⚠ No trip report yet</b><span class="hint">Send the trip report for ${d.pending.length === 1 ? 'this trip' : 'these ' + d.pending.length + ' trips'}.</span>${d.pending.map(t => `<div class="dp-line"><div><b>${esc(fmtDay(t.date))}</b> · Truck ${esc(t.truckNo || '—')}<br><small>${dpPlace(t.source)} → ${dpPlace(t.destination)}</small></div><button class="btn" type="button" data-dprep="${esc(t.tripId)}">Send report</button></div>`).join('')}</div>` : ''}
+    ${duty}
+    ${dpTripCard(d.trip, d)}
+    ${(d.others || []).map(t => `<div class="dp-card"><span class="hint">Also open: ${esc(fmtDay(t.date))} · ${dpPlace(t.source)} → ${dpPlace(t.destination)} · ${esc(t.status)}. Ask the dispatcher to close it.</span></div>`).join('')}
+    <div class="dp-grid">
+      <button class="dp-tile" type="button" data-dp="report"><i>🧾</i>Trip report<small>${(d.pending || []).length ? `<b class="dp-warn">${d.pending.length} waiting</b>` : 'Trip ticket, diesel, expenses'}</small></button>
+      <button class="dp-tile" type="button" data-dp="docs"><i>📄</i>Send documents<small>Signed DR, invoice</small></button>
+      <button class="dp-tile" type="button" data-dp="return"><i>↩</i>Proof of return<small>Returns, signature</small></button>
+      ${me.role==='driver' ? `<button class="dp-tile" type="button" data-dp="hours"><i>⏱</i>Driving hours<small>${h ? dpH(h.signed) + ' h signed' : 'Signed by the office'}</small></button>` : ''}
+      <button class="dp-tile" type="button" data-dp="pay"><i>₱</i>My trips &amp; pay<small>This cut-off</small></button>
+      <button class="dp-tile" type="button" data-dp="problem"><i>🔧</i>Truck problem<small>Tell Maintenance</small></button>
+      <button class="dp-tile" type="button" data-dp="chat"><i>💬</i>Message dispatch<small>${d.online.length ? d.online.length + ' online now' : 'Drivers &amp; helpers chat'}</small></button>
+      ${d.hotline ? `<a class="dp-tile" href="tel:${esc(d.hotline.replace(/[^0-9+]/g, ''))}"><i>📞</i>Call the office<small>${esc(d.hotline)}</small></a>` : ''}
+      <button class="dp-tile" type="button" data-dp="profile"><i>👤</i>My profile<small>GCash, contact</small></button>
+    </div>
+    ${tr ? `<div class="dp-card"><small class="hint">CREW TODAY</small><p>${[tr.driver, tr.helper1, tr.helper2].filter(Boolean).map(n => esc(dpNm(n))).join(' · ')}</p></div>` : ''}`;
+}
+/** Trips the report can be for: the trip now + completed trips with no report yet (DSBER: last 21 days). */
+function dpRepTrips(d){ const l = []; if(d.trip) l.push(d.trip); (d.pending || []).forEach(t => { if(!l.some(x => x.tripId === t.tripId)) l.push(t); }); return l; }
+function dpExRow(i){
+  return `<div class="dp-ex" data-ex="${i}"><div class="dp-two"><label class="f">For<input name="exP" list="dpExHints" placeholder="Toll, parking, meal…"></label><label class="f">₱<input name="exA" inputmode="decimal" placeholder="0"></label></div>
+    <div class="dp-row"><label class="f" style="flex:1">Receipt photo<input type="file" name="exF" accept="image/*" capture="environment"></label><span class="dp-tag" data-extag hidden>Toll</span><button class="btn alt" type="button" data-exdel="1" title="Remove">✕</button></div></div>`;
+}
+function dpReportHtml(d){
+  const list = dpRepTrips(d), R = d.rules || {};
+  if(!list.length) return '<div class="dp-card"><p>No trip to report yet.</p></div>';
+  if(!list.some(t => t.tripId === DP.rep)) DP.rep = (list.find(t => !t.report) || list[0]).tripId;
+  const t = list.find(x => x.tripId === DP.rep);
+  return `<div class="dp-card"><h3>Trip report</h3>
+    ${list.length > 1 ? `<label class="f">Trip<select id="dpRepTrip">${list.map(x => `<option value="${esc(x.tripId)}" ${x.tripId === t.tripId ? 'selected' : ''}>${esc(fmtDay(x.date))} · ${esc(String(x.destination || '').replace(/^[^|]*\|\s*/, ''))}${x.report ? ' (sent)' : ''}</option>`).join('')}</select></label>` : ''}
+    <p class="hint">${esc(fmtDay(t.date))} · Truck ${esc(t.truckNo || '—')} · ${dpPlace(t.source)} → ${dpPlace(t.destination)}${t.budget ? ' · Budget sent ' + esc(pesoTxt(t.budget)) : ''}</p>
+    ${t.report ? '<p class="dp-ok">A report for this trip was already sent. Send again only to add more.</p>' : ''}
+    <form id="dpRepF" class="dp-form">
+      <h4>Trip ticket</h4>
+      <label class="f">Trip ticket / DR number<input name="ticketNo" value="${esc(t.shipmentNo || '')}" placeholder="DR 123456" required></label>
+      <label class="f">Photo of the trip ticket${R.ticketPhoto ? '' : ' (optional)'}<input type="file" name="ticketPhoto" accept="image/*" capture="environment" ${R.ticketPhoto ? 'required' : ''}></label>
+      <h4>Diesel <small class="hint">(on PO: for the report only, not taken from your budget)</small></h4>
+      <div class="dp-two"><label class="f">Liters<input name="liters" inputmode="decimal" placeholder="62"></label><label class="f">Amount (₱)<input name="diesel" inputmode="decimal" placeholder="3,600"></label></div>
+      <label class="f">Diesel receipt photos${R.dieselReceipt ? '' : ' (optional)'} (one per receipt)<input type="file" name="dieselPhotos" accept="image/*" capture="environment" multiple></label>
+      <label class="f">Odometer (km)<input name="odo" inputmode="numeric" placeholder="123456"></label>
+      <h4>Expenses <small class="hint">(from the trip budget${R.expenseReceipt ? ', each with its receipt photo' : ''})</small></h4>
+      <datalist id="dpExHints">${DP_EX_HINTS.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+      <div id="dpExList">${dpExRow(0)}</div>
+      <button class="btn alt" type="button" data-exadd="1">+ Add expense</button>
+      <p class="dp-sum" id="dpRepLeft"></p>
+      <h4>Other</h4>
+      <label class="f">2nd drop (if the trip had one)<input name="drop2" placeholder="Name of the 2nd drop"></label>
+      <label class="dp-check"><input type="checkbox" name="tukod" id="dpTk"> TUKOD (the truck waited at the site, not unloaded)</label>
+      <div id="dpTkBox" hidden>
+        <p class="hint">Only ${esc(R.tukodHours || 24)} hours or more on site counts as TUKOD. Write a tukod letter to the client and have their guard or warehouse sign it; keep the original with the trip ticket.</p>
+        <label class="f">Site<input name="tkSite" value="${esc(String(t.destination || '').replace(/^[^|]*\|\s*/, ''))}"></label>
+        <div class="dp-two"><label class="f">Arrival<input type="datetime-local" name="tkA"></label><label class="f">Check-out<input type="datetime-local" name="tkC"></label></div>
+        <p class="hint" id="dpTkH"></p>
+        <label class="f">Photo of the signed tukod letter<input type="file" name="tkLetter" accept="image/*" capture="environment"></label>
+      </div>
+      <label class="f">Note<textarea name="note" rows="2" placeholder="Anything the office should know"></textarea></label>
+      <p class="hint" id="dpRepMsg"></p>
+      <button class="dp-big" type="submit">Send trip report</button>
+    </form></div>`;
+}
+/** Budget, expenses, left to return (diesel not included) and the toll tags, as the crew types. */
+function dpRepCalc(){
+  const f = $('dpRepF'); if(!f || !DP.d) return;
+  const t = dpRepTrips(DP.d).find(x => x.tripId === DP.rep) || {}, n = v => Number(String(v || '').replace(/[₱,\s]/g, '')) || 0;
+  let toll = 0, other = 0;
+  f.querySelectorAll('.dp-ex').forEach(r => { const p = r.querySelector('[name=exP]').value, a = n(r.querySelector('[name=exA]').value), tl = /toll|rfid|easy ?trip|auto ?sweep|expressway|nlex|slex|sctex|tplex|calax|cavitex|skyway|star ?toll|caex/i.test(p);
+    r.querySelector('[data-extag]').hidden = !tl; if(tl) toll += a; else other += a; });
+  const sp = toll + other, bd = Number(t.budget) || 0, ds = n(f.diesel.value);
+  $('dpRepLeft').innerHTML = (bd ? `Budget sent <b>${pesoTxt(bd)}</b> · expenses <b>${pesoTxt(sp)}</b>${toll ? ` (toll ${pesoTxt(toll)})` : ''} · ${bd - sp >= 0 ? 'left to return <b>' + pesoTxt(bd - sp) + '</b>' : '<b class="dp-warn">over by ' + pesoTxt(sp - bd) + '</b>'}` : sp ? `Expenses <b>${pesoTxt(sp)}</b>${toll ? ` (toll ${pesoTxt(toll)})` : ''}` : 'No expenses typed yet.')
+    + (ds ? `<br><small>Diesel ${pesoTxt(ds)} is reported only (on PO), not taken from the budget.</small>` : '');
+  const a = new Date(f.tkA.value), c = new Date(f.tkC.value);
+  if($('dpTkH')) $('dpTkH').textContent = !isNaN(a) && !isNaN(c) && c > a ? `${Math.round((c - a) / 36e5 * 10) / 10} hours on site` : '';
+}
+function dpReturnHtml(d){
+  const list = dpRepTrips(d).concat(d.trip ? [] : []);
+  if(!list.length) return '<div class="dp-card"><p>No trip yet.</p></div>';
+  return `<div class="dp-card"><h3>Proof of return</h3><p class="hint">For goods or pallets returned at the drop: the DR number, photos of what was returned (with the stretch film), and the receiver signs on your screen.</p>
+    <form id="dpRetF" class="dp-form">
+      <label class="f">Trip<select name="tripId">${list.map(x => `<option value="${esc(x.tripId)}">${esc(fmtDay(x.date))} · ${esc(String(x.destination || '').replace(/^[^|]*\|\s*/, ''))}</option>`).join('')}</select></label>
+      <label class="f">DR number<input name="drNo" required></label>
+      <label class="f">What was returned<input name="items" placeholder="10 cases, 2 pallets…"></label>
+      <label class="f">Photos (up to 8)<input type="file" name="photos" accept="image/*" capture="environment" multiple required></label>
+      <label class="f">Received by (name)<input name="receiver" required></label>
+      <div class="f">Signature of the receiver<canvas id="dpSig" class="dp-sig" width="600" height="220"></canvas><button class="btn alt" type="button" data-sigclear="1">Clear</button></div>
+      <label class="f">Note<textarea name="note" rows="2"></textarea></label>
+      <button class="dp-big" type="submit">Send proof of return</button>
+    </form></div>`;
+}
+/** Finger / mouse signature on a canvas. */
+function dpSigInit(){
+  const c = $('dpSig'); if(!c) return; const g = c.getContext('2d'); g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = '#0A1F8F'; c._n = 0;
+  let on = false; const pt = e => { const r = c.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * c.width / r.width, (p.clientY - r.top) * c.height / r.height]; };
+  const down = e => { on = true; const [x, y] = pt(e); g.beginPath(); g.moveTo(x, y); e.preventDefault(); };
+  const move = e => { if(!on) return; const [x, y] = pt(e); g.lineTo(x, y); g.stroke(); c._n++; e.preventDefault(); };
+  const up = () => { on = false; };
+  c.addEventListener('pointerdown', down); c.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  c.addEventListener('touchstart', down, {passive:false}); c.addEventListener('touchmove', move, {passive:false}); c.addEventListener('touchend', up);
+}
+function dpSos(){
+  const types = (DP.d && DP.d.sosTypes) || ['ACCIDENT','BREAKDOWN','HOLDUP / ROBBERY','SICK / INJURED','OTHER'];
+  openPop('🆘 SOS', 'The office, the drivers chat and the Viber channel get it right away, with your location.', `<div class="chips" id="dpSosT">${types.map((t, i) => `<button class="chip" type="button" data-sost="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
+    <label class="f">What happened (optional)<textarea id="dpSosN" rows="2"></textarea></label><p class="hint">Call 911 first if someone is hurt.</p>`,
+    `<button class="btn alt" type="button" onclick="closePop()">Cancel</button><button class="btn danger" type="button" id="dpSosGo">Send SOS</button>`);
+  $('dpSosT').onclick = e => { const c = e.target.closest('.chip'); if(c) $('dpSosT').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); };
+  $('dpSosGo').onclick = async () => {
+    const b = $('dpSosGo'); b.disabled = true; b.textContent = 'Getting location…';
+    try{ const loc = await dpLoc() || {}; b.textContent = 'Sending…';
+      const r = await call('dpSos', Object.assign({type: $('dpSosT').querySelector('[aria-pressed="true"]').dataset.sost, note: $('dpSosN').value, ref: 's' + Date.now().toString(36)}, loc));
+      closePop(); DP.d.sos = r; toast(`SOS sent (${r.id}). The office has it.`, false, 8000); dpDraw(); }
+    catch(e){ toast(e.message, true); b.disabled = false; b.textContent = 'Send SOS'; }
+  };
+}
+function dpDocsHtml(d){
+  const t = d.trip;
+  if(!t) return '<div class="dp-card"><p>No trip yet.</p></div>';
+  return `<div class="dp-card"><h3>Send signed documents</h3><p class="hint">${esc(fmtDay(t.date))} · ${dpPlace(t.destination)}${t.shipmentNo ? ' · ' + esc(t.shipmentNo) : ''}. Take a clear photo of each page. They go straight to POD.</p>
+    <p>${t.docs ? `<span class="dp-tag ok">${t.docs} photo${t.docs > 1 ? 's' : ''} already with POD</span>` : '<span class="dp-tag">None sent yet</span>'}</p>
+    <form id="dpDocF" class="dp-form">
+      <label class="f">What is it<select name="kind">${DP_KIND.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
+      <label class="f">Photos<input type="file" name="files" accept="image/*,application/pdf" capture="environment" multiple required></label>
+      <p class="hint" id="dpDocMsg"></p>
+      <button class="dp-big" type="submit">Send to POD</button>
+    </form></div>`;
+}
+function dpHoursHtml(h){
+  if(!h) return '<div class="dp-card"><p>Driving hours are for drivers.</p></div>';
+  return `<div class="dp-card"><h3>Driving hours</h3><p class="hint">Moving time from your phone's GPS while on duty, or the trip times when there was no GPS. The office signs them off.</p>
+    <div class="dp-big-num">${dpH(h.signed)} h<small>signed · ${dpH(h.waiting)} h waiting for sign-off · ${dpH(h.week)} h in the last 7 days</small></div></div>
+    <div class="dp-card"><h4>Trips</h4>${h.trips.length ? `<table class="poptbl dp-tbl"><thead><tr><th>Date</th><th>Route</th><th>Hours</th><th></th></tr></thead><tbody>${h.trips.map(r => `<tr><td>${esc(fmtDay(r.date))}</td><td>${esc(r.route)}</td><td>${dpH(r.hours)}${r.gps ? '' : ' <small title="From the trip times, no GPS">(trip times)</small>'}</td><td>${r.status==='SIGNED' ? '<span class="dp-tag ok">Signed</span>' : '<span class="dp-tag">Waiting</span>'}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">No hours yet. Start duty and keep the app open while you drive.</p>'}</div>`;
+}
+function dpCut(prev){
+  const t = TODAY(), y = +t.slice(0, 4), m = +t.slice(5, 7), dd = +t.slice(8, 10), p2 = n => String(n).padStart(2, '0');
+  const last = (yy, mm) => new Date(yy, mm, 0).getDate();
+  let half = dd <= 15 ? 1 : 2, yy = y, mm = m;
+  if(prev){ if(half===2) half = 1; else { half = 2; mm--; if(!mm){ mm = 12; yy--; } } }
+  return half===1 ? [`${yy}-${p2(mm)}-01`, `${yy}-${p2(mm)}-15`] : [`${yy}-${p2(mm)}-16`, `${yy}-${p2(mm)}-${last(yy, mm)}`];
+}
+function dpPayLoad(prev){
+  const [f, t] = dpCut(!!prev);
+  call('dpPay', f, t).then(r => { DP.pay = r; if(DP.view!=='pay') return;
+    $('dpBody').innerHTML = `<button class="dp-back" type="button" data-dp="home">‹ Back</button><div class="dp-card"><h3>My trips &amp; pay</h3>
+      <div class="chips"><button class="chip" type="button" data-dppay="0" aria-pressed="${!prev}">This cut-off</button><button class="chip" type="button" data-dppay="1" aria-pressed="${!!prev}">Last cut-off</button></div>
+      <p class="hint">${esc(fmtDay(r.from))} to ${esc(fmtDay(r.to))}</p>
+      <div class="dp-big-num">${esc(pesoTxt(r.est))}<small>estimated, ${r.trips} trip${r.trips===1 ? '' : 's'}${r.nt ? ' + ' + r.nt + ' NO TRIP day' + (r.nt > 1 ? 's' : '') : ''}</small></div>
+      ${r.none ? `<p class="hint">${r.none} trip${r.none > 1 ? 's have' : ' has'} no distance yet, so ${r.none > 1 ? 'they are' : 'it is'} counted at your average.</p>` : ''}
+      ${r.money ? `<p>Cash advance to pay back: <b>${esc(pesoTxt(r.money.caOwed))}</b> · Cash bond held: <b>${esc(pesoTxt(r.money.bond))}</b></p>` : ''}
+      <p class="hint">Payroll makes the final pay. Trips without signed documents may be held.</p></div>
+      <div class="dp-card">${r.lines.length ? r.lines.map(l => `<div class="dp-line"><div><b>${esc(fmtDay(l.date))}</b> · ${l.status==='NO TRIP' ? 'NO TRIP day' : dpPlace(l.source) + ' → ' + dpPlace(l.destination)}<br><small class="hint">${esc(l.status)}${l.w && l.w !== 1 ? ' · counts ' + l.w : ''}${l.status!=='NO TRIP' ? (l.docs ? ' · documents ✓' : ' · <span class="dp-warn">needs documents</span>') + (l.report ? ' · report ✓' : '') : ''}</small></div><b>${l.none ? '—' : esc(pesoTxt(l.pay))}</b></div>`).join('') : '<p class="hint">No trips in this cut-off yet.</p>'}</div>`;
+    $('dpBody').dataset.prev = prev ? '1' : '';
+  }).catch(e => { if(DP.view==='pay') $('dpBody').innerHTML = `<button class="dp-back" type="button" data-dp="home">‹ Back</button><div class="empty">${esc(e.message)}</div>`; });
+}
+function dpProbHtml(){
+  return `<div class="dp-card"><h3>Truck problem</h3><p class="hint">Maintenance and the dispatcher get it right away.${DP.d && DP.d.truck ? ' Truck ' + esc(DP.d.truck.truckNo) + '.' : ''}</p>
+    <form id="dpProbF" class="dp-form">
+      <label class="f">What is wrong<select name="type" required><option value="">Pick one</option>${['BRAKES','TIRES','ENGINE','ELECTRICAL / LIGHTS','AIRCON','BODY / WING VAN','LEAKS','OTHER'].map(k => `<option>${k}</option>`).join('')}</select></label>
+      <div class="chips" id="dpUrg">${[['CAN WAIT','Can wait'],['THIS WEEK','This week'],['STOP NOW','Stop now, not safe']].map(([k, l]) => `<button class="chip" type="button" data-urg="${k}">${l}</button>`).join('')}</div>
+      <label class="f">Describe it<textarea name="details" rows="3" required placeholder="What happens, since when, where on the truck"></textarea></label>
+      <label class="f">Odometer (km)<input name="odo" inputmode="numeric"></label>
+      <label class="f">Photos (up to 6)<input type="file" name="photos" accept="image/*" capture="environment" multiple></label>
+      <button class="dp-big" type="submit">Send to Maintenance</button>
+    </form></div><div class="dp-card" id="dpProbList"><p class="hint">Loading your reports…</p></div>`;
+}
+function dpProbsLoad(){
+  call('dpMyProblems').then(l => { const b = $('dpProbList'); if(!b) return;
+    b.innerHTML = '<h4>My reports</h4>' + (l.length ? l.map(p => `<div class="dp-line"><div><b>${esc(p.id)}</b> · ${esc(p.type)} · ${esc(p.urgency)}<br><small class="hint">${esc(p.at)} · ${esc(p.details)}</small>${p.answer ? `<br><small>↳ ${esc(p.answer)} (${esc(p.answerBy)})</small>` : ''}</div><span class="dp-tag${p.status==='DONE' ? ' ok' : ''}">${esc(p.status)}</span></div>`).join('') : '<p class="hint">None yet.</p>'); }).catch(() => {});
+}
+function dpProfileHtml(d){
+  const me = d.me;
+  return `<div class="dp-card"><h3>${esc(dpNm(me.name))}</h3><p class="hint">${me.role==='driver' ? 'Driver' : 'Helper'} · sign-in ${esc(me.username)}</p>
+    ${me.contact ? `<p>Contact: ${esc(me.contact)}</p>` : ''}${me.licExp ? `<p>License expires: <b>${esc(fmtDay(me.licExp))}</b></p>` : ''}
+    <form id="dpGcF" class="dp-form"><label class="f">GCash number (where your trip budget is sent)<input name="gcash" inputmode="tel" value="${esc(me.gcash || '')}" placeholder="09171234567"></label><button class="btn" type="submit">Save GCash number</button></form>
+    <p class="hint">To change your name or contact number, tell HR. Use the ⚙ gear at the top to change your password or sign out.</p></div>`;
+}
+/* ---- actions ---- */
+function dpLoc(){ return new Promise(res => { if(!navigator.geolocation) return res(null); navigator.geolocation.getCurrentPosition(p => res({lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy, spd:p.coords.speed, at:Date.now()}), () => res(null), {enableHighAccuracy:true, timeout:15000, maximumAge:60000}); }); }
+/** While on duty (driver): a GPS point every 2 minutes; the screen is kept awake where the phone allows it. */
+function dpGps(){
+  const on = DP.d && DP.d.duty && DP.d.me.role==='driver';
+  if(!on){ clearInterval(DP.gpsT); DP.gpsT = null; try{ DP.wake && DP.wake.release(); }catch(e){} DP.wake = null; return; }
+  if(DP.gpsT) return;
+  const ping = () => dpLoc().then(p => { if(!p || !dpPortal()) return; return call('dpPing', p).then(r => { if(r && r.ok){ DP.gpsLast = Date.now(); if(DP.view==='home' && S.tab==='driver') dpDraw(); } }); }).catch(() => {});
+  ping(); DP.gpsT = setInterval(ping, 120000);
+  try{ if(navigator.wakeLock && !DP.wake) navigator.wakeLock.request('screen').then(w => { DP.wake = w; }).catch(() => {}); }catch(e){}
+}
+async function dpDuty(act){
+  if(act==='end'){ if(!confirm('End your duty now?')) return; try{ const r = await call('dpDuty', 'end', await dpLoc() || {}); toast('Duty ended' + (r.hours !== '' ? ` · ${dpH(r.hours)} h on duty` : '')); DP.d.duty = null; dpGps(); dpDraw(); loadDriverTab(); }catch(e){ toast(e.message, true); } return; }
+  openPop('Start duty', 'A selfie at the truck (optional) and your location', `<label class="f">Selfie<input type="file" id="dpSelfie" accept="image/*" capture="user"></label><p class="hint">Allow location when the phone asks, so your driving hours are counted.</p>`, `<button class="btn" type="button" id="dpDutyGo">Start duty</button>`);
+  $('dpDutyGo').onclick = async () => {
+    const b = $('dpDutyGo'); b.disabled = true; b.textContent = 'Starting…';
+    try{ const f = $('dpSelfie').files[0], photo = f ? await fileToBase64(f) : null, loc = await dpLoc() || {};
+      const r = await call('dpDuty', 'start', Object.assign({photo}, loc)); closePop(); DP.d.duty = {start: r.start}; toast(loc.lat ? 'On duty. GPS is on.' : 'On duty. Location is off: turn it on so your hours count.', !loc.lat); dpGps(); dpDraw(); }
+    catch(e){ toast(e.message, true); b.disabled = false; b.textContent = 'Start duty'; }
+  };
+}
+function dpStepAsk(key){
+  const t = DP.d.trip, s = DP.d.steps.find(x => x.key===key); if(!t || !s) return;
+  const needShip = ['loadEnd','srcDepart'].includes(key) && !t.shipmentNo;
+  openPop(s.label, `${dpPlace(t.source)} → ${dpPlace(t.destination)}`, `<p>Mark <b>${esc(s.label)}</b> now (${new Date().toLocaleTimeString('en-PH', {hour:'numeric', minute:'2-digit'})})?</p>${needShip ? '<label class="f">Shipment number (if you have it)<input id="dpShip" placeholder="TPAN 12345"></label>' : ''}<p class="hint">Wrong time? Tell the dispatcher; they can change it in Truck Plan.</p>`,
+    `<button class="btn alt" type="button" onclick="closePop()">Not yet</button><button class="btn" type="button" id="dpStepGo">Yes, update</button>`);
+  $('dpStepGo').onclick = async () => {
+    const b = $('dpStepGo'); b.disabled = true; b.textContent = 'Updating…';
+    try{ const r = await call('dpStep', t.tripId, key, {shipmentNo: $('dpShip') ? $('dpShip').value : ''}); closePop(); Object.assign(DP.d.trip, r); toast('✓ ' + s.label); dpDraw();
+      if(key==='destDepart') setTimeout(() => toast('Completed. Please send the trip report and the signed documents.', false, 6000), 900); }
+    catch(e){ toast(e.message, true); b.disabled = false; b.textContent = 'Yes, update'; }
+  };
+}
+async function dpPhotos(input, max){ const fs = [...(input && input.files || [])].slice(0, max), out = []; for(const f of fs) out.push(await fileToBase64(f)); return out; }
+async function dpSubmit(e){
+  const f = e.target; if(!['dpRepF','dpDocF','dpProbF','dpGcF','dpRetF'].includes(f.id)) return;
+  e.preventDefault(); const b = f.querySelector('button[type=submit]'), lbl = b.textContent; b.disabled = true; b.textContent = 'Sending…';
+  const done = () => { b.disabled = false; b.textContent = lbl; };
+  try{
+    if(f.id==='dpRepF'){
+      const one = async inp => inp && inp.files && inp.files[0] ? fileToBase64(inp.files[0]) : null, msg = $('dpRepMsg');
+      msg.textContent = 'Getting the photos ready…';
+      const d = {tripId: DP.rep, ticketNo: f.ticketNo.value, liters: f.liters.value, diesel: f.diesel.value, odo: f.odo.value, drop2: f.drop2.value, note: f.note.value, ref: 'r' + Date.now().toString(36)};
+      d.ticketPhoto = await one(f.ticketPhoto); d.dieselPhotos = await dpPhotos(f.dieselPhotos, 10);
+      d.expenses = []; for(const r of f.querySelectorAll('.dp-ex')){ const pp = r.querySelector('[name=exP]').value.trim(), aa = r.querySelector('[name=exA]').value.trim(); if(!pp && !aa) continue; d.expenses.push({purpose: pp, amount: aa, photo: await one(r.querySelector('[name=exF]'))}); }
+      if(f.tukod.checked){ d.tukod = {site: f.tkSite.value, arrival: f.tkA.value, checkout: f.tkC.value}; d.tukodLetter = await one(f.tkLetter); }
+      d.geotag = await dpLoc();
+      msg.textContent = 'Sending…';
+      const r = await call('dpReport', d);
+      if(DP.d.trip && DP.d.trip.tripId === DP.rep) DP.d.trip.report = true;
+      DP.d.pending = (DP.d.pending || []).filter(x => x.tripId !== DP.rep);
+      toast('Trip report sent' + (r.budget ? ` · Budget ${pesoTxt(r.budget)}, expenses ${pesoTxt(r.spent)}, left to return ${pesoTxt(r.left)}` : ''), false, 7000); if(r.note) toast(r.note, true); dpGo('home');
+    } else if(f.id==='dpRetF'){
+      const c = $('dpSig'); if(!c || !c._n) { done(); return toast('Let the receiver sign on the screen.', true); }
+      const sig = {name:'signature.png', type:'image/png', data:c.toDataURL('image/png').split(',')[1]};
+      const r = await call('dpReturn', {tripId: f.tripId.value, drNo: f.drNo.value, items: f.items.value, receiver: f.receiver.value, note: f.note.value, photos: await dpPhotos(f.photos, 8), signature: sig});
+      toast(`Proof of return sent (${r.photos} photo${r.photos === 1 ? '' : 's'})`); dpGo('home');
+    } else if(f.id==='dpDocF'){
+      const files = [...f.files.files]; let n = 0;
+      for(const x of files){ $('dpDocMsg').textContent = `Sending ${n + 1} of ${files.length}…`; const r = await call('dpDoc', DP.d.trip.tripId, await fileToBase64(x), f.kind.value.replace(/ \(.*/, '')); DP.d.trip.docs = r.docs; n++; }
+      toast(`${n} photo${n > 1 ? 's' : ''} sent to POD`); dpGo('home');
+    } else if(f.id==='dpProbF'){
+      const urg = (f.querySelector('#dpUrg [aria-pressed="true"]') || {}).dataset; if(!urg) { done(); return toast('Pick how urgent it is.', true); }
+      const r = await call('dpProblem', {type:f.type.value, urgency:urg.urg, details:f.details.value, odo:f.odo.value, photos: await dpPhotos(f.photos, 6)});
+      toast(`Sent to Maintenance (${r.id})`); f.reset(); done(); dpProbsLoad(); return;
+    } else if(f.id==='dpGcF'){
+      const r = await call('dpGcash', f.gcash.value); DP.d.me.gcash = r.gcash; toast('GCash number saved'); done(); return;
+    }
+  }catch(err){ toast(err.message, true); done(); }
+}
+function initDriver(){
+  const el = $('dpBody'); if(!el || el._on) return; el._on = 1;
+  el.addEventListener('submit', dpSubmit);
+  el.addEventListener('click', e => {
+    const a = e.target.closest('[data-dp]'); if(a){ const v = a.dataset.dp; if(v==='refresh') return loadDriverTab(); if(v==='chat') return openChat('#crew'); return dpGo(v); }
+    const s = e.target.closest('[data-dpstep]'); if(s) return dpStepAsk(s.dataset.dpstep);
+    if(e.target.closest('[data-dpsos]')) return dpSos();
+    const rp = e.target.closest('[data-dprep]'); if(rp){ DP.rep = rp.dataset.dprep; return dpGo('report'); }
+    if(e.target.closest('[data-exadd]')){ $('dpExList').insertAdjacentHTML('beforeend', dpExRow(DP.ex++)); return; }
+    const xd = e.target.closest('[data-exdel]'); if(xd){ const r = xd.closest('.dp-ex'); if($('dpExList').children.length > 1) r.remove(); else r.querySelectorAll('input').forEach(i => i.value = ''); dpRepCalc(); return; }
+    if(e.target.closest('[data-sigclear]')){ const c = $('dpSig'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c._n = 0; return; }
+    const du = e.target.closest('[data-dpduty]'); if(du) return dpDuty(du.dataset.dpduty);
+    const p = e.target.closest('[data-dppay]'); if(p) return dpPayLoad(p.dataset.dppay==='1');
+    const u = e.target.closest('[data-urg]'); if(u){ u.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c===u)); }
+  });
+  el.addEventListener('input', e => { const f = e.target.form; if(f && f.id==='dpRepF') dpRepCalc(); });
+  el.addEventListener('change', e => { if(e.target.id==='dpRepTrip'){ DP.rep = e.target.value; dpDraw(); } else if(e.target.id==='dpTk'){ $('dpTkBox').hidden = !e.target.checked; } });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && dpPortal() && S.tab==='driver' && DP.d) loadDriverTab(); });
+}
+
+/* ================= DRIVER PORTAL — office tab (Admin, Boss, Supervisor, Team leader, HR, Maintenance) ================= */
+const DO = {d:null, view:'sign', pick:new Set(), q:''};
+const DO_VIEWS = [['sos','SOS'],['sign','Sign off hours'],['drivers','Drivers'],['reports','Trip reports'],['returns','Proof of return'],['problems','Truck problems'],['duty','On duty today'],['accounts','Sign-ins'],['settings','Settings']];
+function loadDriversTab(){
+  if(!$('doBody')) return;
+  if(!$('doViews').innerHTML) initDriversTab();
+  if(!DO.d) $('doBody').innerHTML = '<div class="empty">Loading…</div>';
+  return call('dpOffice', $('doFrom').value, $('doTo').value).then(d => { DO.d = d; doDraw(); }).catch(e => { $('doBody').innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
+}
+function initDriversTab(){
+  const today = TODAY();
+  $('doFrom').value = addDays(today, -13); $('doTo').value = today;
+  $('doFrom').onchange = $('doTo').onchange = loadDriversTab;
+  $('doRefresh').onclick = loadDriversTab;
+  $('doFind').oninput = () => { DO.q = $('doFind').value.trim().toUpperCase(); doDraw(); };
+  $('doViews').onclick = e => { const c = e.target.closest('.chip'); if(c){ DO.view = c.dataset.v; doDraw(); } };
+  $('doBody').onclick = doClick; $('doBody').onchange = doChange;
+}
+const doMatch = (...a) => !DO.q || a.join(' ').toUpperCase().includes(DO.q);
+function doDraw(){
+  const d = DO.d; if(!d) return;
+  const sosOpen = (d.sos || []).filter(x => x.status !== 'HANDLED').length;
+  const views = DO_VIEWS.filter(([v]) => (v!=='settings' || d.can.admin) && (v!=='sos' || sosOpen || DO.view==='sos' || (d.sos || []).length));
+  if(sosOpen && !DO.sosSeen){ DO.sosSeen = 1; DO.view = 'sos'; }
+  $('doViews').innerHTML = views.map(([v, l]) => { const n = v==='sign' ? d.waiting.length : v==='problems' ? d.problems.filter(p => p.status!=='DONE').length : v==='sos' ? sosOpen : 0; return `<button class="chip" type="button" data-v="${v}" aria-pressed="${DO.view===v}">${l}${n ? ` <b class="do-n">${n}</b>` : ''}</button>`; }).join('');
+  const B = $('doBody'), v = DO.view, tbl = (h, rows, empty) => rows.length ? `<div class="tbl-wrap" style="max-height:none"><table class="poptbl do-tbl"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<div class="empty">${empty}</div>`;
+  const ph = l => (l || []).map((u, i) => `<button class="btn alt do-ph" type="button" data-dofile="${esc(u)}">📷 ${i + 1}</button>`).join('');
+  if(v==='sign'){
+    const l = d.waiting.filter(r => doMatch(r.driver, r.truck, r.route, r.tripId));
+    B.innerHTML = `<p class="hint">Driving hours of finished trips. GPS = moving time from the driver's phone; Trip times = truck out source to truck in destination when there was no GPS. Signing locks the hours. ${d.can.sign ? '' : 'Only a Team leader, Supervisor or Admin signs.'}</p>
+      ${d.can.sign && l.length ? `<div class="bar"><button class="btn" type="button" data-dosign="1">Sign selected (<span id="doPickN">${DO.pick.size}</span>)</button><button class="btn alt" type="button" data-doall="1">Select all</button></div>` : ''}
+      ${tbl([d.can.sign ? '' : '', 'Trip date', 'Driver', 'Truck', 'Route', 'GPS', 'Trip times', 'Hours'], l.map(r => `<tr><td>${d.can.sign ? `<input type="checkbox" data-pick="${r.row}|${esc(r.tripId)}" ${DO.pick.has(r.row + '|' + r.tripId) ? 'checked' : ''}>` : ''}</td><td>${esc(fmtDay(r.date))}</td><td>${esc(dpNm(r.driver))}</td><td>${esc(r.truck)}</td><td>${esc(r.route)}</td><td>${r.gpsMin ? dpH(r.gpsMin / 60) + ' h · ' + dpH(r.gpsKm) + ' km' : '—'}</td><td>${r.tripMin ? dpH(r.tripMin / 60) + ' h' : '—'}</td><td><b>${dpH(r.hours)}</b></td></tr>`), 'Nothing waiting for sign-off.')}
+      ${d.signed.length ? `<h4>Signed (${esc(fmtDay(d.from))} to ${esc(fmtDay(d.to))})</h4>` + tbl(['Trip date','Driver','Route','Hours','Signed by'], d.signed.filter(r => doMatch(r.driver, r.route)).map(r => `<tr><td>${esc(fmtDay(r.date))}</td><td>${esc(dpNm(r.driver))}</td><td>${esc(r.route)}</td><td>${dpH(r.hours)}${r.gps ? '' : ' <small>(trip times)</small>'}</td><td>${esc(r.by)} · ${esc(r.at)}</td></tr>`), '') : ''}`;
+  } else if(v==='drivers'){
+    const l = d.drivers.filter(r => doMatch(r.name, r.user));
+    B.innerHTML = tbl(['Driver','Signed','Waiting for sign-off','Last 7 days','Sign-in'], l.map(r => `<tr><td><b>${esc(dpNm(r.name))}</b></td><td>${dpH(r.signed)} h</td><td>${dpH(r.waiting)} h</td><td>${dpH(r.week)} h</td><td>${r.user ? esc(r.user) + (r.lastLogin ? `<br><small>${esc(r.lastLogin)}</small>` : '') : '<small>none</small>'}</td></tr>`), 'No active drivers in Manpower.');
+  } else if(v==='reports'){
+    const l = d.reports.filter(r => doMatch(r.name, r.truck, r.tripId, r.ticketNo, r.otherFor, r.note, r.drop2));
+    B.innerHTML = `<p class="hint">Diesel is on PO, so it is for the report only and is not taken from the budget. Left to return = budget sent minus the expenses. The trip profit with the diesel is in Clients › Profit (Admin, Accounting).</p>` +
+      tbl(['Sent','Trip','Name','Diesel (report only)','Expenses','Budget / left to return','Photos','Other'], l.map(r => { const sp = (Number(r.toll) || 0) + (Number(r.other) || 0), left = r.budget - sp;
+      const exl = (r.expenses || []).length ? r.expenses.map(e => `${e.toll ? '<b>Toll</b> ' : ''}${esc(e.purpose)} ${esc(pesoTxt(e.amount))}${e.url ? ` <button class="btn alt do-ph" type="button" data-dofile="${esc(e.url)}">📷</button>` : ''}`).join('<br>') : (r.toll ? 'Toll ' + esc(pesoTxt(r.toll)) + '<br>' : '') + (r.other ? esc(pesoTxt(r.other)) + (r.otherFor ? ` <small>${esc(r.otherFor)}</small>` : '') : '');
+      return `<tr><td>${esc(r.at)}</td><td>${esc(r.tripId)}${r.ticketNo ? `<br><b>${esc(r.ticketNo)}</b>` : ''}<br><small>${esc(fmtDay(r.date))} · Truck ${esc(r.truck)}</small></td><td>${esc(dpNm(r.name))}${r.gcash ? `<br><small>GCash ${esc(r.gcash)}</small>` : ''}</td><td>${r.liters ? esc(r.liters) + ' L' : ''}${r.diesel ? '<br>' + esc(pesoTxt(r.diesel)) : ''}${r.odo ? `<br><small>odo ${esc(r.odo)}</small>` : ''}</td><td>${exl}</td><td>${r.budget ? esc(pesoTxt(r.budget)) + `<br><small class="${left < 0 ? 'dp-warn' : ''}">${left < 0 ? 'over ' + esc(pesoTxt(-left)) : 'left ' + esc(pesoTxt(left))}</small>` : '—'}</td><td>${ph(r.photos)}</td><td>${r.tukod ? `<b>TUKOD</b>${r.tukodSite ? ' ' + esc(r.tukodSite) : ''}${r.tukodHours ? ' · ' + esc(r.tukodHours) + ' h' : ''}<br>` : ''}${r.drop2 ? `2nd drop: ${esc(r.drop2)}<br>` : ''}${esc(r.note)}${r.geo ? `<br><a href="https://maps.google.com/?q=${esc(r.geo)}" target="_blank" rel="noopener">Where it was sent</a>` : ''}</td></tr>`; }), 'No trip reports in these dates.');
+  } else if(v==='sos'){
+    const l = (d.sos || []).filter(r => doMatch(r.id, r.name, r.truck, r.type, r.note));
+    B.innerHTML = tbl(['SOS','Sent','Who','Truck','What','Location','Status'], l.map(r => `<tr${r.status !== 'HANDLED' ? ' class="do-sos"' : ''}><td><b>${esc(r.id)}</b></td><td>${esc(r.at)}</td><td>${esc(dpNm(r.name))}<br><small>${esc(r.role)}</small></td><td>${esc(r.truck)}${r.plate ? `<br><small>${esc(r.plate)}</small>` : ''}${r.tripId ? `<br><small>${esc(r.tripId)}</small>` : ''}</td><td><b>${esc(r.type)}</b><br>${esc(r.note)}</td><td>${r.loc ? `<a href="https://maps.google.com/?q=${esc(r.loc)}" target="_blank" rel="noopener">Map</a>${r.acc ? `<br><small>±${esc(r.acc)} m</small>` : ''}` : '<small>no location</small>'}</td><td>${r.status === 'HANDLED' ? `<span class="dp-tag ok">Handled</span><br><small>${esc(r.by)} · ${esc(r.byAt)}</small>` : d.can.sos ? `<button class="btn" type="button" data-dososdone="${esc(r.id)}">Mark handled</button>` : '<span class="dp-tag bad">Open</span>'}</td></tr>`), 'No SOS.');
+  } else if(v==='returns'){
+    const l = (d.returns || []).filter(r => doMatch(r.name, r.truck, r.tripId, r.drNo, r.receiver));
+    B.innerHTML = tbl(['Sent','Trip','Name','DR','Returned','Received by','Photos','Signature'], l.map(r => `<tr><td>${esc(r.at)}</td><td>${esc(r.tripId)}<br><small>${esc(fmtDay(r.date))} · Truck ${esc(r.truck)}</small></td><td>${esc(dpNm(r.name))}</td><td><b>${esc(r.drNo)}</b></td><td>${esc(r.items)}${r.note ? `<br><small>${esc(r.note)}</small>` : ''}</td><td>${esc(r.receiver)}</td><td>${ph(r.photos)}</td><td>${r.signature ? ph([r.signature]) : ''}</td></tr>`), 'No proof of return in these dates.');
+  } else if(v==='problems'){
+    const l = d.problems.filter(r => doMatch(r.id, r.truck, r.plate, r.name, r.type, r.details));
+    B.innerHTML = tbl(['ID','Reported','Truck','Problem','Photos','Status','Answer'], l.map(r => `<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.at)}<br><small>${esc(dpNm(r.name))}</small></td><td>${esc(r.truck)}${r.plate ? `<br><small>${esc(r.plate)}</small>` : ''}${r.odo ? `<br><small>odo ${esc(r.odo)}</small>` : ''}</td><td><span class="dp-tag${r.urgency==='STOP NOW' ? ' bad' : ''}">${esc(r.urgency)}</span> ${esc(r.type)}<br>${esc(r.details)}</td><td>${ph(r.photos)}</td>
+      <td>${d.can.prob ? `<select data-doprob="${esc(r.id)}">${['NEW','SCHEDULED','IN REPAIR','DONE'].map(s => `<option ${s===r.status ? 'selected' : ''}>${s}</option>`).join('')}</select>` : esc(r.status)}</td><td>${d.can.prob ? `<input data-doans="${esc(r.id)}" value="${esc(r.answer)}" placeholder="Answer the driver"><button class="btn alt" type="button" data-dopsave="${esc(r.id)}">Save</button>` : esc(r.answer)}${r.answerBy ? `<br><small>${esc(r.answerBy)} · ${esc(r.answerAt)}</small>` : ''}</td></tr>`), 'No truck problems.');
+  } else if(v==='duty'){
+    B.innerHTML = tbl(['Name','Role','Start','End','Hours','Selfie','Location'], d.duty.filter(r => doMatch(r.name)).map(r => `<tr><td>${esc(dpNm(r.name))}</td><td>${esc(r.role)}</td><td>${esc(r.start)}</td><td>${r.end ? esc(r.end) : '<span class="dp-tag ok">on duty</span>'}</td><td>${esc(r.hours)}</td><td>${r.photo ? ph([r.photo]) : ''}</td><td>${r.loc ? `<a href="https://maps.google.com/?q=${esc(r.loc)}" target="_blank" rel="noopener">Map</a>` : ''}</td></tr>`), 'Nobody started duty today.');
+  } else if(v==='accounts'){
+    B.innerHTML = `<p class="hint">Drivers and helpers sign in to this same app link with the role DRIVER or HELPER and see only their Driver portal. ${d.can.users ? 'Make sign-ins for every active driver and helper in Manpower who has none: the username is first.last and the first password is 000000 (they change it at first sign-in). You can also add one in Users.' : ''}</p>
+      ${d.can.users ? '<div class="bar"><button class="btn" type="button" data-domake="1">Make driver and helper sign-ins</button></div>' : ''}
+      ${tbl(['Username','Name','Role','Status','Last sign-in'], d.accounts.filter(u => doMatch(u.username, u.name)).map(u => `<tr><td>${esc(u.username)}</td><td>${esc(dpNm(u.name))}</td><td>${esc(u.role)}</td><td>${esc(u.status)}${u.mustChange ? ' <small>(first password)</small>' : ''}</td><td>${esc(u.lastLogin || '—')}</td></tr>`), 'No driver or helper sign-ins yet.')}`;
+  } else if(v==='settings'){
+    B.innerHTML = `<div class="dp-card" style="max-width:620px"><h3>Settings</h3>
+      <label class="f">Office hotline the crew can call<input id="doHot" inputmode="tel" value="${esc(d.hotline)}" placeholder="0917 123 4567"></label>
+      <h4>Trip report rules</h4><p class="hint">Diesel is always for the report only (on PO).</p>
+      <label class="dp-check"><input type="checkbox" id="doRTicket" ${d.rules.ticketPhoto ? 'checked' : ''}> Trip ticket photo is required</label>
+      <label class="dp-check"><input type="checkbox" id="doRDiesel" ${d.rules.dieselReceipt ? 'checked' : ''}> Diesel receipt photo is required when diesel is typed</label>
+      <label class="dp-check"><input type="checkbox" id="doRExp" ${d.rules.expenseReceipt ? 'checked' : ''}> Each expense needs its own receipt photo</label>
+      <div class="dp-two"><label class="f">TUKOD counts from (hours on site)<input id="doRTk" inputmode="numeric" value="${esc(d.rules.tukodHours)}"></label><label class="f">Ask for a missing trip report for (days)<input id="doRDays" inputmode="numeric" value="${esc(d.rules.pendingDays)}"></label></div>
+      <button class="btn" type="button" data-doset="1">Save settings</button></div>`;
+  }
+}
+async function doClick(e){
+  const d = DO.d;
+  const f = e.target.closest('[data-dofile]'); if(f) return doPhoto(f.dataset.dofile);
+  const sd = e.target.closest('[data-dososdone]'); if(sd){ try{ await call('dpSosDone', sd.dataset.dososdone); toast(sd.dataset.dososdone + ' marked handled. The crew gets a chat message.'); loadDriversTab(); }catch(err){ toast(err.message, true); } return; }
+  if(e.target.closest('[data-doall]')){ d.waiting.forEach(r => DO.pick.add(r.row + '|' + r.tripId)); return doDraw(); }
+  if(e.target.closest('[data-dosign]')){
+    if(!DO.pick.size) return toast('Tick the trips to sign.', true);
+    if(!confirm(`Sign the driving hours of ${DO.pick.size} trip(s)? Signed hours are locked.`)) return;
+    try{ const r = await call('dpSign', [...DO.pick].map(k => { const [row, ...id] = k.split('|'); return {row: Number(row), tripId: id.join('|')}; })); DO.pick.clear(); toast(`${r.signed} trip(s) signed`); loadDriversTab(); }catch(err){ toast(err.message, true); } return;
+  }
+  const ps = e.target.closest('[data-dopsave]'); if(ps){ const id = ps.dataset.dopsave, st = $('doBody').querySelector(`[data-doprob="${CSS.escape(id)}"]`).value, an = $('doBody').querySelector(`[data-doans="${CSS.escape(id)}"]`).value;
+    try{ await call('dpProblemSave', id, st, an); toast(id + ' saved. The driver gets a chat message.'); loadDriversTab(); }catch(err){ toast(err.message, true); } return; }
+  if(e.target.closest('[data-domake]')){
+    if(!confirm('Make DRIVER / HELPER sign-ins for every active driver and helper in Manpower who has none? First password: 000000.')) return;
+    try{ const r = await call('dpMakeUsers'); openPop('Sign-ins made', `${r.made.length} new`, r.made.length ? `<table class="poptbl"><thead><tr><th>Username</th><th>Name</th><th>Role</th></tr></thead><tbody>${r.made.map(m => `<tr><td><b>${esc(m.username)}</b></td><td>${esc(dpNm(m.name))}</td><td>${esc(m.role)}</td></tr>`).join('')}</tbody></table><p class="hint">First password for all: 000000. Send each person their username.</p>` : '<p>Everyone already has a sign-in.</p>'); loadDriversTab(); }catch(err){ toast(err.message, true); } return;
+  }
+  if(e.target.closest('[data-doset]')){
+    try{ const r = await call('dpSettings', {hotline: $('doHot').value, rules: {ticketPhoto: $('doRTicket').checked, dieselReceipt: $('doRDiesel').checked, expenseReceipt: $('doRExp').checked, tukodHours: $('doRTk').value, pendingDays: $('doRDays').value}}); d.hotline = r.hotline; d.rules = r.rules; toast('Settings saved'); doDraw(); }catch(err){ toast(err.message, true); }
+  }
+}
+function doChange(e){ const p = e.target.closest('[data-pick]'); if(p){ p.checked ? DO.pick.add(p.dataset.pick) : DO.pick.delete(p.dataset.pick); if($('doPickN')) $('doPickN').textContent = DO.pick.size; } }
+async function doPhoto(url){
+  openPop('Photo', '', '<p class="hint">Opening…</p>');
+  try{ const f = await call('dpFile', url); $('popSub').textContent = f.name; $('popBody').innerHTML = /^image\//.test(f.type) ? `<img src="data:${esc(f.type)};base64,${f.data}" alt="" style="max-width:100%;border-radius:10px">` : `<a download="${esc(f.name)}" href="data:${esc(f.type)};base64,${f.data}">Download ${esc(f.name)}</a>`; }
+  catch(e){ $('popBody').innerHTML = `<p class="hint">${esc(e.message)}</p>`; }
+}
 
 const DEMO_RIDES = [], DEMO_DAYS = [];   // test notes (preview only)
 let DEMO_DEL = null, DEMO_RULES = {odoReq: false, restH: 8, dutyH: 16};
