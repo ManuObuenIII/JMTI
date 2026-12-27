@@ -2,12 +2,15 @@ package ph.jmti.erp;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.KeyguardManager;
+import android.app.NotificationManager;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowManager;
 import android.provider.MediaStore;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
@@ -22,6 +25,8 @@ import android.webkit.WebViewClient;
 
 import androidx.core.content.FileProvider;
 
+import com.google.firebase.messaging.FirebaseMessaging;
+
 import java.io.File;
 import java.util.ArrayList;
 
@@ -33,6 +38,9 @@ public class MainActivity extends Activity {
 
     static final String APP_URL = "https://manuobueniii.github.io/JMTI/";
     static final int REQ_FILE = 51, REQ_START = 61, REQ_GEO = 62, REQ_WEB = 63;
+
+    /** True while the app is on screen: PushService then shows nothing, the page handles it. */
+    static volatile boolean visible = false;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -70,6 +78,45 @@ public class MainActivity extends Activity {
         else web.loadUrl(APP_URL);
 
         askStartPermissions();
+        PushService.channels(this);
+        fetchPushToken();
+        fromNotification(getIntent());
+    }
+
+    /** Asks Firebase for this phone's push address; the page sends it to the JMTI server after sign-in. */
+    private void fetchPushToken() {
+        try {
+            FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
+                try { if (task.isSuccessful() && task.getResult() != null) PushService.prefs(this).edit().putString("token", task.getResult()).apply(); } catch (Exception ignored) { }
+            });
+        } catch (Throwable ignored) { }   // Firebase not set up in this build: the app works, without notifications
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        fromNotification(intent);
+    }
+
+    /** Opened from the ringing notification: show over the lock screen; Answer is passed to the page (takeAnswer). */
+    private void fromNotification(Intent intent) {
+        if (intent == null || intent.getAction() == null) return;
+        String action = intent.getAction(), call = intent.getStringExtra("call");
+        boolean ringing = "ph.jmti.erp.ANSWER".equals(action) || "ph.jmti.erp.RINGING".equals(action);
+        if (!ringing) return;
+        try { getSystemService(NotificationManager.class).cancel(PushService.CALL_NOTE); } catch (Exception ignored) { }
+        if (Build.VERSION.SDK_INT >= 27) {
+            setShowWhenLocked(true);
+            setTurnScreenOn(true);
+            if ("ph.jmti.erp.ANSWER".equals(action)) {
+                try { KeyguardManager km = getSystemService(KeyguardManager.class); if (km != null) km.requestDismissKeyguard(this, null); } catch (Exception ignored) { }
+            }
+        } else {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+        }
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if ("ph.jmti.erp.ANSWER".equals(action) && call != null) PushService.prefs(this).edit().putString("answer", call).putLong("answerAt", System.currentTimeMillis()).apply();
     }
 
     private String appVersion() {
@@ -80,11 +127,12 @@ public class MainActivity extends Activity {
         return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
     }
 
-    /** First open: camera and microphone (photos, scans, voice calls). */
+    /** First open: camera, microphone (photos, scans, voice calls) and, on Android 13+, showing notifications. */
     private void askStartPermissions() {
         ArrayList<String> need = new ArrayList<>();
         if (!has(Manifest.permission.CAMERA)) need.add(Manifest.permission.CAMERA);
         if (!has(Manifest.permission.RECORD_AUDIO)) need.add(Manifest.permission.RECORD_AUDIO);
+        if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) need.add(Manifest.permission.POST_NOTIFICATIONS);
         if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), REQ_START);
     }
 
@@ -211,6 +259,21 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isApp() { return true; }
 
+        /** This phone's push address ("" until Firebase has given one). */
+        @JavascriptInterface
+        public String pushToken() { return PushService.prefs(MainActivity.this).getString("token", ""); }
+
+        /** The call id if Answer was pressed on its notification in the last minute (given once), else "". */
+        @JavascriptInterface
+        public String takeAnswer(String callId) {
+            android.content.SharedPreferences p = PushService.prefs(MainActivity.this);
+            String id = p.getString("answer", "");
+            if (id.isEmpty() || callId == null || !id.equals(callId)) return "";
+            boolean fresh = System.currentTimeMillis() - p.getLong("answerAt", 0) < 60000;
+            p.edit().remove("answer").apply();
+            return fresh ? id : "";
+        }
+
         @JavascriptInterface
         public String version() { return appVersion(); }
     }
@@ -227,8 +290,8 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    protected void onResume() { super.onResume(); visible = true; if (web != null) web.onResume(); }
 
     @Override
-    protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
+    protected void onPause() { visible = false; if (web != null) web.onPause(); super.onPause(); }
 }

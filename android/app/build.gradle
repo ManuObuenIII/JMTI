@@ -48,4 +48,7 @@ android {
 
 dependencies {
     implementation 'androidx.core:core:1.13.1'
+    // phone notifications (calls, messages, alerts). The Firebase settings come from res/values/firebase.xml.
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-messaging'
 }
