@@ -32,7 +32,7 @@ jobs:
       - name: Signing key
         id: key
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 || secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           # The secrets are pasted by hand. Either the single value or the whole signing-key-for-github.txt works:
