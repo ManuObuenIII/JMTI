@@ -1,0 +1,234 @@
+package ph.jmti.erp;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.webkit.CookieManager;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import androidx.core.content.FileProvider;
+
+import java.io.File;
+import java.util.ArrayList;
+
+/**
+ * JMTI ERP: the JMTI Operations page (served from GitHub) in a full-screen window, with the phone's camera,
+ * gallery, microphone (voice calls) and location.
+ */
+public class MainActivity extends Activity {
+
+    static final String APP_URL = "https://manuobueniii.github.io/JMTI/";
+    static final int REQ_FILE = 51, REQ_START = 61, REQ_GEO = 62, REQ_WEB = 63;
+
+    private WebView web;
+    private ValueCallback<Uri[]> fileCallback;
+    private Uri cameraUri;
+    private File cameraFile;
+    private GeolocationPermissions.Callback geoCallback;
+    private String geoOrigin;
+    private PermissionRequest webRequest;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        web = new WebView(this);
+        setContentView(web);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setGeolocationEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setSupportMultipleWindows(false);
+        s.setAllowFileAccess(false);
+        s.setTextZoom(100);
+        // The page shows an "open in Chrome" screen inside other apps' built-in browsers ("; wv" in the name). This is its own app.
+        s.setUserAgentString(s.getUserAgentString().replace("; wv", "") + " JMTIApp/" + appVersion());
+        CookieManager.getInstance().setAcceptCookie(true);
+
+        web.addJavascriptInterface(new Bridge(), "AndroidJMTI");
+        web.setWebViewClient(new Client());
+        web.setWebChromeClient(new Chrome());
+        web.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> openOutside(Uri.parse(url)));
+
+        if (savedInstanceState != null) web.restoreState(savedInstanceState);
+        else web.loadUrl(APP_URL);
+
+        askStartPermissions();
+    }
+
+    private String appVersion() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "1"; }
+    }
+
+    private boolean has(String permission) {
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** First open: camera and microphone (photos, scans, voice calls). */
+    private void askStartPermissions() {
+        ArrayList<String> need = new ArrayList<>();
+        if (!has(Manifest.permission.CAMERA)) need.add(Manifest.permission.CAMERA);
+        if (!has(Manifest.permission.RECORD_AUDIO)) need.add(Manifest.permission.RECORD_AUDIO);
+        if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), REQ_START);
+    }
+
+    private void openOutside(Uri uri) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+    }
+
+    /** Links: the app's own page stays inside; phone, SMS, maps and other sites open in their own apps. */
+    private class Client extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            Uri u = request.getUrl();
+            String scheme = u.getScheme() == null ? "" : u.getScheme();
+            String host = u.getHost() == null ? "" : u.getHost();
+            if ((scheme.equals("https") || scheme.equals("http")) && host.equals("manuobueniii.github.io")) return false;
+            if (!request.isForMainFrame() && (scheme.equals("https") || scheme.equals("http"))) return false;
+            openOutside(u);
+            return true;
+        }
+    }
+
+    private class Chrome extends WebChromeClient {
+        @Override
+        public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+            if (has(Manifest.permission.ACCESS_FINE_LOCATION)) { callback.invoke(origin, true, false); return; }
+            geoOrigin = origin; geoCallback = callback;
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_GEO);
+        }
+
+        @Override
+        public void onPermissionRequest(PermissionRequest request) {
+            ArrayList<String> need = new ArrayList<>();
+            for (String r : request.getResources()) {
+                if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r) && !has(Manifest.permission.RECORD_AUDIO)) need.add(Manifest.permission.RECORD_AUDIO);
+                if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r) && !has(Manifest.permission.CAMERA)) need.add(Manifest.permission.CAMERA);
+            }
+            if (need.isEmpty()) { request.grant(request.getResources()); return; }
+            webRequest = request;
+            requestPermissions(need.toArray(new String[0]), REQ_WEB);
+        }
+
+        @Override
+        public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+            if (fileCallback != null) fileCallback.onReceiveValue(null);
+            fileCallback = callback;
+            boolean image = false, audio = false;
+            String[] types = params.getAcceptTypes();
+            if (types != null) for (String t : types) {
+                if (t == null) continue;
+                if (t.startsWith("image")) image = true;
+                if (t.startsWith("audio")) audio = true;
+            }
+            Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+            pick.addCategory(Intent.CATEGORY_OPENABLE);
+            pick.setType(image ? "image/*" : audio ? "audio/*" : "*/*");
+            if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+
+            ArrayList<Intent> extra = new ArrayList<>();
+            cameraUri = null; cameraFile = null;
+            if ((image || !audio) && has(Manifest.permission.CAMERA)) {
+                try {
+                    File dir = new File(getCacheDir(), "camera");
+                    if (!dir.exists()) dir.mkdirs();
+                    cameraFile = File.createTempFile("photo_", ".jpg", dir);
+                    cameraUri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", cameraFile);
+                    Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                    cam.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+                    cam.setClipData(ClipData.newRawUri("photo", cameraUri));
+                    cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    extra.add(cam);
+                } catch (Exception e) { cameraUri = null; cameraFile = null; }
+            }
+            if (audio) extra.add(new Intent(MediaStore.Audio.Media.RECORD_SOUND_ACTION));
+
+            Intent chooser = Intent.createChooser(pick, image ? "Camera o Gallery" : "Pumili ng file");
+            chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, extra.toArray(new Intent[0]));
+            try {
+                startActivityForResult(chooser, REQ_FILE);
+            } catch (Exception e) {
+                fileCallback = null;
+                return false;
+            }
+            return true;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_FILE || fileCallback == null) return;
+        Uri[] result = null;
+        if (resultCode == RESULT_OK) {
+            if (data != null && data.getClipData() != null && data.getData() == null) {
+                ClipData clip = data.getClipData();
+                result = new Uri[clip.getItemCount()];
+                for (int i = 0; i < clip.getItemCount(); i++) result[i] = clip.getItemAt(i).getUri();
+            } else if (data != null && data.getData() != null) {
+                result = new Uri[]{data.getData()};
+            } else if (cameraUri != null && cameraFile != null && cameraFile.length() > 0) {
+                result = new Uri[]{cameraUri};
+            }
+        }
+        fileCallback.onReceiveValue(result);
+        fileCallback = null;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_GEO && geoCallback != null) {
+            geoCallback.invoke(geoOrigin, has(Manifest.permission.ACCESS_FINE_LOCATION), false);
+            geoCallback = null;
+        }
+        if (requestCode == REQ_WEB && webRequest != null) {
+            boolean ok = true;
+            for (int g : grantResults) if (g != PackageManager.PERMISSION_GRANTED) ok = false;
+            if (ok) webRequest.grant(webRequest.getResources()); else webRequest.deny();
+            webRequest = null;
+        }
+    }
+
+    /** What the page can call: window.AndroidJMTI. */
+    public class Bridge {
+        @JavascriptInterface
+        public boolean isApp() { return true; }
+
+        @JavascriptInterface
+        public String version() { return appVersion(); }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web != null && web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (web != null) web.saveState(outState);
+    }
+
+    @Override
+    protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+
+    @Override
+    protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
+}
