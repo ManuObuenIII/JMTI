@@ -259,6 +259,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isApp() { return true; }
 
+        /** A voice call starts (true) or ends (false): call sound mode, screen off at the ear. */
+        @JavascriptInterface
+        public void callAudio(final boolean on) { runOnUiThread(() -> setCallAudio(on)); }
+
+        /** true = loudspeaker, false = the ear piece (or a connected headset). */
+        @JavascriptInterface
+        public void setSpeaker(final boolean on) { runOnUiThread(() -> routeSpeaker(on)); }
+
         /** This phone's push address ("" until Firebase has given one). */
         @JavascriptInterface
         public String pushToken() { return PushService.prefs(MainActivity.this).getString("token", ""); }
@@ -278,6 +286,70 @@ public class MainActivity extends Activity {
         public String version() { return appVersion(); }
     }
 
+    // ---------- where a call is heard ----------
+    private android.os.PowerManager.WakeLock earLock;
+    private boolean inCall = false;
+
+    private void setCallAudio(boolean on) {
+        try {
+            android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+            if (on) {
+                inCall = true;
+                am.setMode(android.media.AudioManager.MODE_IN_COMMUNICATION);
+                setVolumeControlStream(android.media.AudioManager.STREAM_VOICE_CALL);
+            } else {
+                inCall = false;
+                if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice(); else am.setSpeakerphoneOn(false);
+                am.setMode(android.media.AudioManager.MODE_NORMAL);
+                setVolumeControlStream(android.media.AudioManager.USE_DEFAULT_STREAM_TYPE);
+                earScreen(false);
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private void routeSpeaker(boolean speaker) {
+        try {
+            android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+            if (Build.VERSION.SDK_INT >= 31) {
+                if (speaker) {
+                    for (android.media.AudioDeviceInfo d : am.getAvailableCommunicationDevices()) {
+                        if (d.getType() == android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) { am.setCommunicationDevice(d); break; }
+                    }
+                } else {
+                    // a headset or earbuds if one is connected, else the ear piece
+                    android.media.AudioDeviceInfo pick = null;
+                    for (android.media.AudioDeviceInfo d : am.getAvailableCommunicationDevices()) {
+                        int t = d.getType();
+                        if (t == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO || t == android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET
+                                || t == android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == android.media.AudioDeviceInfo.TYPE_USB_HEADSET || t == android.media.AudioDeviceInfo.TYPE_BLE_HEADSET) { pick = d; break; }
+                        if (t == android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE && pick == null) pick = d;
+                    }
+                    if (pick != null) am.setCommunicationDevice(pick); else am.clearCommunicationDevice();
+                }
+            } else {
+                am.setSpeakerphoneOn(speaker);
+            }
+            earScreen(inCall && !speaker);
+        } catch (Exception ignored) { }
+    }
+
+    /** At the ear the screen goes dark (so the cheek presses nothing), like a phone call. */
+    private void earScreen(boolean on) {
+        try {
+            if (on) {
+                if (earLock == null) {
+                    android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+                    if (!pm.isWakeLockLevelSupported(android.os.PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) return;
+                    earLock = pm.newWakeLock(android.os.PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "jmti:call");
+                    earLock.setReferenceCounted(false);
+                }
+                if (!earLock.isHeld()) earLock.acquire(2 * 60 * 60 * 1000L);
+            } else if (earLock != null && earLock.isHeld()) {
+                earLock.release();
+            }
+        } catch (Exception ignored) { }
+    }
+
     @Override
     public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack(); else moveTaskToBack(true);
@@ -293,5 +365,5 @@ public class MainActivity extends Activity {
     protected void onResume() { super.onResume(); visible = true; if (web != null) web.onResume(); }
 
     @Override
-    protected void onPause() { visible = false; if (web != null) web.onPause(); super.onPause(); }
+    protected void onPause() { visible = false; if (web != null && !inCall) web.onPause(); super.onPause(); }
 }
