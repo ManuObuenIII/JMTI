@@ -1,0 +1,41 @@
+#!/bin/bash
+# JMTI server owner commands (run on the VM):
+#   jmti status            server, database, disk, last backup
+#   jmti run <fn> [json..] run a Code.gs function as the owner (like the Apps Script editor)
+#   jmti eval '<js>'       run a few lines inside the app
+#   jmti logs              last server log lines (Ctrl+C to stop)
+#   jmti restart           restart the server
+#   jmti update            get the newest server/app code and restart
+#   jmti backup            make a database backup now
+#   jmti setup-link        print the Google connect link
+#   jmti copy-data         copy GENERAL DATABASE + Change Log from Google Sheets into the server (stops it ~1-3 min)
+#   jmti go-live           mark the server as the live copy (copy-data is refused after this)
+#   jmti writeback         copy the server's data back into the Google Sheet now (fallback copy)
+#   jmti selftest          check Google Drive, the POD folder and internet from inside the app
+#   jmti check-data        compare row counts with Google Sheets, change nothing
+set -e
+ENVF=${JMTI_ENV:-/etc/jmti.env}; [ -r $ENVF ] || ENVF_SUDO=1
+if [ -n "${ENVF_SUDO:-}" ] && [ -f $ENVF ]; then set -a; eval "$(sudo cat $ENVF)"; set +a; elif [ -f $ENVF ]; then set -a; . $ENVF; set +a; fi
+DATA=${DATA_DIR:-/var/lib/jmti}; KEY=$(cat $DATA/setup-key 2>/dev/null || sudo cat $DATA/setup-key 2>/dev/null || true); PORT=${PORT:-8080}
+post() { curl -s --noproxy '*' -m 600 -H "x-admin-key: $KEY" -H 'content-type: application/json' --data-binary "$1" http://127.0.0.1:$PORT/admin/run; echo; }
+case "$1" in
+  status)
+    systemctl is-active jmti >/dev/null && echo "Server: running" || echo "Server: NOT running"
+    curl -s --noproxy '*' -m 5 http://127.0.0.1:$PORT/health; echo
+    df -h / | tail -1 | awk '{print "Disk: "$5" used, "$4" free"}'
+    ls -1t $DATA/backups/*.dump 2>/dev/null | head -1 | xargs -r ls -lh | awk '{print "Last backup: "$6" "$7" "$8" "$5}'
+    ;;
+  run) shift; fn=$1; shift; args=$(node -e 'console.log(JSON.stringify(process.argv.slice(1).map(a=>{try{return JSON.parse(a)}catch(e){return a}})))' -- "$@"); post "{\"fn\":\"$fn\",\"args\":$args}" ;;
+  eval) post "$(node -e 'console.log(JSON.stringify({eval:process.argv[1]}))' -- "$2")" ;;
+  logs) journalctl -u jmti -n 100 -f ;;
+  restart) sudo systemctl restart jmti; sleep 3; $0 status ;;
+  update) shift; sudo /opt/jmti/deploy/update.sh "$@" ;;
+  backup) sudo -u jmti /opt/jmti/deploy/backup.sh ;;
+  copy-data) sudo systemctl stop jmti; sudo -u jmti env $(sudo cat /etc/jmti.env | xargs) node /opt/jmti/tools/copy-from-sheets.js || echo "COPY FAILED, nothing changed"; sudo systemctl start jmti; sleep 3; $0 status ;;
+  go-live) psql "$DATABASE_URL" -qc "insert into kv_props (k,v) values ('SERVER_LIVE', to_char(now(),'YYYY-MM-DD HH24:MI')) on conflict (k) do nothing"; sudo sed -i 's/^WRITEBACK=.*/WRITEBACK=1/' /etc/jmti.env; echo "Marked live. The Sheet now gets a copy back every night at 12:30 AM (set WRITEBACK=0 in /etc/jmti.env to stop)." ;;
+  writeback) sudo -u jmti env $(sudo cat /etc/jmti.env | xargs) sh -c 'cd /opt/jmti && node tools/writeback.js' ;;
+  selftest) post '{"eval":"var o={};try{o.net=UrlFetchApp.fetch(\"https://www.google.com/generate_204\",{muteHttpExceptions:true}).getResponseCode();}catch(e){o.net=String(e);}try{var f=DriveApp.createFile(Utilities.newBlob(\"jmti self test\",\"text/plain\",\"jmti-selftest.txt\"));o.driveWrite=f.getId();o.driveRead=DriveApp.getFileById(f.getId()).getBlob().getDataAsString();f.setTrashed(true);}catch(e){o.drive=String(e);}try{o.podFolder=podFolder_().getName();}catch(e){o.podFolder=String(e);}o.props=PropertiesService.getScriptProperties().getKeys().length;o.triggers=ScriptApp.getProjectTriggers().map(function(t){return t.getHandlerFunction();});return o;"}' ;;
+  check-data) sudo -u jmti env $(sudo cat /etc/jmti.env | xargs) node /opt/jmti/tools/copy-from-sheets.js --check ;;
+  setup-link) echo "${PUBLIC_URL}/setup?key=$KEY" ;;
+  *) sed -n '2,15p' $0 ;;
+esac

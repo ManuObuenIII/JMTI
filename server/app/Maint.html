@@ -1,0 +1,1508 @@
+<style>@media (pointer:coarse), (max-width:700px){ input:not([type=checkbox]):not([type=radio]), select, textarea{font-size:16px !important} }</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0B2A5B; --navy-2:#13386f; --blue:#1E9BD7; --sky:#E7F4FB; --bg:#F2F5F9; --card:#fff;
+  --ink:#16213A; --muted:#64748B; --line:#E2E8F0;
+  --green:#15803D; --green-bg:#DCFCE7; --amber:#B45309; --amber-bg:#FEF3C7;
+  --red:#B91C1C; --red-bg:#FEE2E2; --orange:#C2410C; --orange-bg:#FFEDD5; --gray-bg:#EEF2F6;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{background:#fff;border-bottom:4px solid var(--navy)}
+.head{display:flex;align-items:center;gap:16px;padding:10px 0}
+.head img{height:58px;width:auto;display:block}
+.head .ttl h1{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:.2px}
+.head .ttl div{color:var(--muted);font-size:12.5px}
+.head .sp{flex:1}
+.head .meta{color:var(--muted);font-size:12.5px;text-align:right}
+nav{background:var(--navy)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;color:#C9D6EA;padding:12px 16px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;border-bottom-color:var(--blue)}
+
+main.wrap{padding-top:20px;padding-bottom:40px}
+.page{display:none}
+.page.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar h2{font-size:18px;font-weight:700;margin-right:auto}
+.bar .grow{flex:1;min-width:180px}
+
+/* controls */
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#b9c4d4}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--navy-2)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{padding:4px 9px;font-size:12.5px;border-radius:6px}
+.btn.danger{color:var(--red)}
+.btn.ghost{border-color:transparent;background:transparent}
+input,select,textarea{border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9CD3EF;border-color:var(--blue)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+label.f input,label.f select,label.f textarea{font-weight:400;color:var(--ink);font-size:14px}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);font-weight:500}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h3{font-size:14.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .sp{flex:1}
+.card h3 small{font-weight:500;color:var(--muted);font-size:12px}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;border-top:4px solid var(--blue)}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--navy);margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.warn{border-top-color:#F59E0B}
+.kpi.bad{border-top-color:#DC2626}
+.kpi.ok{border-top-color:#16A34A}
+.kpi.navy{border-top-color:var(--navy)}
+.g2{grid-template-columns:3fr 2fr}
+.g2b{grid-template-columns:1fr 1fr}
+@media(max-width:960px){.g2,.g2b{grid-template-columns:1fr}}
+.chartbox{position:relative;height:270px}
+@media(max-width:640px){.head .meta,.head .ttl div{display:none}.head img{height:44px}.head .ttl h1{font-size:17px}.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:21px}.wrap{padding:0 12px}}
+
+/* tables */
+.tbl{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#F7F9FC;color:var(--muted);text-align:left;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #EEF2F6;vertical-align:middle;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#FAFCFE}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.act{white-space:nowrap;text-align:right}
+tfoot td{font-weight:700;background:#F7F9FC;border-top:1px solid var(--line)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.desc{max-width:300px;min-width:180px;white-space:normal}
+.sub{color:var(--muted);font-size:12px}
+a.lnk{color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none}
+a.lnk:hover{text-decoration:underline}
+
+/* badges */
+.b{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-pending{background:var(--amber-bg);color:var(--amber)}
+.b-inprogress{background:var(--sky);color:#0369A1}
+.b-waitingparts{background:var(--orange-bg);color:var(--orange)}
+.b-completed{background:var(--green-bg);color:var(--green)}
+.b-cancelled{background:var(--gray-bg);color:var(--muted)}
+.b-urgent{background:var(--red-bg);color:var(--red)}
+.b-high{background:var(--orange-bg);color:var(--orange)}
+.b-normal{background:var(--gray-bg);color:#475569}
+.b-low{background:#F1F5F9;color:#94A3B8}
+.b-ok{background:var(--green-bg);color:var(--green)}
+.b-low-stock{background:var(--amber-bg);color:var(--amber)}
+.b-out{background:var(--red-bg);color:var(--red)}
+.b-active{background:var(--green-bg);color:var(--green)}
+.b-underrepair{background:var(--orange-bg);color:var(--orange)}
+.b-inactive{background:var(--gray-bg);color:var(--muted)}
+.t-in{color:var(--green);font-weight:700}
+.t-out{color:var(--red);font-weight:700}
+select.st{padding:3px 6px;font-size:12px;border-radius:6px}
+/* job order class (MANU 2026-10-08): solid colours so it doesn't look like a priority */
+.b-major{background:#B91C1C;color:#fff}
+.b-minor{background:#C2410C;color:#fff}
+.b-minorroadworthy{background:#15803D;color:#fff}
+.b-noclass{background:#fff;color:var(--amber);box-shadow:inset 0 0 0 1px #F59E0B}
+.b-undermaintenance{background:var(--orange-bg);color:var(--orange)}
+select.need{outline:2px solid var(--red);border-color:var(--red)}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(11,42,91,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow-y:auto;padding:30px 12px}
+.ov.on{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:860px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal.sm{max-width:520px}
+.modal .mh{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal .mh h3{font-size:16px;font-weight:800;color:var(--navy);flex:1}
+.modal .mb{padding:16px 18px}
+.modal .mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);background:#F9FBFD;border-radius:0 0 14px 14px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fg>*{min-width:0}
+label.f input,label.f select,label.f textarea{width:100%}
+.fg .s2{grid-column:span 2}
+.fg .s4{grid-column:span 4}
+@media(max-width:700px){.fg{grid-template-columns:1fr 1fr}.fg .s4,.fg>*{min-width:0}
+label.f input,label.f select,label.f textarea{width:100%}
+.fg .s2,.fg .s4{grid-column:span 2}}
+.sec{font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.plines td{padding:6px}
+.plines select,.plines input{width:100%;padding:6px 8px}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.totals .tt{background:var(--sky);border-radius:10px;padding:10px 12px}
+.totals .tt .l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.totals .tt .v{font-size:18px;font-weight:800;color:var(--navy)}
+.totals .tt.grand{background:var(--navy)}
+.totals .tt.grand .l{color:#B8CCE8}.totals .tt.grand .v{color:#fff}
+@media(max-width:700px){.totals{grid-template-columns:1fr 1fr}}   /* phones: 2 × 2 so the amounts fit */
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.info{background:var(--sky);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--navy)}
+.warnbox{background:var(--amber-bg);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--amber);font-weight:600}
+
+/* purchases with a receipt (MANU 2026-10-08) */
+.buy-pick{width:100%;justify-content:center;text-align:center;padding:18px 14px;font-size:16px;min-height:60px;white-space:normal}
+.buy-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.thumb{width:96px;height:124px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:#F7F9FC;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--muted);padding:0}
+.buy-note{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px}
+.buy-acts{display:flex;gap:8px;flex-wrap:wrap}
+.buy-note summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:600;color:var(--navy)}
+.buy-note pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F7F9FC;border:1px solid var(--line);border-radius:8px;padding:8px}
+.bl{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#FBFCFE}
+.bl-read{margin-bottom:6px;overflow-wrap:anywhere}
+.bl-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) auto;gap:8px;align-items:end}
+.bl-new{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.bl-info{margin-top:6px;overflow-wrap:anywhere}
+.buy-tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.buy-tot .tt{background:var(--sky);border-radius:10px;padding:10px 12px}
+.buy-tot .tt .l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.buy-tot .tt input{width:100%;margin-top:4px;font-size:16px;font-weight:700}
+.buy-tot .tt .v{font-size:20px;font-weight:800;color:var(--navy);margin-top:6px}
+.buy-tot .tt.grand{background:var(--navy)}.buy-tot .tt.grand .l{color:#B8CCE8}.buy-tot .tt.grand .v{color:#fff}
+#phBody img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:700px){
+  .bl-grid{grid-template-columns:1fr 1fr 1fr}
+  .bl-grid .bl-item,.bl-grid .bl-x{grid-column:1/-1}
+  .bl-new{grid-template-columns:1fr 1fr}
+  #mBuy .btn,#mPhoto .btn,#iHist .btn,#logTable .btn,#mBuy input,#mBuy select{min-height:42px}
+}
+
+/* toast & busy */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:var(--red)}
+#busy{position:fixed;inset:0;background:rgba(255,255,255,.55);display:none;align-items:center;justify-content:center;z-index:90}
+#busy.on{display:flex}
+#unitTable td.docs{white-space:nowrap}
+#unitTable td.docs .btn{margin:1px 0}
+#busy .busybox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#busy .busytxt{display:none}
+#busy.sub{background:rgba(11,42,91,.55);cursor:wait}
+#busy.sub .busybox{background:#fff;border-radius:14px;padding:22px 26px;width:min(320px,90vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#busy.sub .busytxt{display:block}
+#busy small.busytxt{color:var(--muted);font-size:12px}
+.spin{width:38px;height:38px;border:4px solid #CFE6F5;border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#boot{padding:80px 20px;text-align:center;color:var(--muted)}
+#boot .logo-load{margin:0 auto 14px}
+.logo-load{display:flex;flex-direction:column;align-items:center;gap:5px;width:104px}
+.logo-load img{width:88px;height:auto;animation:logoBob 1.1s ease-in-out infinite;transform-origin:50% 90%}
+.logo-load .lroad{display:block;width:104px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,transparent 14px 22px);background-size:22px 4px;animation:roadRun .45s linear infinite}
+@keyframes logoBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-1.5deg)}60%{transform:translateY(1px) rotate(1deg)}}
+@keyframes roadRun{to{background-position:-22px 0}}
+#busy:not(.sub) .busybox{background:#fff;border-radius:14px;padding:16px 22px;box-shadow:0 16px 40px rgba(11,42,91,.18)}
+
+/* print */
+#printArea{display:none}
+.rep-head{display:none}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  header,nav,.bar,.noprint,.ov,#toast,#busy{display:none!important}
+  .card,.kpi,.tbl{border-color:#ccc;break-inside:avoid}
+  .page:not(.on){display:none!important}
+  .rep-head{display:flex!important;align-items:center;gap:14px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:12px}
+  .rep-head img{height:50px}
+  body.print-jo main{display:none!important}
+  body.print-jo #printArea{display:block!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.jo-slip{font-size:12.5px;color:#000}
+.jo-slip .top{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--navy);padding-bottom:8px}
+.jo-slip .top img{height:56px}
+.jo-slip .top .t{flex:1}
+.jo-slip .top .t b{font-size:18px;color:var(--navy)}
+.jo-slip .jo{font-size:20px;font-weight:800;color:var(--navy);text-align:right}
+.jo-slip .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 16px;margin:12px 0}
+.jo-slip .kv div span{display:block;font-size:10.5px;color:#555;text-transform:uppercase;font-weight:700}
+.jo-slip table{border:1px solid #bbb}
+.jo-slip th,.jo-slip td{border:1px solid #ccc}
+.jo-slip .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px;text-align:center}
+.jo-slip .sig div{border-top:1px solid #000;padding-top:4px;font-size:11.5px}
+.embed header .head > img,.embed header .ttl,.embed #opsLink,.embed #mSignOut{display:none}
+.embed .head{padding:6px 0}
+/* phones: wrap text instead of cutting it off (MANU) */
+@media (max-width:900px){
+  th, td, td.n, th.n, td.act, td.docs, #unitTable td.docs, .b, .desc{white-space:normal;overflow-wrap:break-word}
+  .desc{min-width:0;max-width:none}
+  nav button{white-space:normal}
+  nav .wrap{flex-wrap:wrap}
+}
+</style>
+<div id="bootErr" style="display:none;background:#B91C1C;color:#fff;padding:12px 16px;font:600 14px/1.4 system-ui,sans-serif"></div>
+<script>
+  window.__jmtiErr = '';
+  window.__jmtiShow = function (why) {
+    var d = document.getElementById('bootErr'); if (!d || window.__JMTI_READY) return;
+    d.style.display = 'block';
+    d.textContent = 'The page could not start: ' + why + '. Reload the page. If it keeps happening, check that Index.html is complete in Apps Script, save, then deploy a new version.';
+  };
+  window.onerror = function (msg, src, line) { if (!window.__jmtiErr) window.__jmtiErr = msg + (line ? ' (line ' + line + ')' : ''); window.__jmtiShow(window.__jmtiErr); };
+  /* 14.6.2: wait until the whole page has arrived before judging it. A fixed 5 s from here fired while a slow
+     connection was still bringing in the rest of the page, so the red bar showed even though the app then started fine. */
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { window.__jmtiShow(window.__jmtiErr || 'the page code did not load'); }, 3000); });
+</script>
+<div id="signin" style="display:none;position:fixed;inset:0;z-index:999;background:var(--navy);place-items:center;padding:20px">
+  <form id="siForm" autocomplete="on" onsubmit="return false" style="background:#fff;border-radius:14px;padding:26px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px">
+    <img id="siLogo" alt="JMTI" style="height:100px;width:auto;align-self:center">
+    <h2 style="margin:0;text-align:center;color:var(--navy);font-size:20px">Maintenance Dashboard</h2>
+    <div id="siMain" style="display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0;text-align:center;color:var(--muted);font-size:13px">Sign in with your JMTI username and password.</p>
+      <label class="f">Username<input name="u" autocomplete="username" autocapitalize="none"></label>
+      <label class="f">Password<input name="p" type="password" autocomplete="current-password"></label>
+    </div>
+    <div id="siNew" style="display:none;flex-direction:column;gap:12px">
+      <p style="margin:0;text-align:center;color:var(--muted);font-size:13px">First sign-in: choose your own password (at least 6 characters).</p>
+      <label class="f">New password<input name="n1" type="password" autocomplete="new-password"></label>
+      <label class="f">Repeat new password<input name="n2" type="password" autocomplete="new-password"></label>
+    </div>
+    <div id="siErr" role="alert" style="color:var(--red);min-height:18px;font-weight:600;text-align:center;font-size:13px"></div>
+    <button class="btn pri" id="siBtn" type="submit" style="justify-content:center;padding:11px">Sign in</button>
+  </form>
+</div>
+
+<header>
+  <div class="wrap head">
+    <img src="" alt="JMTI" alt="JMTI">
+    <div class="ttl">
+      <h1>Maintenance Dashboard</h1>
+      <div>Repair monitoring · Parts inventory · Reports</div>
+    </div>
+    <div class="sp"></div>
+    <div class="meta"><div id="todayLbl"></div><div id="userLbl"></div></div>
+    <a class="btn noprint" id="opsLink" href="#" target="_top" style="display:none" title="Open the operations dashboard (trips)">Operations</a>
+    <button class="btn noprint" onclick="refresh()" title="Reload data from the sheet">↻ Refresh</button>
+    <button class="btn noprint" id="mSignOut" onclick="signOutM()" title="Sign out">Sign out</button>
+  </div>
+</header>
+<nav><div class="wrap" id="tabs">
+  <button data-p="dash" class="on">Dashboard</button>
+  <button data-p="jo">Job Orders</button>
+  <button data-p="inv">Inventory</button>
+  <button data-p="log">Stock Movements</button>
+  <button data-p="rep">Reports</button>
+</div></nav>
+
+<main class="wrap">
+  <div id="boot"><div class="logo-load"><img class="spin-logo" alt=""><span class="lroad"></span></div>Loading maintenance data…</div>
+
+  <!-- DASHBOARD -->
+  <section class="page" id="p-dash">
+    <div class="kpis" id="dashKpis"></div>
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="card"><h3>Repair cost — last 6 months <span class="sp"></span><small>by date reported</small></h3><div class="chartbox"><canvas id="chMonthly"></canvas></div></div>
+      <div class="card"><h3>Cost by repair category <span class="sp"></span><small>last 6 months</small></h3><div class="chartbox"><canvas id="chCat"></canvas></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Open job orders <span class="sp"></span><a class="lnk" onclick="go('jo')">View all →</a></h3><div class="tbl" id="dashOpen"></div></div>
+      <div class="card"><h3>Low / out of stock <span class="sp"></span><a class="lnk" onclick="showLowStock()">View inventory →</a></h3><div class="tbl" id="dashLow"></div></div>
+    </div>
+  </section>
+
+  <!-- JOB ORDERS -->
+  <section class="page" id="p-jo">
+    <div class="bar">
+      <h2>Job Orders</h2>
+      <button class="btn pri" onclick="openRepair()">+ New Job Order</button>
+    </div>
+    <div class="bar">
+      <input class="grow" id="joQ" placeholder="Search JO #, plate, driver, mechanic, problem…" oninput="renderJO()">
+      <select id="joStatus" onchange="renderJO()"><option value="">All statuses</option><option value="OPEN">Open (not completed)</option></select>
+      <select id="joClass" onchange="renderJO()"><option value="">All classes</option><option value="MAJOR">Major</option><option value="MINOR">Minor</option>
+        <option value="MINOR (ROADWORTHY)">Minor (roadworthy)</option><option value="NONE">Class not set</option></select>
+      <select id="joUnit" onchange="renderJO()"></select>
+      <select id="joCat" onchange="renderJO()"></select>
+      <label class="chk">From <input type="date" id="joFrom" onchange="renderJO()"></label>
+      <label class="chk">To <input type="date" id="joTo" onchange="renderJO()"></label>
+    </div>
+    <div class="tbl" id="joTable"></div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section class="page" id="p-inv">
+    <div class="bar">
+      <h2>Parts &amp; Supplies Inventory</h2>
+      <button class="btn blue" onclick="openBuy()">📷 Add inventory from receipt</button>
+      <button class="btn" onclick="openMove('IN')">⇩ Receive Stock</button>
+      <button class="btn pri" onclick="openItem()">+ New Item</button>
+    </div>
+    <div class="kpis" id="invKpis"></div>
+    <div class="bar">
+      <input class="grow" id="invQ" placeholder="Search item code, name, supplier…" oninput="renderInv()">
+      <select id="invCat" onchange="renderInv()"></select>
+      <label class="chk"><input type="checkbox" id="invLow" onchange="renderInv()"> Low / out of stock only</label>
+    </div>
+    <div class="tbl" id="invTable"></div>
+  </section>
+
+  <!-- STOCK LOG -->
+  <section class="page" id="p-log">
+    <div class="bar">
+      <h2>Stock Movements</h2>
+      <button class="btn" onclick="exportTable('logTable','stock-movements')">Export CSV</button>
+    </div>
+    <div class="bar">
+      <input class="grow" id="logQ" placeholder="Search item, reference, remarks…" oninput="renderLog()">
+      <select id="logType" onchange="renderLog()">
+        <option value="">All types</option><option value="IN">IN – received</option><option value="ISSUE">ISSUE – job order</option>
+        <option value="OUT">OUT – withdrawal</option><option value="ADJUST">ADJUST – count</option><option value="OPENING">OPENING</option>
+      </select>
+      <label class="chk">From <input type="date" id="logFrom" onchange="renderLog()"></label>
+      <label class="chk">To <input type="date" id="logTo" onchange="renderLog()"></label>
+    </div>
+    <div class="tbl" id="logTable"></div>
+  </section>
+
+  <!-- UNITS -->
+  <section class="page" id="p-units">
+    <div class="bar">
+      <h2>Fleet Units</h2>
+    </div>
+    <div class="bar" id="pmsBar" style="flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0 0 8px">
+      <span class="sub" style="align-self:center">PMS every</span>
+      <input type="number" id="pmsKm" min="500" step="500" style="width:110px" aria-label="PMS every how many km"><span class="sub" style="align-self:center">km or</span>
+      <input type="number" id="pmsDays" min="7" step="1" style="width:80px" aria-label="PMS every how many days"><span class="sub" style="align-self:center">days, whichever comes first</span>
+      <button class="btn sm" type="button" id="pmsSave" onclick="savePmsRule()">Save</button>
+    </div>
+    <div class="sub" id="unitNote" style="margin:-4px 0 10px"></div>
+    <div class="tbl" id="unitTable"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="page" id="p-rep">
+    <div class="rep-head"><img data-logo-copy="1" alt=""><div><b style="font-size:17px;color:var(--navy)">Maintenance Report</b><div id="repPeriod" class="sub"></div></div></div>
+    <div class="bar">
+      <h2>Maintenance Reports</h2>
+      <button class="btn" onclick="window.print()">🖨 Print</button>
+    </div>
+    <div class="bar">
+      <label class="chk">From <input type="date" id="repFrom" onchange="renderRep()"></label>
+      <label class="chk">To <input type="date" id="repTo" onchange="renderRep()"></label>
+      <select id="repUnit" onchange="renderRep()"></select>
+      <select id="repCat" onchange="renderRep()"></select>
+      <select id="repQuick" onchange="quickRange(this.value)">
+        <option value="">Quick range…</option><option value="tm">This month</option><option value="lm">Last month</option>
+        <option value="tq">This quarter</option><option value="ty">This year</option><option value="all">All time</option>
+      </select>
+    </div>
+    <div class="kpis" id="repKpis"></div>
+    <div class="grid g2b" style="margin-bottom:16px">
+      <div class="card"><h3>Cost per unit <span class="sp"></span><button class="btn sm noprint" onclick="exportTable('repUnitT','cost-per-unit')">CSV</button></h3><div class="tbl" id="repUnitT"></div></div>
+      <div class="card"><h3>Cost per category <span class="sp"></span><button class="btn sm noprint" onclick="exportTable('repCatT','cost-per-category')">CSV</button></h3><div class="tbl" id="repCatT"></div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Parts consumed <span class="sp"></span><button class="btn sm noprint" onclick="exportTable('repPartsT','parts-consumed')">CSV</button></h3><div class="tbl" id="repPartsT"></div></div>
+    <div class="card"><h3>Job order details <span class="sp"></span><button class="btn sm noprint" onclick="exportTable('repJoT','job-orders')">CSV</button></h3><div class="tbl" id="repJoT"></div></div>
+  </section>
+</main>
+
+<div id="printArea"></div>
+
+<!-- REPAIR MODAL -->
+<div class="ov" id="mRepair"><div class="modal">
+  <div class="mh"><h3 id="rTitle">New Job Order</h3><button class="btn ghost" onclick="closeM('mRepair')">✕</button></div>
+  <div class="mb">
+    <div class="fg">
+      <label class="f">JO No.<input id="rJO" disabled placeholder="Auto"></label>
+      <label class="f">Date reported<input type="date" id="rDate" onchange="joDaysInfo()"></label>
+      <label class="f s2">Unit *<select id="rUnit"></select></label>
+      <label class="f">Driver<input id="rDriver"></label>
+      <label class="f">Mechanic<input id="rMech" list="dlMech"></label>
+      <label class="f">Category<select id="rCat"></select></label>
+      <label class="f">Odometer (km)<input type="number" id="rOdo" min="0"></label>
+      <label class="f s4">Problem / work to be done *<textarea id="rDesc" rows="2"></textarea></label>
+      <label class="f s2">Class *<select id="rClass" onchange="this.classList.remove('need')"><option value="">Not set</option><option value="MAJOR">Major</option>
+        <option value="MINOR">Minor</option><option value="MINOR (ROADWORTHY)">Minor (roadworthy)</option></select>
+        <span class="hint">Major or Minor: the truck is under maintenance and can't be dispatched. Minor (roadworthy): it can still be dispatched.</span></label>
+      <label class="f">Priority<select id="rPrio"></select></label>
+      <label class="f">Status<select id="rStatus" onchange="joDaysInfo()"></select></label>
+      <label class="f">Date started<input type="date" id="rStart" onchange="joDaysInfo()"></label>
+      <label class="f">Date completed<input type="date" id="rDone" onchange="joDaysInfo()"></label>
+      <div class="s2 hint" id="rDays"></div>
+    </div>
+    <div class="sec">Parts used <span class="sub" style="text-transform:none;letter-spacing:0;font-weight:500">— deducted from inventory when saved</span></div>
+    <div class="tbl"><table class="plines">
+      <thead><tr><th style="width:44%">Item</th><th class="n">On hand</th><th style="width:12%">Qty</th><th style="width:16%">Unit price</th><th class="n">Amount</th><th></th></tr></thead>
+      <tbody id="rParts"></tbody>
+    </table></div>
+    <button class="btn sm" style="margin-top:8px" onclick="addPartLine()">+ Add part</button>
+    <div class="sec">Costs</div>
+    <div class="fg">
+      <label class="f">Labor cost (₱)<input type="number" id="rLabor" min="0" step="0.01" oninput="calcRepair()"></label>
+      <label class="f">Other cost (₱)<input type="number" id="rOther" min="0" step="0.01" oninput="calcRepair()"><span class="hint">Outside shop, towing, etc.</span></label>
+      <label class="f s2">Remarks<input id="rRemarks"></label>
+    </div>
+    <div class="totals">
+      <div class="tt"><div class="l">Labor</div><div class="v" id="tLabor">₱0.00</div></div>
+      <div class="tt"><div class="l">Parts</div><div class="v" id="tParts">₱0.00</div></div>
+      <div class="tt"><div class="l">Other</div><div class="v" id="tOther">₱0.00</div></div>
+      <div class="tt grand"><div class="l">Total cost</div><div class="v" id="tTotal">₱0.00</div></div>
+    </div>
+  </div>
+  <div class="mf">
+    <button class="btn danger" id="rDel" onclick="delRepair()" style="margin-right:auto">Delete</button>
+    <button class="btn" id="rPrint" onclick="printJO(cur.jo)">🖨 Print JO</button>
+    <button class="btn" onclick="closeM('mRepair')">Cancel</button>
+    <button class="btn pri" onclick="saveRepair()">Save job order</button>
+  </div>
+</div></div>
+
+<!-- ITEM MODAL -->
+<div class="ov" id="mItem"><div class="modal sm">
+  <div class="mh"><h3 id="iTitle">New Item</h3><button class="btn ghost" onclick="closeM('mItem')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <label class="f s2">Item code<input id="iCode" placeholder="Blank = auto"></label>
+    <label class="f s2">Category<input id="iCat" list="dlCat"></label>
+    <label class="f s4">Item name / description *<input id="iName"></label>
+    <label class="f s2">Unit of measure *<input id="iUnit" list="dlUnit" placeholder="pc, set, liter…"></label>
+    <label class="f s2">Unit price (₱) *<input type="number" id="iPrice" min="0" step="0.01"></label>
+    <label class="f s2" id="iQtyWrap">Opening quantity<input type="number" id="iQty" min="0" step="any"></label>
+    <label class="f s2">Reorder level<input type="number" id="iReorder" min="0" step="any"><span class="hint">Flag as low stock at or below this</span></label>
+    <label class="f s2">Supplier<input id="iSupplier" list="dlSupplier"></label>
+    <label class="f s2">Location / bin<input id="iLoc"></label>
+    <div class="s4 info" id="iQtyNote" style="display:none">Quantity changes only through <b>Receive / Withdraw / Adjust</b> so every movement is logged.</div>
+    <div class="s4" id="iHist"></div>
+  </div></div>
+  <div class="mf">
+    <button class="btn danger" id="iDel" onclick="delItem()" style="margin-right:auto">Delete</button>
+    <button class="btn" onclick="closeM('mItem')">Cancel</button>
+    <button class="btn pri" onclick="saveItem()">Save item</button>
+  </div>
+</div></div>
+
+<!-- STOCK MOVE MODAL -->
+<div class="ov" id="mMove"><div class="modal sm">
+  <div class="mh"><h3 id="mvTitle">Stock movement</h3><button class="btn ghost" onclick="closeM('mMove')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <label class="f s4">Item *<select id="mvItem" onchange="moveInfo()"></select></label>
+    <div class="s4 info" id="mvInfo"></div>
+    <label class="f s2">Type<select id="mvType" onchange="moveInfo()">
+      <option value="IN">IN – Receive / purchase</option><option value="OUT">OUT – Withdraw</option><option value="ADJUST">ADJUST – Physical count</option>
+    </select></label>
+    <label class="f s2">Date<input type="date" id="mvDate"></label>
+    <label class="f s2"><span id="mvQtyLbl">Quantity</span><input type="number" id="mvQty" min="0" step="any" oninput="moveInfo()"></label>
+    <label class="f s2" id="mvPriceWrap">Unit price (₱)<input type="number" id="mvPrice" min="0" step="0.01"></label>
+    <label class="chk s4" id="mvUpdWrap"><input type="checkbox" id="mvUpd" checked> Use this as the item's new unit price</label>
+    <label class="f s2">Reference<input id="mvRef" placeholder="DR / OR / PO / RIS no."></label>
+    <label class="f s2">Remarks<input id="mvRemarks"></label>
+  </div></div>
+  <div class="mf">
+    <button class="btn" onclick="closeM('mMove')">Cancel</button>
+    <button class="btn pri" onclick="saveMove()">Save movement</button>
+  </div>
+</div></div>
+
+<!-- UNIT MODAL -->
+<div class="ov" id="mUnit"><div class="modal sm">
+  <div class="mh"><h3 id="uTitle">New Unit</h3><button class="btn ghost" onclick="closeM('mUnit')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <label class="f s2">Unit ID / Body No.<input id="uID" placeholder="Blank = auto"></label>
+    <label class="f s2">Plate No. *<input id="uPlate"></label>
+    <label class="f s4">Unit type<input id="uType" list="dlType" placeholder="Tractor Head, 10-Wheeler Wing Van…"></label>
+    <label class="f s2">Make<input id="uMake"></label>
+    <label class="f s2">Model<input id="uModel"></label>
+    <label class="f s2">Year<input type="number" id="uYear" min="1980" max="2100"></label>
+    <label class="f s2">Status<select id="uStatus"><option>Active</option><option>Inactive</option></select></label>
+    <label class="f s4">Notes<input id="uNotes"></label>
+  </div></div>
+  <div class="mf">
+    <button class="btn danger" id="uDel" onclick="delUnit()" style="margin-right:auto">Delete</button>
+    <button class="btn" onclick="closeM('mUnit')">Cancel</button>
+    <button class="btn pri" onclick="saveUnit()">Save unit</button>
+  </div>
+</div></div>
+
+<!-- PURCHASE WITH A RECEIPT MODAL (MANU 2026-10-08). data-keep: a tap outside doesn't close it -->
+<div class="ov" id="mBuy" data-keep="1"><div class="modal">
+  <div class="mh"><h3>Add inventory from receipt</h3><button class="btn ghost" onclick="closeM('mBuy')" title="Close">✕</button></div>
+  <div class="mb">
+    <input type="file" id="bFile" accept="image/*,application/pdf" style="display:none" onchange="pickReceipt(this.files[0])">
+    <div id="bPick">
+      <label class="btn blue buy-pick" for="bFile">📷 Take or choose a photo of the receipt</label>
+      <p class="hint" style="text-align:center">A photo (JPG, PNG) or a PDF, up to 10 MB. The store, date, items, prices and total are read from it — you check them before saving. Each item's price becomes the price you just paid.</p>
+    </div>
+    <div id="bForm" style="display:none">
+      <div class="buy-top">
+        <div id="bPhoto"></div>
+        <div class="buy-note"><div id="bNote"></div>
+          <div class="buy-acts"><button class="btn" onclick="viewLocal()">🔍 View receipt</button><label class="btn" for="bFile">📷 Use another photo</label></div></div>
+      </div>
+      <div class="fg">
+        <label class="f">Date on receipt *<input type="date" id="bDate"></label>
+        <label class="f">Receipt / OR no.<input id="bNo" autocapitalize="characters"></label>
+        <label class="f s2">Supplier (store) *<input id="bSupp" list="dlSupplier"></label>
+        <label class="f">Paid by *<select id="bPay" onchange="payInfo()"><option value="CASH">Cash</option><option value="E-WALLET">E-wallet</option><option value="BANK TRANSFER">Bank transfer</option></select></label>
+        <label class="f" id="bTxnWrap">Transaction no. *<input id="bTxn" autocapitalize="characters"><span class="hint">From the e-wallet / bank receipt</span></label>
+        <label class="f s2">Remarks<input id="bRemarks"></label>
+      </div>
+      <div class="sec">Items bought <span class="sub" style="text-transform:none;letter-spacing:0;font-weight:500">— added to stock at the price paid</span></div>
+      <div id="bLines"></div>
+      <button class="btn" onclick="addBuyLine()">+ Add item</button>
+      <div class="buy-tot">
+        <div class="tt"><label class="l" for="bRecTotal">Total on the receipt (₱)</label><input type="number" id="bRecTotal" min="0" step="0.01" inputmode="decimal" oninput="calcBuy()"></div>
+        <div class="tt grand"><div class="l">Total of the items</div><div class="v" id="bTotal">₱0.00</div></div>
+      </div>
+      <div class="warnbox" id="bWarn" style="display:none"></div>
+    </div>
+  </div>
+  <div class="mf">
+    <button class="btn" onclick="closeM('mBuy')">Cancel</button>
+    <button class="btn pri" id="bSave" onclick="savePurchase()">Save purchase</button>
+  </div>
+</div></div>
+
+<!-- RECEIPT PHOTO VIEWER -->
+<div class="ov" id="mPhoto"><div class="modal">
+  <div class="mh"><h3 id="phTitle">Receipt</h3><button class="btn ghost" onclick="closeM('mPhoto')" title="Close">✕</button></div>
+  <div class="mb" id="phBody" style="text-align:center"></div>
+</div></div>
+
+<datalist id="dlMech"></datalist><datalist id="dlCat"></datalist><datalist id="dlUnit"></datalist>
+<datalist id="dlSupplier"></datalist><datalist id="dlType"></datalist>
+<div id="toast"></div>
+<div id="busy"><div class="busybox"><div class="logo-load"><img class="spin-logo" alt=""><span class="lroad"></span></div><b class="busytxt">Submitting… please wait</b><small class="busytxt">Saving to the sheet. Don't close or refresh the page.</small></div></div>
+<script>
+const STATUSES = ['Pending', 'In Progress', 'Waiting Parts', 'Completed', 'Cancelled'];
+const PRIORITIES = ['Urgent', 'High', 'Normal', 'Low'];
+const CATEGORIES = ['PMS', 'Engine', 'Brakes', 'Tires', 'Electrical', 'Suspension', 'Transmission', 'Cooling', 'Aircon', 'Body / Chassis', 'Hydraulics', 'Others'];
+const UOMS = ['pc', 'set', 'pair', 'liter', 'gallon', 'drum', 'pail', 'kg', 'box', 'roll', 'meter', 'can', 'bottle', 'lot'];
+const INV_CATS = ['Filters', 'Lubricants', 'Brakes', 'Tires', 'Electrical', 'Engine Parts', 'Transmission', 'Suspension', 'Body Parts', 'Consumables', 'Tools'];
+const LOGO = window.__LOGO || document.querySelector('header img').src;
+const PALETTE = ['#0B2A5B', '#1E9BD7', '#5BB8E6', '#2E5C9E', '#93CDEB', '#4A6FA5', '#B7DDF2', '#1B4A8A'];
+// Job order class (Repairs column Class, MANU 2026-10-08): while open, Major and Minor keep the truck under maintenance
+// (it can't be dispatched); Minor (roadworthy) can still be dispatched. Blank = not set yet, counted as under maintenance.
+const CLASSES = [['MAJOR', 'Major'], ['MINOR', 'Minor'], ['MINOR (ROADWORTHY)', 'Minor (roadworthy)']];
+const ROADWORTHY = 'MINOR (ROADWORTHY)';
+// Accounting tab → Inventory shows this page with window.__MODE = 'acct': only Inventory and Stock Movements
+const ACCT = window.__MODE === 'acct';
+const PAGES = ACCT ? ['inv', 'log'] : ['dash', 'jo', 'inv', 'log', 'rep'];   // Fleet Units moved to its own tab in the main app (MANU 2026-10-20)
+const HOME = PAGES[0];
+
+let D = { units: [], repairs: [], parts: [], inventory: [], log: [], today: '', user: '' };
+let cur = { jo: null, item: null, unit: null };
+const charts = {};
+
+const $ = id => document.getElementById(id);
+const num = v => { const n = parseFloat(String(v ?? '').replace(/,/g, '')); return isNaN(n) ? 0 : n; };
+const peso = n => '₱' + num(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pesoK = n => { n = num(n); return n >= 1e6 ? '₱' + (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? '₱' + (n / 1e3).toFixed(1) + 'K' : peso(n); };
+const qtyF = n => { n = num(n); return Number.isInteger(n) ? n.toLocaleString('en-PH') : n.toLocaleString('en-PH', { maximumFractionDigits: 2 }); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fdate = s => { if (!s) return ''; const p = String(s).slice(0, 10).split('-'); return p.length < 3 ? s : MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; };
+const dnum = s => { const p = String(s).slice(0, 10).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; };
+const daysBetween = (a, b) => (a && b) ? Math.max(0, Math.round(dnum(b) - dnum(a))) : 0;
+const isOpen = r => r.Status !== 'Completed' && r.Status !== 'Cancelled';
+const badge = (txt, cls) => `<span class="b b-${cls || slug(txt)}">${esc(txt)}</span>`;
+const ymd = s => /^\d{4}-\d{2}-\d{2}/.test(String(s || '')) ? String(s).slice(0, 10) : '';
+const classOf = r => String(r.Class || '');
+const classLabel = c => (CLASSES.find(x => x[0] === c) || [c, c])[1];
+const offRoad = r => isOpen(r) && classOf(r) !== ROADWORTHY;      // keeps the truck under maintenance
+const classBadge = r => classOf(r) ? badge(classLabel(classOf(r)), slug(classOf(r))) : isOpen(r) ? badge('Class not set', 'noclass') : '<span class="sub">—</span>';
+const opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(t ?? v)}</option>`;
+const uniq = a => [...new Set(a.filter(x => x !== '' && x != null).map(String))].sort((x, y) => x.localeCompare(y));
+const unitById = id => D.units.find(u => String(u.UnitID) === String(id));
+const itemByCode = c => D.inventory.find(i => String(i.ItemCode) === String(c));
+// Time lapse of a job order (MANU 2026-10-08): from the EARLIER of date reported and date started (the longer time)
+// until the date completed, or until today while open. Cancelled = 0.
+const joStart = r => [ymd(r.DateReported), ymd(r.DateStarted)].filter(Boolean).sort()[0] || '';
+const downtime = r => r.Status === 'Cancelled' ? 0 : daysBetween(joStart(r), r.Status === 'Completed' ? (ymd(r.DateCompleted) || joStart(r)) : D.today);
+const dayTxt = n => n + ' day' + (n === 1 ? '' : 's');
+function stockState(i) { const q = num(i.QtyOnHand); return q <= 0 ? 'out' : q <= num(i.ReorderLevel) ? 'low' : 'ok'; }
+function stockBadge(i) { const s = stockState(i); return s === 'out' ? badge('Out of stock', 'out') : s === 'low' ? badge('Low', 'low-stock') : badge('OK', 'ok'); }
+
+function toast(msg, err) { const t = $('toast'); t.textContent = msg; t.className = 'on' + (err ? ' err' : ''); clearTimeout(t._h); t._h = setTimeout(() => t.className = '', err ? 5000 : 2600); }
+function busy(on, writing, msg) {   // msg = [title, line] in place of "Submitting…"
+  const t = document.querySelectorAll('#busy .busytxt');
+  t[0].textContent = msg ? msg[0] : 'Submitting… please wait';
+  t[1].textContent = msg ? msg[1] : 'Saving to the sheet. Don\'t close or refresh the page.';
+  $('busy').classList.toggle('on', !!on); $('busy').classList.toggle('sub', !!(on && writing));
+}
+
+let TOKEN = window.__EMBED ? parent.jmtiToken() : (() => { try { return localStorage.getItem('jmti_token') || ''; } catch (e) { return ''; } })();
+function api(fn, ...args) {
+  if (window.__EMBED) TOKEN = parent.jmtiToken();
+  let n = 0;   // Google busy or another save holding the sheet (30 people at once, MANU 2026-10-28): asked again up to 3 times
+  return new Promise((res, rej) => {
+    const go = () => {
+      const run = google.script.run.withSuccessHandler(res).withFailureHandler(e => {
+        const m = e && e.message ? e.message : String(e);
+        if (n < 3 && /app is busy|server is busy|simultaneous invocations|too many (simultaneous|concurrent)|Service invoked too many times|Lock timeout|another process was holding the lock/i.test(m)) { n++; return setTimeout(go, 500 * 2 ** (n - 1) * (1 + Math.random())); }
+        if (/AUTH:/.test(m)) showSignIn(m.replace(/^.*AUTH:\s{0,}/, ''));
+        rej(m.replace(/^Error:\s{0,}/, '').replace(/^.*AUTH:\s{0,}/, ''));
+      });
+      if (fn === 'getAppUrl') run.getAppUrl();
+      else if (fn === 'getAcctFile') run.getAcctFile(TOKEN, args[0]);    // a receipt photo from the accounting folder
+      else run.mntCall(TOKEN, fn, args);
+    };
+    go();
+  });
+}
+const SUBMIT_MS = 0;   // Maintenance / Inventory saves: no fixed 5-second wait (15.2.2)
+async function call(fn, ...args) {
+  const writing = fn !== 'getData', t0 = Date.now();
+  busy(true, writing);
+  try { const d = await api(fn, ...args); load(d); return d; }
+  catch (e) { toast(e, true); throw e; }
+  finally {
+    const wait = writing ? SUBMIT_MS - (Date.now() - t0) : 0;
+    if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    busy(false);
+  }
+}
+
+if (ACCT) {     // accounting: no dashboard, job orders, units or reports
+  document.querySelectorAll('#tabs button').forEach(b => { if (!PAGES.includes(b.dataset.p)) b.remove(); else b.classList.toggle('on', b.dataset.p === HOME); });
+  $('boot').lastChild.textContent = 'Loading inventory…';
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.p));
+function go(p) {
+  if (!PAGES.includes(p)) p = HOME;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  renderPage(p);
+  window.scrollTo(0, 0);   /* not pgTop(): this page runs in its own frame, where pgTop does not exist (every Maintenance tab tap broke, 14.5.8) */
+}
+const curPage = () => (document.querySelector('#tabs button.on') || {}).dataset?.p || HOME;
+function renderPage(p) { ({ dash: renderDash, jo: renderJO, inv: renderInv, log: renderLog, units: renderUnits, rep: renderRep })[p](); }
+
+function load(d) {
+  D = d;
+  try { localStorage.setItem('jmti_mnt', JSON.stringify(d)); } catch (e) {  }
+  $('boot').style.display = 'none';
+  $('todayLbl').textContent = fdate(D.today);
+  $('userLbl').textContent = D.user || '';
+  fillFilters();
+  renderPage(curPage());
+  if (!document.querySelector('.page.on')) go(HOME);
+}
+async function refresh() { busy(true); try { load(await api('getData')); toast('Data refreshed'); } catch (e) { toast(e, true); } finally { busy(false); } }
+
+function fillFilters() {
+  const unitOpts = sel => opt('', 'All units') + D.units.map(u => opt(u.UnitID, u.UnitID + ' · ' + u.PlateNo, String(u.UnitID) === sel)).join('');
+  const cats = uniq(CATEGORIES.concat(D.repairs.map(r => r.Category)));
+  const catOpts = sel => opt('', 'All categories') + cats.map(c => opt(c, c, c === sel)).join('');
+  ['joUnit', 'repUnit'].forEach(id => { const v = $(id).value; $(id).innerHTML = unitOpts(v); });
+  ['joCat', 'repCat'].forEach(id => { const v = $(id).value; $(id).innerHTML = catOpts(v); });
+  const js = $('joStatus'); if (js.options.length < 3) js.innerHTML += STATUSES.map(s => opt(s)).join('');
+  const ic = $('invCat'), icv = ic.value;
+  ic.innerHTML = opt('', 'All categories') + uniq(D.inventory.map(i => i.Category)).map(c => opt(c, c, c === icv)).join('');
+  $('dlMech').innerHTML = uniq(D.repairs.map(r => r.Mechanic)).map(m => `<option value="${esc(m)}">`).join('');
+  $('dlCat').innerHTML = uniq(INV_CATS.concat(D.inventory.map(i => i.Category))).map(m => `<option value="${esc(m)}">`).join('');
+  $('dlUnit').innerHTML = uniq(UOMS.concat(D.inventory.map(i => i.Unit))).map(m => `<option value="${esc(m)}">`).join('');
+  $('dlSupplier').innerHTML = uniq(D.inventory.map(i => i.Supplier).concat(D.log.map(l => l.Supplier))).map(m => `<option value="${esc(m)}">`).join('');
+  $('dlType').innerHTML = uniq(['Tractor Head', 'Trailer 20ft', 'Trailer 40ft', '10-Wheeler Wing Van', '10-Wheeler Dropside', '6-Wheeler Closed Van', '4-Wheeler', 'Service Vehicle'].concat(D.units.map(u => u.UnitType))).map(m => `<option value="${esc(m)}">`).join('');
+  if (!$('repFrom').value) quickRange('tm', true);
+}
+
+function lastMonths(n) {
+  const [y, m] = D.today.split('-').map(Number); const out = [];
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.UTC(y, m - 1 - i, 1)); out.push(d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0')); }
+  return out;
+}
+function renderDash() {
+  const open = D.repairs.filter(isOpen);
+  const ym = D.today.slice(0, 7);
+  const monthRep = D.repairs.filter(r => String(r.DateReported).slice(0, 7) === ym && r.Status !== 'Cancelled');
+  const monthCost = monthRep.reduce((s, r) => s + num(r.TotalCost), 0);
+  const doneMonth = D.repairs.filter(r => r.Status === 'Completed' && String(r.DateCompleted).slice(0, 7) === ym).length;
+  // trucks under maintenance (an open Major / Minor / no-class job order) vs only a Minor (roadworthy) one open
+  const downIds = uniq(open.filter(offRoad).map(r => r.UnitID));
+  const rwIds = uniq(open.filter(r => !offRoad(r)).map(r => r.UnitID)).filter(id => !downIds.includes(id));
+  const noClass = open.filter(r => !classOf(r)).length;
+  const activeUnits = D.units.filter(u => u.Status !== 'Inactive').length;
+  const invVal = D.inventory.reduce((s, i) => s + num(i.QtyOnHand) * num(i.UnitPrice), 0);
+  const low = D.inventory.filter(i => stockState(i) !== 'ok');
+  const urgent = open.filter(r => r.Priority === 'Urgent' || r.Priority === 'High').length;
+  $('dashKpis').innerHTML = [
+    kpi('Open job orders', open.length, urgent + ' high / urgent priority' + (noClass ? ' · ' + noClass + ' with no class yet' : ''), open.length ? 'warn' : 'ok'),
+    kpi('Under maintenance', downIds.length + ' / ' + activeUnits, 'trucks with a Major, Minor or no-class job order: can\'t be dispatched' +
+      (activeUnits ? ' · ' + Math.round((activeUnits - downIds.length) / activeUnits * 100) + '% of the fleet available' : ''), downIds.length ? 'bad' : 'ok'),
+    kpi('Minor (roadworthy)', rwIds.length, 'trucks with only a minor repair open: can still be dispatched', rwIds.length ? 'warn' : 'ok'),
+    kpi('Repair cost this month', pesoK(monthCost), monthRep.length + ' job orders · ' + doneMonth + ' completed', 'navy'),
+    kpi('Inventory value', pesoK(invVal), D.inventory.length + ' items in stock list', ''),
+    kpi('Low / out of stock', low.length, low.filter(i => stockState(i) === 'out').length + ' out of stock', low.length ? 'warn' : 'ok')
+  ].join('');
+
+  const months = lastMonths(6);
+  const sumBy = (f) => months.map(m => D.repairs.filter(r => r.Status !== 'Cancelled' && String(r.DateReported).slice(0, 7) === m).reduce((s, r) => s + f(r), 0));
+  drawChart('chMonthly', {
+    type: 'bar',
+    data: {
+      labels: months.map(m => MONTHS[+m.slice(5) - 1] + ' ' + m.slice(2, 4)),
+      datasets: [
+        { label: 'Parts', data: sumBy(r => num(r.PartsCost)), backgroundColor: '#1E9BD7', borderRadius: 4, stack: 's' },
+        { label: 'Labor', data: sumBy(r => num(r.LaborCost)), backgroundColor: '#0B2A5B', borderRadius: 4, stack: 's' },
+        { label: 'Other', data: sumBy(r => num(r.OtherCost)), backgroundColor: '#93CDEB', borderRadius: 4, stack: 's' }
+      ]
+    },
+    options: baseOpts({ scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ticks: { callback: v => pesoK(v) } } } })
+  });
+
+  const since = months[0] + '-01';
+  const catMap = {};
+  D.repairs.filter(r => r.Status !== 'Cancelled' && String(r.DateReported) >= since).forEach(r => { const c = r.Category || 'Others'; catMap[c] = (catMap[c] || 0) + num(r.TotalCost); });
+  const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+  drawChart('chCat', {
+    type: 'bar',
+    data: { labels: cats.map(c => c[0]), datasets: [{ label: 'Total cost', data: cats.map(c => c[1]), backgroundColor: '#0B2A5B', borderRadius: 4 }] },
+    options: baseOpts({ indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { ticks: { callback: v => pesoK(v) } }, y: { grid: { display: false } } } })
+  });
+
+  const prioRank = { Urgent: 0, High: 1, Normal: 2, Low: 3 };
+  const rows = open.slice().sort((a, b) => (prioRank[a.Priority] ?? 2) - (prioRank[b.Priority] ?? 2) || String(a.DateReported).localeCompare(String(b.DateReported)));
+  $('dashOpen').innerHTML = rows.length ? `<table><thead><tr><th>JO #</th><th>Unit</th><th>Class</th><th>Problem</th><th>Priority</th><th>Status</th><th class="n">Days</th></tr></thead><tbody>` +
+    rows.slice(0, 10).map(r => `<tr><td><a class="lnk" onclick="openRepair('${esc(r.JONo)}')">${esc(r.JONo)}</a></td><td><b>${esc(r.UnitID)}</b><div class="sub">${esc(r.PlateNo)}</div></td>
+      <td>${classBadge(r)}</td><td class="desc">${esc(r.Description)}<div class="sub">${esc(r.Category)}${r.Mechanic ? ' · ' + esc(r.Mechanic) : ''}</div></td>
+      <td>${badge(r.Priority || 'Normal')}</td><td>${badge(r.Status)}</td><td class="n">${downtime(r)}</td></tr>`).join('') + '</tbody></table>'
+    : '<div class="empty">No open job orders 🎉</div>';
+
+  const lows = low.sort((a, b) => num(a.QtyOnHand) - num(b.QtyOnHand));
+  $('dashLow').innerHTML = lows.length ? `<table><thead><tr><th>Item</th><th class="n">On hand</th><th class="n">Reorder</th><th></th></tr></thead><tbody>` +
+    lows.slice(0, 10).map(i => `<tr><td><b>${esc(i.ItemName)}</b><div class="sub">${esc(i.ItemCode)}</div></td><td class="n">${qtyF(i.QtyOnHand)} ${esc(i.Unit)}</td><td class="n">${qtyF(i.ReorderLevel)}</td>
+      <td class="act"><button class="btn sm" onclick="openMove('IN','${esc(i.ItemCode)}')">Receive</button></td></tr>`).join('') + '</tbody></table>'
+    : '<div class="empty">All items are above reorder level.</div>';
+}
+function kpi(l, v, s, cls) { return `<div class="kpi ${cls || ''}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s || '')}</div></div>`; }
+function baseOpts(extra) {
+  const o = {
+    responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter' } } }, tooltip: { callbacks: { label: c => (c.dataset.label ? c.dataset.label + ': ' : '') + peso(c.parsed[c.chart.options.indexAxis === 'y' ? 'x' : 'y']) } } },
+    scales: {}
+  };
+  return deepMerge(o, extra);
+}
+function deepMerge(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && typeof b[k] !== 'function') a[k] = deepMerge(a[k] || {}, b[k]); else a[k] = b[k]; } return a; }
+function drawChart(id, cfg) {
+  if (typeof Chart === 'undefined') { if ($(id)) $(id).parentElement.innerHTML = '<div class="empty">Chart library could not load.</div>'; return; }   // 2nd render: already replaced
+  Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; Chart.defaults.color = '#64748B';
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart($(id), cfg);
+}
+function showLowStock() { $('invLow').checked = true; go('inv'); }
+
+function filteredJO() {
+  const q = $('joQ').value.trim().toLowerCase(), st = $('joStatus').value, u = $('joUnit').value, c = $('joCat').value, f = $('joFrom').value, t = $('joTo').value;
+  const k = $('joClass').value;
+  return D.repairs.filter(r => {
+    if (st === 'OPEN' ? !isOpen(r) : st && r.Status !== st) return false;
+    if (k === 'NONE' ? classOf(r) : k && classOf(r) !== k) return false;
+    if (u && String(r.UnitID) !== u) return false;
+    if (c && r.Category !== c) return false;
+    if (f && String(r.DateReported) < f) return false;
+    if (t && String(r.DateReported) > t) return false;
+    if (q && ![r.JONo, r.UnitID, r.PlateNo, r.Driver, r.Mechanic, r.Description, r.Remarks, r.Category].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => String(b.DateReported).localeCompare(String(a.DateReported)) || String(b.JONo).localeCompare(String(a.JONo)));
+}
+function renderJO() {
+  const rows = filteredJO();
+  const tot = rows.reduce((s, r) => s + num(r.TotalCost), 0);
+  $('joTable').innerHTML = rows.length ? `<table><thead><tr><th>JO #</th><th>Reported</th><th>Unit</th><th>Class</th><th>Category</th><th>Problem / work</th><th>Mechanic</th><th>Priority</th><th>Status</th><th class="n">Days</th><th class="n">Total cost</th><th></th></tr></thead><tbody>` +
+    rows.map(r => `<tr>
+      <td><a class="lnk" onclick="openRepair('${esc(r.JONo)}')">${esc(r.JONo)}</a></td>
+      <td>${fdate(r.DateReported)}</td>
+      <td><b>${esc(r.UnitID)}</b><div class="sub">${esc(r.PlateNo)}</div></td>
+      <td>${classBadge(r)}</td>
+      <td>${esc(r.Category)}</td>
+      <td class="desc">${esc(r.Description)}${r.Remarks ? `<div class="sub">${esc(r.Remarks)}</div>` : ''}</td>
+      <td>${esc(r.Mechanic)}</td>
+      <td>${badge(r.Priority || 'Normal')}</td>
+      <td><select class="st" onchange="quickStatus('${esc(r.JONo)}',this.value)">${STATUSES.map(s => opt(s, s, s === r.Status)).join('')}</select></td>
+      <td class="n">${downtime(r)}</td>
+      <td class="n">${peso(r.TotalCost)}</td>
+      <td class="act"><button class="btn sm" onclick="openRepair('${esc(r.JONo)}')">Open</button> <button class="btn sm" onclick="printJO('${esc(r.JONo)}')" title="Print job order">🖨</button></td>
+    </tr>`).join('') + `</tbody><tfoot><tr><td colspan="10">${rows.length} job order(s)</td><td class="n">${peso(tot)}</td><td></td></tr></tfoot></table>`
+    : '<div class="empty">No job orders match these filters.</div>';
+}
+async function quickStatus(jo, st) {
+  const r = D.repairs.find(x => String(x.JONo) === String(jo));
+  if (r && !classOf(r) && st !== 'Completed' && st !== 'Cancelled') {   // an open job order needs its class first
+    renderJO(); openRepair(jo); $('rStatus').value = st; joDaysInfo();
+    $('rClass').classList.add('need'); $('rClass').focus();
+    return toast('Pick the class of ' + jo + ' first, then save.', true);
+  }
+  try { await call('setRepairStatus', jo, st); toast(jo + ' → ' + st); } catch (e) { renderJO(); }
+}
+
+function openRepair(jo) {
+  const r = jo ? D.repairs.find(x => String(x.JONo) === String(jo)) : null;
+  cur.jo = r ? r.JONo : null;
+  $('rTitle').textContent = r ? 'Job Order ' + r.JONo : 'New Job Order';
+  $('rDel').style.display = $('rPrint').style.display = r ? '' : 'none';
+  $('rUnit').innerHTML = opt('', '— select unit —') + D.units.filter(u => u.Status !== 'Inactive' || (r && String(u.UnitID) === String(r.UnitID)))
+    .map(u => opt(u.UnitID, u.UnitID + ' · ' + u.PlateNo + (u.UnitType ? ' · ' + u.UnitType : ''), r && String(u.UnitID) === String(r.UnitID))).join('');
+  $('rCat').innerHTML = uniq(CATEGORIES.concat(r ? [r.Category] : [])).map(c => opt(c, c, r ? c === r.Category : c === 'PMS')).join('');
+  $('rPrio').innerHTML = PRIORITIES.map(p => opt(p, p, r ? p === r.Priority : p === 'Normal')).join('');
+  $('rStatus').innerHTML = STATUSES.map(s => opt(s, s, r ? s === r.Status : s === 'Pending')).join('');
+  $('rJO').value = r ? r.JONo : '';
+  $('rDate').value = r ? String(r.DateReported).slice(0, 10) : D.today;
+  $('rDriver').value = r ? r.Driver : ''; $('rMech').value = r ? r.Mechanic : '';
+  $('rOdo').value = r ? r.Odometer : ''; $('rDesc').value = r ? r.Description : '';
+  $('rStart').value = r ? String(r.DateStarted).slice(0, 10) : ''; $('rDone').value = r ? String(r.DateCompleted).slice(0, 10) : '';
+  $('rLabor').value = r ? num(r.LaborCost) || '' : ''; $('rOther').value = r ? num(r.OtherCost) || '' : '';
+  $('rRemarks').value = r ? r.Remarks : '';
+  $('rClass').value = r ? classOf(r) : ''; $('rClass').classList.remove('need');
+  $('rParts').innerHTML = '';
+  (r ? D.parts.filter(p => String(p.JONo) === String(r.JONo)) : []).forEach(p => addPartLine(p));
+  calcRepair(); joDaysInfo();
+  openM('mRepair');
+}
+/** The time lapse under the dates, so it is clear what the Days column counts. */
+function joDaysInfo() {
+  const r = { DateReported: $('rDate').value, DateStarted: $('rStart').value, DateCompleted: $('rDone').value, Status: $('rStatus').value };
+  if (r.Status === 'Completed' && !r.DateCompleted) r.DateCompleted = D.today;      // the server fills in today
+  const s = joStart(r);
+  $('rDays').textContent = !s ? '' : r.Status === 'Cancelled' ? 'Cancelled: no days counted.' :
+    'Time lapse: ' + dayTxt(downtime(r)) + ', from ' + fdate(s) + ' (the earlier of date reported and date started) to ' +
+    (r.Status === 'Completed' ? fdate(r.DateCompleted) : 'today') + '.';
+}
+
+function availFor(code) {
+  const it = itemByCode(code); if (!it) return 0;
+  const already = cur.jo ? D.parts.filter(p => String(p.JONo) === String(cur.jo) && String(p.ItemCode) === String(code)).reduce((s, p) => s + num(p.Qty), 0) : 0;
+  return num(it.QtyOnHand) + already;
+}
+function addPartLine(p) {
+  const tr = document.createElement('tr');
+  const items = D.inventory.slice().sort((a, b) => String(a.ItemName).localeCompare(String(b.ItemName)));
+  tr.innerHTML = `<td><select class="pItem">${opt('', '— select item —')}${items.map(i => opt(i.ItemCode, i.ItemName + ' (' + i.ItemCode + ')', p && String(p.ItemCode) === String(i.ItemCode))).join('')}</select></td>
+    <td class="n pAvail sub"></td>
+    <td><input type="number" class="pQty" min="0" step="any" value="${p ? num(p.Qty) : 1}"></td>
+    <td><input type="number" class="pPrice" min="0" step="0.01" value="${p ? num(p.UnitPrice) : ''}"></td>
+    <td class="n pAmt"></td>
+    <td><button class="btn sm ghost danger" title="Remove">✕</button></td>`;
+  tr.querySelector('.pItem').onchange = e => { const it = itemByCode(e.target.value); tr.querySelector('.pPrice').value = it ? num(it.UnitPrice) : ''; calcRepair(); };
+  tr.querySelector('.pQty').oninput = calcRepair;
+  tr.querySelector('.pPrice').oninput = calcRepair;
+  tr.querySelector('button').onclick = () => { tr.remove(); calcRepair(); };
+  $('rParts').appendChild(tr);
+  calcRepair();
+}
+function partLines() {
+  return [...$('rParts').querySelectorAll('tr')].map(tr => ({
+    tr, ItemCode: tr.querySelector('.pItem').value, Qty: num(tr.querySelector('.pQty').value), UnitPrice: tr.querySelector('.pPrice').value
+  }));
+}
+function calcRepair() {
+  let parts = 0;
+  const need = {};
+  partLines().forEach(l => { if (l.ItemCode) need[l.ItemCode] = (need[l.ItemCode] || 0) + l.Qty; });
+  partLines().forEach(l => {
+    const it = itemByCode(l.ItemCode);
+    const amt = l.Qty * num(l.UnitPrice);
+    parts += l.ItemCode ? amt : 0;
+    l.tr.querySelector('.pAmt').textContent = l.ItemCode ? peso(amt) : '';
+    const av = l.ItemCode ? availFor(l.ItemCode) : null;
+    const cell = l.tr.querySelector('.pAvail');
+    cell.textContent = it ? qtyF(av) + ' ' + it.Unit : '';
+    cell.style.color = it && need[l.ItemCode] > av ? 'var(--red)' : '';
+    cell.style.fontWeight = it && need[l.ItemCode] > av ? '700' : '';
+  });
+  const lab = num($('rLabor').value), oth = num($('rOther').value);
+  $('tLabor').textContent = peso(lab); $('tParts').textContent = peso(parts); $('tOther').textContent = peso(oth); $('tTotal').textContent = peso(lab + parts + oth);
+}
+async function saveRepair() {
+  const rep = {
+    JONo: cur.jo || '', DateReported: $('rDate').value, UnitID: $('rUnit').value, Driver: $('rDriver').value.trim(), Mechanic: $('rMech').value.trim(),
+    Category: $('rCat').value, Description: $('rDesc').value.trim(), Priority: $('rPrio').value, Status: $('rStatus').value,
+    DateStarted: $('rStart').value, DateCompleted: $('rDone').value, Odometer: $('rOdo').value, LaborCost: num($('rLabor').value),
+    OtherCost: num($('rOther').value), Remarks: $('rRemarks').value.trim(), Class: $('rClass').value
+  };
+  if (!rep.UnitID) return toast('Please select a unit.', true);
+  if (!rep.Description) return toast('Please describe the problem / work.', true);
+  if (!rep.Class && isOpen(rep)) {
+    $('rClass').classList.add('need'); $('rClass').focus();
+    return toast('Pick the class: Major, Minor or Minor (roadworthy). An open job order needs one.', true);
+  }
+  const lines = partLines().filter(l => l.ItemCode && l.Qty > 0);
+  const need = {};
+  lines.forEach(l => need[l.ItemCode] = (need[l.ItemCode] || 0) + l.Qty);
+  for (const c in need) if (need[c] > availFor(c)) return toast('Not enough stock for ' + itemByCode(c).ItemName + ' (available ' + qtyF(availFor(c)) + ').', true);
+  try {
+    const d = await call('saveRepair', rep, lines.map(l => ({ ItemCode: l.ItemCode, Qty: l.Qty, UnitPrice: l.UnitPrice })));
+    closeM('mRepair'); toast('Saved ' + (d.savedJO || 'job order'));
+  } catch (e) { }
+}
+async function delRepair() {
+  if (!cur.jo || !confirm('Delete ' + cur.jo + '? Parts issued to it will be returned to stock.')) return;
+  try { await call('deleteRepair', cur.jo); closeM('mRepair'); toast('Job order deleted'); } catch (e) { }
+}
+
+function printJO(jo) {
+  const r = D.repairs.find(x => String(x.JONo) === String(jo)); if (!r) return;
+  const u = unitById(r.UnitID) || {};
+  const parts = D.parts.filter(p => String(p.JONo) === String(jo));
+  $('printArea').innerHTML = `<div class="jo-slip">
+    <div class="top"><img src="${LOGO}"><div class="t"><b>JOB ORDER / REPAIR REPORT</b><div>Maintenance Department</div></div><div class="jo">${esc(r.JONo)}<div class="sub">${badge(r.Status)} ${classBadge(r)}</div></div></div>
+    <div class="kv">
+      <div><span>Unit</span>${esc(r.UnitID)}</div><div><span>Plate No.</span>${esc(r.PlateNo)}</div><div><span>Unit type</span>${esc(u.UnitType || '')}</div><div><span>Make / model</span>${esc([u.Make, u.Model].filter(Boolean).join(' '))}</div>
+      <div><span>Date reported</span>${fdate(r.DateReported)}</div><div><span>Date started</span>${fdate(r.DateStarted)}</div><div><span>Date completed</span>${fdate(r.DateCompleted)}</div><div><span>Odometer</span>${r.Odometer ? qtyF(r.Odometer) + ' km' : ''}</div>
+      <div><span>Driver</span>${esc(r.Driver)}</div><div><span>Mechanic</span>${esc(r.Mechanic)}</div><div><span>Category</span>${esc(r.Category)}</div><div><span>Priority</span>${esc(r.Priority)}</div>
+      <div><span>Class</span>${classBadge(r)}</div><div><span>Time lapse</span>${r.Status === 'Cancelled' ? 'Cancelled' : dayTxt(downtime(r)) + (joStart(r) ? ' from ' + fdate(joStart(r)) : '')}</div>
+    </div>
+    <div style="margin-bottom:10px"><span class="sub" style="font-weight:700;text-transform:uppercase">Problem / work done</span><div style="border:1px solid #ccc;padding:8px;min-height:50px">${esc(r.Description)}${r.Remarks ? '<br><i>' + esc(r.Remarks) + '</i>' : ''}</div></div>
+    <table><thead><tr><th>Item code</th><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>
+    ${parts.length ? parts.map(p => `<tr><td>${esc(p.ItemCode)}</td><td>${esc(p.ItemName)}</td><td class="n">${qtyF(p.Qty)}</td><td>${esc(p.Unit)}</td><td class="n">${peso(p.UnitPrice)}</td><td class="n">${peso(p.Amount)}</td></tr>`).join('') : '<tr><td colspan="6" class="c sub">No parts issued</td></tr>'}
+    </tbody><tfoot>
+      <tr><td colspan="5" class="n">Parts</td><td class="n">${peso(r.PartsCost)}</td></tr>
+      <tr><td colspan="5" class="n">Labor</td><td class="n">${peso(r.LaborCost)}</td></tr>
+      <tr><td colspan="5" class="n">Other</td><td class="n">${peso(r.OtherCost)}</td></tr>
+      <tr><td colspan="5" class="n">TOTAL</td><td class="n">${peso(r.TotalCost)}</td></tr>
+    </tfoot></table>
+    <div class="sig"><div>Prepared by (Mechanic)</div><div>Checked by (Supervisor)</div><div>Approved by</div></div>
+  </div>`;
+  document.body.classList.add('print-jo');
+  setTimeout(() => { window.print(); document.body.classList.remove('print-jo'); }, 50);
+}
+
+function renderInv() {
+  const q = $('invQ').value.trim().toLowerCase(), c = $('invCat').value, lowOnly = $('invLow').checked;
+  const rows = D.inventory.filter(i => (!c || i.Category === c) && (!lowOnly || stockState(i) !== 'ok') &&
+    (!q || [i.ItemCode, i.ItemName, i.Category, i.Supplier, i.Location].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => String(a.ItemName).localeCompare(String(b.ItemName)));
+  const val = D.inventory.reduce((s, i) => s + num(i.QtyOnHand) * num(i.UnitPrice), 0);
+  const ym = D.today.slice(0, 7);
+  const issuedM = D.log.filter(l => l.Type === 'ISSUE' && String(l.Date).slice(0, 7) === ym).reduce((s, l) => s + num(l.Amount), 0);
+  const recvM = D.log.filter(l => l.Type === 'IN' && String(l.Date).slice(0, 7) === ym).reduce((s, l) => s + num(l.Amount), 0);
+  const boughtM = D.log.filter(l => l.Type === 'IN' && l.Receipt && String(l.Date).slice(0, 7) === ym);
+  $('invKpis').innerHTML = [
+    kpi('Items', D.inventory.length, uniq(D.inventory.map(i => i.Category)).length + ' categories', ''),
+    kpi('Stock value', pesoK(val), 'qty on hand × unit price', 'navy'),
+    kpi('Received this month', pesoK(recvM), 'stock IN', 'ok'),
+    ACCT ? kpi('Bought with receipts this month', pesoK(boughtM.reduce((s, l) => s + num(l.Amount), 0)), uniq(boughtM.map(l => l.Reference)).length + ' receipt(s)', '')
+      : kpi('Issued to repairs this month', pesoK(issuedM), 'via job orders', ''),
+    kpi('Low / out of stock', D.inventory.filter(i => stockState(i) !== 'ok').length, 'at or below reorder level', 'warn')
+  ].join('');
+  const tv = rows.reduce((s, i) => s + num(i.QtyOnHand) * num(i.UnitPrice), 0);
+  $('invTable').innerHTML = rows.length ? `<table><thead><tr><th>Code</th><th>Item</th><th>Category</th><th>Unit</th><th class="n">Unit price</th><th class="n">On hand</th><th class="n">Reorder</th><th class="n">Value</th><th>Status</th><th>Supplier / location</th><th></th></tr></thead><tbody>` +
+    rows.map(i => `<tr>
+      <td class="mono">${esc(i.ItemCode)}</td><td><b>${esc(i.ItemName)}</b></td><td>${esc(i.Category)}</td><td>${esc(i.Unit)}</td>
+      <td class="n">${peso(i.UnitPrice)}</td><td class="n"><b>${qtyF(i.QtyOnHand)}</b></td><td class="n">${qtyF(i.ReorderLevel)}</td>
+      <td class="n">${peso(num(i.QtyOnHand) * num(i.UnitPrice))}</td><td>${stockBadge(i)}</td>
+      <td>${esc(i.Supplier)}<div class="sub">${esc(i.Location)}</div></td>
+      <td class="act"><button class="btn sm" onclick="openMove('IN','${esc(i.ItemCode)}')" title="Receive">＋In</button>
+        <button class="btn sm" onclick="openMove('OUT','${esc(i.ItemCode)}')" title="Withdraw">－Out</button>
+        <button class="btn sm" onclick="openMove('ADJUST','${esc(i.ItemCode)}')" title="Physical count">Count</button>
+        <button class="btn sm" onclick="openItem('${esc(i.ItemCode)}')">Edit</button></td>
+    </tr>`).join('') + `</tbody><tfoot><tr><td colspan="7">${rows.length} item(s)</td><td class="n">${peso(tv)}</td><td colspan="3"></td></tr></tfoot></table>`
+    : '<div class="empty">No items found.</div>';
+}
+function openItem(code) {
+  const i = code ? itemByCode(code) : null;
+  cur.item = i ? i.ItemCode : null;
+  $('iTitle').textContent = i ? 'Edit Item ' + i.ItemCode : 'New Item';
+  $('iCode').value = i ? i.ItemCode : ''; $('iCode').disabled = !!i;
+  $('iName').value = i ? i.ItemName : ''; $('iCat').value = i ? i.Category : '';
+  $('iUnit').value = i ? i.Unit : ''; $('iPrice').value = i ? num(i.UnitPrice) : '';
+  $('iQty').value = ''; $('iReorder').value = i ? num(i.ReorderLevel) : '';
+  $('iSupplier').value = i ? i.Supplier : ''; $('iLoc').value = i ? i.Location : '';
+  $('iQtyWrap').style.display = i ? 'none' : ''; $('iQtyNote').style.display = i ? '' : 'none';
+  $('iDel').style.display = i ? '' : 'none';
+  $('iHist').innerHTML = i ? priceHistory(i) : '';
+  openM('mItem');
+}
+/** Purchases of an item (StockLog IN rows), newest first. */
+function buysOf(code) {
+  return D.log.filter(l => l.Type === 'IN' && String(l.ItemCode) === String(code) && num(l.Qty) > 0)
+    .sort((a, b) => String(b.Date).localeCompare(String(a.Date)) || String(b.ID).localeCompare(String(a.ID)));
+}
+/** Item's price history (prices vary from one purchase to the next). */
+function priceHistory(i) {
+  const b = buysOf(i.ItemCode), head = '<div class="sec">Purchase history</div>';
+  if (!b.length) return head + '<div class="sub">No purchases recorded yet.</div>';
+  const last = b[0];
+  return head + `<div class="info">Last bought <b>${peso(last.UnitPrice)}</b> / ${esc(i.Unit)} on <b>${fdate(last.Date)}</b>${last.Supplier ? ' from ' + esc(last.Supplier) : ''}</div>
+    <div class="tbl" style="margin-top:8px"><table><thead><tr><th>Date</th><th class="n">Qty</th><th class="n">Unit price</th><th>Supplier / reference</th><th></th></tr></thead><tbody>` +
+    b.slice(0, 12).map(l => `<tr><td>${fdate(l.Date)}</td><td class="n">${qtyF(l.Qty)}</td><td class="n">${peso(l.UnitPrice)}</td>
+      <td>${esc(l.Supplier || l.Reference || '—')}${l.Supplier && l.Reference ? `<div class="sub">${esc(l.Reference)}</div>` : ''}</td>
+      <td class="act">${l.Receipt ? `<button class="btn sm" data-url="${esc(l.Receipt)}" onclick="viewReceipt(this.dataset.url)">Receipt</button>` : ''}</td></tr>`).join('') +
+    '</tbody></table></div>' + (b.length > 12 ? `<div class="sub">The latest 12 of ${b.length} purchases.</div>` : '');
+}
+async function saveItem() {
+  const it = { ItemCode: $('iCode').value.trim(), ItemName: $('iName').value.trim(), Category: $('iCat').value.trim(), Unit: $('iUnit').value.trim(),
+    UnitPrice: num($('iPrice').value), QtyOnHand: num($('iQty').value), ReorderLevel: num($('iReorder').value), Supplier: $('iSupplier').value.trim(), Location: $('iLoc').value.trim() };
+  if (!it.ItemName) return toast('Item name is required.', true);
+  if (!it.Unit) return toast('Unit of measure is required.', true);
+  try { await call('saveItem', it, !cur.item); closeM('mItem'); toast('Item saved'); } catch (e) { }
+}
+async function delItem() {
+  if (!cur.item || !confirm('Delete item ' + cur.item + '? Its movement history stays in the log.')) return;
+  try { await call('deleteItem', cur.item); closeM('mItem'); toast('Item deleted'); } catch (e) { }
+}
+function openMove(type, code) {
+  if (!D.inventory.length) return toast('Add an inventory item first.', true);
+  $('mvItem').innerHTML = D.inventory.slice().sort((a, b) => String(a.ItemName).localeCompare(String(b.ItemName)))
+    .map(i => opt(i.ItemCode, i.ItemName + ' (' + i.ItemCode + ')', String(i.ItemCode) === String(code))).join('');
+  $('mvType').value = type || 'IN'; $('mvDate').value = D.today; $('mvQty').value = ''; $('mvRef').value = ''; $('mvRemarks').value = '';
+  const it = itemByCode($('mvItem').value); $('mvPrice').value = it ? num(it.UnitPrice) : '';
+  $('mvItem').onchange = () => { const x = itemByCode($('mvItem').value); $('mvPrice').value = x ? num(x.UnitPrice) : ''; moveInfo(); };
+  moveInfo(); openM('mMove');
+}
+function moveInfo() {
+  const it = itemByCode($('mvItem').value), t = $('mvType').value, q = num($('mvQty').value);
+  $('mvTitle').textContent = { IN: 'Receive stock', OUT: 'Withdraw stock', ADJUST: 'Physical count adjustment' }[t];
+  $('mvQtyLbl').textContent = t === 'ADJUST' ? 'Actual count on hand' : 'Quantity';
+  $('mvPriceWrap').style.display = $('mvUpdWrap').style.display = t === 'IN' ? '' : 'none';
+  if (!it) { $('mvInfo').textContent = ''; return; }
+  const oh = num(it.QtyOnHand);
+  const after = t === 'IN' ? oh + q : t === 'OUT' ? oh - q : q;
+  $('mvInfo').innerHTML = `On hand: <b>${qtyF(oh)} ${esc(it.Unit)}</b> · Price ${peso(it.UnitPrice)} / ${esc(it.Unit)}` + ($('mvQty').value !== '' ? ` → after: <b style="color:${after < 0 ? 'var(--red)' : 'inherit'}">${qtyF(after)} ${esc(it.Unit)}</b>` : '');
+}
+async function saveMove() {
+  const mv = { ItemCode: $('mvItem').value, Type: $('mvType').value, Qty: num($('mvQty').value), UnitPrice: num($('mvPrice').value),
+    UpdatePrice: $('mvUpd').checked, Date: $('mvDate').value, Reference: $('mvRef').value.trim(), Remarks: $('mvRemarks').value.trim() };
+  if ($('mvQty').value === '') return toast('Enter a quantity.', true);
+  try { await call('stockMove', mv); closeM('mMove'); toast('Stock updated'); } catch (e) { }
+}
+
+/* ---------- purchases with a receipt (MANU 2026-10-08) ---------- */
+let buy = null;                       // the receipt being entered: { url (saved photo), src (data URL), type, reading }
+const RECEIPTS = {};                  // receipt link → { src, type } already opened
+const r2 = v => Math.round(v * 100) / 100, r4 = v => Math.round(v * 10000) / 10000;
+function openBuy() {
+  buy = null;
+  $('bFile').value = ''; $('bLines').innerHTML = '';
+  $('bPick').style.display = ''; $('bForm').style.display = 'none'; $('bSave').style.display = 'none';
+  openM('mBuy');
+}
+async function pickReceipt(file) {
+  $('bFile').value = '';              // the same photo can be picked again
+  if (!file) return;
+  if (buy && buyLines().some(l => l.pick || l.qty) && !confirm('Read this photo instead? What is in the form now is replaced by what is read from it.')) return;
+  busy(true, true, ['Reading the receipt…', 'Saving the photo and reading the store, items and prices. This can take up to a minute.']);
+  try {
+    const f = await fileData(file);
+    const r = await api('readReceipt', f);
+    buy = { url: r.url, src: 'data:' + f.type + ';base64,' + f.data, type: f.type, reading: r.reading };
+    RECEIPTS[r.url] = { src: buy.src, type: f.type };
+    fillBuy(r);
+  } catch (e) { toast(e, true); }
+  finally { busy(false); }
+}
+/** The receipt as { name, type, data: base64 }: photos shrunk to 1600 px JPEG (quicker upload, still readable), PDFs as they are. */
+function fileData(file) {
+  return new Promise((resolve, reject) => {
+    const name = String(file.name || 'receipt'), max = 10 * 1024 * 1024;
+    const asIs = type => {
+      const rd = new FileReader();
+      rd.onload = () => resolve({ name, type, data: String(rd.result).split(',')[1] || '' });
+      rd.onerror = () => reject('Could not open the file. Try again.');
+      rd.readAsDataURL(file);
+    };
+    if (file.type === 'application/pdf' || /\.pdf$/i.test(name)) return file.size > max ? reject('The PDF is larger than 10 MB.') : asIs('application/pdf');
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);     // see-through parts of a PNG stay white
+      g.drawImage(img, 0, 0, c.width, c.height);
+      resolve({ name: name.replace(/\.\w+$/, '') + '.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (['image/jpeg', 'image/png', 'image/webp'].includes(file.type) && file.size <= max) asIs(file.type);
+      else reject('This file can\'t be used. Take a photo of the receipt, or pick a JPG, PNG or PDF.');
+    };
+    img.src = url;
+  });
+}
+/** Fills the purchase form with what was read (or leaves it to type when reading is off or failed). */
+function fillBuy(r) {
+  const p = r.parsed || {}, items = p.items || [];
+  $('bPick').style.display = 'none'; $('bForm').style.display = ''; $('bSave').style.display = '';
+  $('bPhoto').innerHTML = buy.type === 'application/pdf' ? '<button class="thumb" type="button" onclick="viewLocal()" title="View the receipt">PDF</button>'
+    : `<img class="thumb" src="${esc(buy.src)}" alt="Receipt photo" onclick="viewLocal()">`;
+  const late = p.date && p.date > D.today;
+  $('bNote').innerHTML = (r.reading === 'OK' ? (items.length
+      ? `<div class="info">Read from the photo: <b>${items.length} item${items.length === 1 ? '' : 's'}</b>. Check every item, quantity and price against the receipt before saving.</div>`
+      : '<div class="warnbox">No items could be read from the photo. Type the items from the receipt.</div>')
+    : r.reading === 'OFF' ? '<div class="warnbox">Reading photos is not switched on yet. Type the details and items from the receipt.</div>'
+    : `<div class="warnbox">The photo could not be read${r.why ? ' (' + esc(r.why) + ')' : ''}. Type the details and items from the receipt.</div>`) +
+    (late ? `<div class="warnbox">The date read from the photo (${esc(fdate(p.date))}) is after today, so today is used: check the date.</div>` : '') +
+    (r.reading === 'OK' && r.text ? `<details><summary>Text read from the photo</summary><pre>${esc(r.text)}</pre></details>` : '');
+  $('bDate').max = D.today;
+  $('bDate').value = p.date && !late ? p.date : D.today;
+  // the same store typed the same way every time (price history, duplicate check)
+  const known = uniq(D.inventory.map(i => i.Supplier).concat(D.log.map(l => l.Supplier)));
+  const sb = p.supplier ? known.map(s => [s, nameScore(p.supplier, s)]).sort((a, b) => b[1] - a[1])[0] : null;
+  $('bSupp').value = sb && sb[1] >= 0.75 ? sb[0] : p.supplier || '';
+  $('bNo').value = p.receiptNo || '';
+  $('bPay').value = 'CASH'; $('bTxn').value = ''; $('bRemarks').value = '';
+  $('bRecTotal').value = num(p.total) > 0 ? num(p.total) : '';
+  $('bLines').innerHTML = '';
+  if (items.length) items.forEach(it => addBuyLine(it)); else addBuyLine();
+  payInfo(); calcBuy();
+}
+function payInfo() { $('bTxnWrap').style.display = $('bPay').value === 'CASH' ? 'none' : ''; }
+/** One item of the receipt: an item of the inventory (the closest name is picked) or a new item. */
+function addBuyLine(it) {
+  const d = document.createElement('div');
+  d.className = 'bl';
+  const items = D.inventory.slice().sort((a, b) => String(a.ItemName).localeCompare(String(b.ItemName)));
+  const best = it && it.name ? bestItem(it.name) : null;
+  const pick = best ? best.ItemCode : it ? 'NEW' : '';
+  d.innerHTML = (it ? `<div class="sub bl-read">Read from the receipt: <b>${esc(it.name || '?')}</b> · ${qtyF(it.qty)}${it.unit ? ' ' + esc(it.unit) : ''} × ${peso(it.unitPrice)} = ${peso(it.amount)}</div>` : '') +
+    `<div class="bl-grid">
+      <label class="f bl-item">Item *<select class="bItem">${opt('', '— pick the item —', pick === '')}${opt('NEW', '➕ New item (not in the list yet)', pick === 'NEW')}${items.map(i => opt(i.ItemCode, i.ItemName + ' · ' + i.ItemCode + ' · ' + i.Unit, pick === i.ItemCode)).join('')}</select></label>
+      <label class="f">Quantity *<input type="number" class="bQty" min="0" step="any" inputmode="decimal"></label>
+      <label class="f">Unit price (₱) *<input type="number" class="bPrice" min="0" step="any" inputmode="decimal"></label>
+      <label class="f">Amount (₱)<input type="number" class="bAmt" min="0" step="any" inputmode="decimal"></label>
+      <button class="btn danger bl-x" type="button" title="Remove this item">✕ Remove</button>
+    </div>
+    <div class="bl-new">
+      <label class="f">Name of the new item *<input class="bName"></label>
+      <label class="f">Unit *<input class="bUnit" list="dlUnit" placeholder="pc, set, liter…"></label>
+    </div>
+    <div class="sub bl-info"></div>`;
+  const q = d.querySelector('.bQty'), pr = d.querySelector('.bPrice'), am = d.querySelector('.bAmt');
+  if (it) { q.value = it.qty || ''; pr.value = it.unitPrice || ''; am.value = it.amount || ''; }
+  d.querySelector('.bName').value = it ? it.name || '' : '';
+  d.querySelector('.bUnit').value = it && it.unit ? it.unit : 'pc';
+  d.read = it || null;
+  const upd = () => { lineInfo(d); calcBuy(); };
+  // quantity × unit price = amount; typing the amount (as printed on the receipt) works out the unit price
+  q.oninput = () => { if (pr.value !== '') am.value = r2(num(q.value) * num(pr.value)) || ''; else if (num(q.value) > 0 && num(am.value) > 0) pr.value = r4(num(am.value) / num(q.value)); upd(); };
+  pr.oninput = () => { am.value = pr.value === '' ? '' : r2(num(q.value) * num(pr.value)) || ''; upd(); };
+  am.oninput = () => { if (num(q.value) > 0) pr.value = am.value === '' ? '' : r4(num(am.value) / num(q.value)); upd(); };
+  d.querySelector('.bItem').onchange = upd;
+  d.querySelector('.bl-x').onclick = () => { d.remove(); calcBuy(); };
+  $('bLines').appendChild(d);
+  upd();
+  return d;
+}
+/** Under each line: stock on hand and the last price paid (prices vary), or what happens to a new item. */
+function lineInfo(d) {
+  const v = d.querySelector('.bItem').value, it = itemByCode(v), read = d.read;
+  d.querySelector('.bl-new').style.display = v === 'NEW' ? '' : 'none';
+  const info = d.querySelector('.bl-info');
+  if (v === 'NEW') { info.textContent = 'Added to the inventory as a new item with the next item code.'; return; }
+  if (!it) { info.textContent = ''; return; }
+  const last = buysOf(it.ItemCode)[0], before = num(last ? last.UnitPrice : it.UnitPrice), now = num(d.querySelector('.bPrice').value);
+  let s = 'On hand ' + qtyF(it.QtyOnHand) + ' ' + it.Unit + ' · ' + (last ? 'last bought ' + peso(last.UnitPrice) + ' on ' + fdate(last.Date) + (last.Supplier ? ' from ' + last.Supplier : '')
+    : 'price in the list ' + peso(it.UnitPrice));
+  if (now > 0 && before > 0 && Math.abs(now - before) >= 0.01) s += ' · this time ' + peso(Math.abs(now - before)) + (now > before ? ' more' : ' less');
+  if (read && read.unit && slug(read.unit) !== slug(it.Unit)) s += ' · the receipt says ' + read.unit + ' but this item is counted in ' + it.Unit + ': check the quantity';
+  info.textContent = s + '.';
+}
+function buyLines() {
+  return [...$('bLines').querySelectorAll('.bl')].map(d => ({
+    d, pick: d.querySelector('.bItem').value, name: d.querySelector('.bName').value.trim().replace(/\s+/g, ' '), unit: d.querySelector('.bUnit').value.trim(),
+    qty: num(d.querySelector('.bQty').value), unitPrice: num(d.querySelector('.bPrice').value)
+  }));
+}
+function calcBuy() {
+  const tot = buyLines().reduce((s, l) => s + r2(l.qty * l.unitPrice), 0), rec = num($('bRecTotal').value), diff = r2(tot - rec);
+  $('bTotal').textContent = peso(tot);
+  $('bWarn').style.display = rec > 0 && Math.abs(diff) >= 0.01 ? '' : 'none';
+  $('bWarn').textContent = rec > 0 ? 'The items add up to ' + peso(tot) + ' but the receipt total is ' + peso(rec) + ' (' + peso(Math.abs(diff)) +
+    (diff > 0 ? ' more' : ' less') + '). Check the quantities and prices, or an item that is missing.' : '';
+}
+// item names on receipts are short ("OIL FLTR", "BRK PAD"): compare words, also without their vowels
+const nameWords = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(w => w.length > 1 || /\d/.test(w));
+const bare = w => w[0] + w.slice(1).replace(/[AEIOU]/g, '');
+const sameWord = (a, b) => a === b || (Math.min(a.length, b.length) >= 3 && (a.startsWith(b) || b.startsWith(a))) || (!/\d/.test(a + b) && bare(a).length >= 3 && bare(a) === bare(b));
+/** How alike two names are, 0 to 1 (shared words; a different size or part number counts against). */
+function nameScore(a, b) {
+  const A = nameWords(a), B = nameWords(b);
+  if (!A.length || !B.length) return 0;
+  let s = 2 * A.filter(w => B.some(x => sameWord(w, x))).length / (A.length + B.length);
+  const dA = A.filter(w => /\d/.test(w)), dB = B.filter(w => /\d/.test(w));
+  if (dA.length && dB.length && !dA.some(w => dB.some(x => sameWord(w, x)))) s = Math.min(s, 0.5);
+  return Math.min(1, s);
+}
+function bestItem(name) {
+  let best = null, top = 0;
+  D.inventory.forEach(i => { const s = nameScore(name, i.ItemName); if (s > top) { top = s; best = i; } });
+  return top >= 0.6 ? best : null;
+}
+async function savePurchase() {
+  if (!buy) return toast('Add the receipt photo first.', true);
+  const p = { date: $('bDate').value, supplier: $('bSupp').value.trim().replace(/\s+/g, ' '), receiptNo: $('bNo').value.trim(), payType: $('bPay').value,
+    txnNo: $('bPay').value === 'CASH' ? '' : $('bTxn').value.trim(), photo: buy.url, receiptTotal: $('bRecTotal').value, remarks: $('bRemarks').value.trim() };
+  if (!p.date) return toast('Pick the date on the receipt.', true);
+  if (p.date > D.today) return toast('The receipt date can\'t be in the future.', true);
+  if (!p.supplier) { $('bSupp').focus(); return toast('Type the supplier (the store on the receipt).', true); }
+  if (p.payType !== 'CASH' && !p.txnNo) { $('bTxn').focus(); return toast('Type the transaction number from the ' + (p.payType === 'E-WALLET' ? 'e-wallet' : 'bank transfer') + ' receipt.', true); }
+  const lines = buyLines().filter(l => l.pick || l.qty || l.unitPrice);
+  if (!lines.length) return toast('Add at least one item from the receipt.', true);
+  const bad = (l, sel, msg) => { const el = l.d.querySelector(sel); el.scrollIntoView({ block: 'center' }); el.focus(); toast(msg, true); };
+  const key = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i], n = 'Item ' + (i + 1) + ': ';
+    if (!l.pick) return bad(l, '.bItem', n + 'pick it from the list, or pick New item.');
+    if (l.pick === 'NEW') {
+      if (!l.name) return bad(l, '.bName', n + 'type the name of the new item.');
+      if (!l.unit) return bad(l, '.bUnit', n + 'type the unit of the new item (pc, set, liter…).');
+      const same = D.inventory.find(x => key(x.ItemName) === key(l.name));
+      if (same) return bad(l, '.bItem', n + l.name + ' is already in the inventory (' + same.ItemCode + '). Pick it from the list instead of New item.');
+    }
+    if (!(l.qty > 0)) return bad(l, '.bQty', n + 'type the quantity.');
+    if (!(l.unitPrice > 0)) return bad(l, '.bPrice', n + 'type the unit price.');
+  }
+  const tot = lines.reduce((s, l) => s + r2(l.qty * l.unitPrice), 0), rec = num(p.receiptTotal);
+  if (rec > 0 && Math.abs(rec - tot) >= 0.01 && !confirm('The items add up to ' + peso(tot) + ', not the ' + peso(rec) + ' on the receipt.\n\nSave anyway? The accounting entry will be ' + peso(tot) + '.')) return;
+  p.lines = lines.map(l => l.pick === 'NEW' ? { ItemCode: '', name: l.name, unit: l.unit, qty: l.qty, unitPrice: l.unitPrice }
+    : { ItemCode: l.pick, qty: l.qty, unitPrice: l.unitPrice });
+  try {
+    const d = await call('savePurchase', p);
+    closeM('mBuy'); buy = null;
+    toast('Saved ' + (d.savedPUR || 'the purchase') + ' — ' + lines.length + ' item' + (lines.length === 1 ? '' : 's') + ' added to stock');
+  } catch (e) { }
+}
+function viewLocal() { if (buy) showPhoto('Receipt photo', buy.src, buy.type); }
+/** A saved receipt (StockLog Receipt link), opened through the accounting photo folder. */
+async function viewReceipt(url) {
+  if (!url) return;
+  if (RECEIPTS[url]) return showPhoto('Receipt', RECEIPTS[url].src, RECEIPTS[url].type);
+  $('phTitle').textContent = 'Receipt'; $('phBody').innerHTML = '<div class="empty">Opening the receipt…</div>'; openM('mPhoto');
+  try {
+    const f = await api('getAcctFile', url);
+    RECEIPTS[url] = { src: 'data:' + f.type + ';base64,' + f.data, type: f.type };
+    showPhoto(f.name || 'Receipt', RECEIPTS[url].src, f.type);
+  } catch (e) { $('phBody').innerHTML = `<div class="empty">${esc(e)}</div>`; }
+}
+function showPhoto(title, src, type) {
+  $('phTitle').textContent = title;
+  if (String(type).indexOf('image/') === 0) $('phBody').innerHTML = `<img src="${esc(src)}" alt="${esc(title)}">`;
+  else {
+    const u = URL.createObjectURL(dataToBlob(src));
+    $('phBody').innerHTML = `<a class="btn blue" href="${u}" target="_blank" rel="noopener">📄 Open the PDF</a>` +
+      (matchMedia('(min-width:701px)').matches ? `<iframe src="${u}" title="${esc(title)}" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;margin-top:10px"></iframe>` : '');
+  }
+  openM('mPhoto');
+}
+function dataToBlob(src) {
+  const i = src.indexOf(','), bin = atob(src.slice(i + 1)), a = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k);
+  return new Blob([a], { type: src.slice(5, i).split(';')[0] });
+}
+
+function renderLog() {
+  const q = $('logQ').value.trim().toLowerCase(), t = $('logType').value, f = $('logFrom').value, to = $('logTo').value;
+  const rows = D.log.filter(l => (!t || l.Type === t) && (!f || String(l.Date) >= f) && (!to || String(l.Date).slice(0, 10) <= to) &&
+    (!q || [l.ItemCode, l.ItemName, l.Reference, l.Remarks, l.User, l.Supplier].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => String(b.Date).localeCompare(String(a.Date)) || String(b.ID).localeCompare(String(a.ID)));
+  $('logTable').innerHTML = rows.length ? `<table><thead><tr><th>Date</th><th>Item</th><th>Type</th><th class="n">Qty</th><th>Unit</th><th class="n">Unit price</th><th class="n">Amount</th><th>Reference</th><th>Remarks</th><th>User</th><th class="noexp"></th></tr></thead><tbody>` +
+    rows.map(l => `<tr><td>${fdate(l.Date)}</td><td><b>${esc(l.ItemName)}</b><div class="sub mono">${esc(l.ItemCode)}</div></td><td>${badge(l.Type, ({ IN: 'ok', OPENING: 'ok', ISSUE: 'inprogress', OUT: 'waitingparts', ADJUST: 'normal' })[l.Type] || 'normal')}</td>
+      <td class="n ${num(l.Qty) >= 0 ? 't-in' : 't-out'}">${num(l.Qty) > 0 ? '+' : ''}${qtyF(l.Qty)}</td><td>${esc(l.Unit)}</td><td class="n">${peso(l.UnitPrice)}</td><td class="n">${peso(l.Amount)}</td>
+      <td>${l.Type === 'ISSUE' && !ACCT ? `<a class="lnk" onclick="openRepair('${esc(l.Reference)}')">${esc(l.Reference)}</a>` : esc(l.Reference)}</td><td class="sub">${esc(l.Remarks)}</td><td class="sub">${esc(String(l.User).split('@')[0])}</td>
+      <td class="act noexp">${l.Receipt ? `<button class="btn sm" data-url="${esc(l.Receipt)}" onclick="viewReceipt(this.dataset.url)">Receipt</button>` : ''}</td></tr>`).join('') + '</tbody></table>'
+    : '<div class="empty">No stock movements found.</div>';
+}
+
+function expBadge(ymd) {
+  if (!ymd) return '<span class="sub">—</span>';
+  const n = Math.round(dnum(ymd) - dnum(D.today));
+  const cls = n < 0 ? 'out' : n <= 30 ? 'low-stock' : 'ok';
+  return `${esc(fdate(ymd))}<div>${badge(n < 0 ? `Expired ${-n} day${n === -1 ? '' : 's'} ago` : n <= 30 ? `${n} day${n === 1 ? '' : 's'} left` : 'Valid', cls)}</div>`;
+}
+/** PMS column (reminders, MANU 2026-10-13): last completed PMS job order, km and days since, Overdue / Due soon / OK. */
+function pmsCell(u) {
+  if (!u.PmsState) return '<span class="sub">—</span>';
+  if (u.PmsState === 'none') return '<span class="sub">No PMS job order yet</span>';
+  const st = { overdue: ['Overdue', 'out'], soon: ['Due soon', 'low-stock'], ok: ['OK', 'ok'] }[u.PmsState];
+  return `${esc(fdate(u.PmsLast))}<div class="sub">${u.PmsKm === null || u.PmsKm === undefined ? '' : qtyF(u.PmsKm) + ' km · '}${u.PmsDays} days ago</div><div>${badge(st[0], st[1])}</div>`;
+}
+async function savePmsRule() {
+  const km = $('pmsKm').value, days = $('pmsDays').value;
+  try { await call('savePmsRule', km, days); toast('PMS interval saved'); } catch (e) { }
+}
+const docLink = (url, label) => url ? `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : '';
+function renderUnits() {
+  const rows = D.units.slice().sort((a, b) => String(a.UnitID).localeCompare(String(b.UnitID), undefined, { numeric: true }));
+  const soon = (u, k) => u[k] && Math.round(dnum(u[k]) - dnum(D.today)) <= 30;
+  const orBad = rows.filter(u => soon(u, 'OrExp')).length, frBad = rows.filter(u => soon(u, 'FrExp')).length, noRec = rows.filter(u => !u.InRecord).length;
+  const pmsDue = rows.filter(u => u.PmsState === 'overdue' || u.PmsState === 'soon').length;
+  if (D.pmsRule && $('pmsKm') && document.activeElement !== $('pmsKm') && document.activeElement !== $('pmsDays')) { $('pmsKm').value = D.pmsRule.km; $('pmsDays').value = D.pmsRule.days; }
+  if ($('pmsBar')) $('pmsBar').hidden = !D.pmsRule;
+  $('unitNote').innerHTML = `${rows.length} units from FLEET RECORD and PLATE · <b>${orBad}</b> OR expired or expiring within 30 days · <b>${frBad}</b> franchise expired or expiring within 30 days` + (D.pmsRule ? ` · <b>${pmsDue}</b> PMS overdue or due soon` : '') + (noRec ? ` · ${noRec} truck${noRec === 1 ? '' : 's'} in PLATE with no FLEET RECORD yet` : '');
+  $('unitTable').innerHTML = rows.length ? `<table><thead><tr><th>Truck #</th><th>Plate No.</th><th>Make</th><th class="c">Year model</th><th>OR expiration</th><th>Franchise expiration</th><th>PMS</th><th>Documents</th><th>Status</th><th class="n">Job orders</th><th class="n">Total cost</th><th>Last repair</th><th class="act"></th></tr></thead><tbody>` +
+    rows.map(u => {
+      const reps = D.repairs.filter(r => String(r.UnitID) === String(u.UnitID) && r.Status !== 'Cancelled');
+      const open = reps.filter(isOpen);
+      const last = reps.map(r => String(r.DateReported)).sort().pop();
+      // under maintenance = an open Major / Minor / no-class job order; only Minor (roadworthy) open = can still be dispatched
+      const st = u.Status === 'Inactive' ? badge('Inactive') : open.some(offRoad) ? badge('Under maintenance', 'undermaintenance')
+        : open.length ? badge('Minor (roadworthy)', 'minorroadworthy') : badge('Active');
+      return `<tr><td><b>${esc(u.UnitID)}</b></td><td class="mono">${esc(u.PlateNo)}</td><td>${esc([u.Make, u.Model].filter(Boolean).join(' ')) || '<span class="sub">—</span>'}</td><td class="c">${esc(u.Year)}</td>
+        <td>${expBadge(u.OrExp)}</td><td>${expBadge(u.FrExp)}</td><td>${pmsCell(u)}</td><td class="docs">${docLink(u.OrUrl, 'OR')} ${docLink(u.CrUrl, 'CR')} ${docLink(u.FrUrl, 'Franchise')}${u.InRecord ? '' : '<span class="sub">No FLEET RECORD</span>'}</td>
+        <td>${st}${open.length ? `<div class="sub">${open.map(r => esc(r.JONo) + ' · ' + esc(classOf(r) ? classLabel(classOf(r)) : 'class not set') + ' · ' + dayTxt(downtime(r))).join('<br>')}</div>` : ''}</td><td class="n">${reps.length}</td><td class="n">${peso(reps.reduce((s, r) => s + num(r.TotalCost), 0))}</td><td>${last ? esc(fdate(last)) : '<span class="sub">—</span>'}</td>
+        <td class="act"><button class="btn sm" onclick="unitHistory('${esc(u.UnitID)}')">History</button> <button class="btn sm" onclick="openUnit('${esc(u.UnitID)}')">Edit</button></td></tr>`;
+    }).join('') + '</tbody></table>'
+    : '<div class="empty">No units yet. Trucks come from the FLEET RECORD and PLATE sheets.</div>';
+}
+function unitHistory(id) { $('repUnit').value = id; quickRange('all', true); go('rep'); }
+function openUnit(id) {
+  const u = id ? unitById(id) : null;
+  cur.unit = u ? u.UnitID : null;
+  $('uTitle').textContent = u ? 'Edit Unit ' + u.UnitID : 'New Unit';
+  $('uID').value = u ? u.UnitID : ''; $('uID').disabled = !!u;
+  $('uPlate').value = u ? u.PlateNo : ''; $('uType').value = u ? u.UnitType : ''; $('uMake').value = u ? u.Make : '';
+  $('uModel').value = u ? u.Model : ''; $('uYear').value = u ? u.Year : ''; $('uStatus').value = u && u.Status === 'Inactive' ? 'Inactive' : 'Active';
+  $('uNotes').value = u ? u.Notes : ''; $('uDel').style.display = u ? '' : 'none';
+  openM('mUnit');
+}
+async function saveUnit() {
+  const u = { UnitID: $('uID').value.trim(), PlateNo: $('uPlate').value.trim().toUpperCase(), UnitType: $('uType').value.trim(), Make: $('uMake').value.trim(),
+    Model: $('uModel').value.trim(), Year: $('uYear').value, Status: $('uStatus').value, Notes: $('uNotes').value.trim() };
+  if (!u.PlateNo) return toast('Plate number is required.', true);
+  try { await call('saveUnit', u, !cur.unit); closeM('mUnit'); toast('Unit saved'); } catch (e) { }
+}
+async function delUnit() {
+  if (!cur.unit || !confirm('Delete unit ' + cur.unit + '? Its past job orders are kept.')) return;
+  try { await call('deleteUnit', cur.unit); closeM('mUnit'); toast('Unit deleted'); } catch (e) { }
+}
+
+function quickRange(k, silent) {
+  const [y, m] = D.today.split('-').map(Number);
+  const iso = (Y, M, d) => { const x = new Date(Date.UTC(Y, M - 1, d)); return x.toISOString().slice(0, 10); };
+  let f = '', t = D.today;
+  if (k === 'tm') f = iso(y, m, 1);
+  else if (k === 'lm') { f = iso(y, m - 1, 1); t = iso(y, m, 0); }
+  else if (k === 'tq') f = iso(y, Math.floor((m - 1) / 3) * 3 + 1, 1);
+  else if (k === 'ty') f = iso(y, 1, 1);
+  else if (k === 'all') { f = ''; t = ''; }
+  else return;
+  $('repFrom').value = f; $('repTo').value = t; $('repQuick').value = '';
+  if (!silent) renderRep();
+}
+function renderRep() {
+  const f = $('repFrom').value, t = $('repTo').value, u = $('repUnit').value, c = $('repCat').value;
+  const reps = D.repairs.filter(r => r.Status !== 'Cancelled' && (!f || String(r.DateReported) >= f) && (!t || String(r.DateReported) <= t) && (!u || String(r.UnitID) === u) && (!c || r.Category === c))
+    .sort((a, b) => String(a.DateReported).localeCompare(String(b.DateReported)));
+  const jos = new Set(reps.map(r => String(r.JONo)));
+  const sum = (a, k) => a.reduce((s, r) => s + num(r[k]), 0);
+  const done = reps.filter(r => r.Status === 'Completed');
+  const avgDown = done.length ? done.reduce((s, r) => s + downtime(r), 0) / done.length : 0;
+  $('repPeriod').textContent = (f || t ? (f ? fdate(f) : 'Start') + ' – ' + (t ? fdate(t) : 'Today') : 'All time') + (u ? ' · Unit ' + u : '') + (c ? ' · ' + c : '') + ' · Printed ' + fdate(D.today);
+  $('repKpis').innerHTML = [
+    kpi('Job orders', reps.length, done.length + ' completed · ' + reps.filter(isOpen).length + ' open', ''),
+    kpi('Total repair cost', pesoK(sum(reps, 'TotalCost')), peso(sum(reps, 'TotalCost')), 'navy'),
+    kpi('Parts', pesoK(sum(reps, 'PartsCost')), 'issued from inventory', ''),
+    kpi('Labor + other', pesoK(sum(reps, 'LaborCost') + sum(reps, 'OtherCost')), 'labor ' + pesoK(sum(reps, 'LaborCost')) + ' · other ' + pesoK(sum(reps, 'OtherCost')), ''),
+    kpi('Avg. repair time', avgDown.toFixed(1) + ' days', 'completed job orders: earlier of reported / started → completed', 'warn')
+  ].join('');
+
+  const byU = {};
+  reps.forEach(r => { const k = r.UnitID; const o = byU[k] = byU[k] || { id: k, plate: r.PlateNo, n: 0, lab: 0, parts: 0, oth: 0, tot: 0, down: 0 }; o.n++; o.lab += num(r.LaborCost); o.parts += num(r.PartsCost); o.oth += num(r.OtherCost); o.tot += num(r.TotalCost); o.down += downtime(r); });
+  const ul = Object.values(byU).sort((a, b) => b.tot - a.tot);
+  $('repUnitT').innerHTML = ul.length ? `<table><thead><tr><th>Unit</th><th>Plate</th><th class="n">JOs</th><th class="n">Parts</th><th class="n">Labor</th><th class="n">Other</th><th class="n">Total</th><th class="n">Down days</th></tr></thead><tbody>` +
+    ul.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.plate)}</td><td class="n">${o.n}</td><td class="n">${peso(o.parts)}</td><td class="n">${peso(o.lab)}</td><td class="n">${peso(o.oth)}</td><td class="n"><b>${peso(o.tot)}</b></td><td class="n">${o.down}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td colspan="2">Total</td><td class="n">${reps.length}</td><td class="n">${peso(sum(reps, 'PartsCost'))}</td><td class="n">${peso(sum(reps, 'LaborCost'))}</td><td class="n">${peso(sum(reps, 'OtherCost'))}</td><td class="n">${peso(sum(reps, 'TotalCost'))}</td><td class="n">${ul.reduce((s, o) => s + o.down, 0)}</td></tr></tfoot></table>`
+    : '<div class="empty">No job orders in this period.</div>';
+
+  const byC = {};
+  reps.forEach(r => { const k = r.Category || 'Others'; const o = byC[k] = byC[k] || { c: k, n: 0, tot: 0 }; o.n++; o.tot += num(r.TotalCost); });
+  const cl = Object.values(byC).sort((a, b) => b.tot - a.tot); const ct = sum(reps, 'TotalCost');
+  $('repCatT').innerHTML = cl.length ? `<table><thead><tr><th>Category</th><th class="n">JOs</th><th class="n">Total cost</th><th class="n">Share</th></tr></thead><tbody>` +
+    cl.map(o => `<tr><td>${esc(o.c)}</td><td class="n">${o.n}</td><td class="n">${peso(o.tot)}</td><td class="n">${ct ? (o.tot / ct * 100).toFixed(1) : '0.0'}%</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td>Total</td><td class="n">${reps.length}</td><td class="n">${peso(ct)}</td><td class="n">100%</td></tr></tfoot></table>`
+    : '<div class="empty">No job orders in this period.</div>';
+
+  const byP = {};
+  D.parts.filter(p => jos.has(String(p.JONo))).forEach(p => { const k = p.ItemCode; const o = byP[k] = byP[k] || { code: k, name: p.ItemName, unit: p.Unit, q: 0, amt: 0, jos: new Set() }; o.q += num(p.Qty); o.amt += num(p.Amount); o.jos.add(p.JONo); });
+  const pl = Object.values(byP).sort((a, b) => b.amt - a.amt);
+  $('repPartsT').innerHTML = pl.length ? `<table><thead><tr><th>Item code</th><th>Item</th><th class="n">Qty used</th><th>Unit</th><th class="n">Avg. price</th><th class="n">Amount</th><th class="n">JOs</th></tr></thead><tbody>` +
+    pl.map(o => `<tr><td class="mono">${esc(o.code)}</td><td>${esc(o.name)}</td><td class="n">${qtyF(o.q)}</td><td>${esc(o.unit)}</td><td class="n">${peso(o.q ? o.amt / o.q : 0)}</td><td class="n">${peso(o.amt)}</td><td class="n">${o.jos.size}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td colspan="5">Total parts</td><td class="n">${peso(pl.reduce((s, o) => s + o.amt, 0))}</td><td></td></tr></tfoot></table>`
+    : '<div class="empty">No parts issued in this period.</div>';
+
+  $('repJoT').innerHTML = reps.length ? `<table><thead><tr><th>JO #</th><th>Reported</th><th>Started</th><th>Completed</th><th class="n">Days</th><th>Unit</th><th>Plate</th><th>Class</th><th>Category</th><th>Problem / work</th><th>Mechanic</th><th>Status</th><th class="n">Parts</th><th class="n">Labor</th><th class="n">Other</th><th class="n">Total</th></tr></thead><tbody>` +
+    reps.map(r => `<tr><td>${esc(r.JONo)}</td><td>${esc(String(r.DateReported).slice(0, 10))}</td><td>${esc(String(r.DateStarted).slice(0, 10))}</td><td>${esc(String(r.DateCompleted).slice(0, 10))}</td><td class="n">${downtime(r)}</td><td>${esc(r.UnitID)}</td><td>${esc(r.PlateNo)}</td><td>${esc(classOf(r) ? classLabel(classOf(r)) : '')}</td><td>${esc(r.Category)}</td><td class="desc">${esc(r.Description)}</td><td>${esc(r.Mechanic)}</td><td>${esc(r.Status)}</td>
+      <td class="n">${peso(r.PartsCost)}</td><td class="n">${peso(r.LaborCost)}</td><td class="n">${peso(r.OtherCost)}</td><td class="n">${peso(r.TotalCost)}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td colspan="12">Total</td><td class="n">${peso(sum(reps, 'PartsCost'))}</td><td class="n">${peso(sum(reps, 'LaborCost'))}</td><td class="n">${peso(sum(reps, 'OtherCost'))}</td><td class="n">${peso(sum(reps, 'TotalCost'))}</td></tr></tfoot></table>`
+    : '<div class="empty">No job orders in this period.</div>';
+}
+
+function exportTable(id, name) {
+  const t = $(id).querySelector('table'); if (!t) return toast('Nothing to export.', true);
+  const rows = [...t.querySelectorAll('tr')].map(tr => [...tr.children].filter(td => !td.classList.contains('noexp')).map(td => {
+    let s = (td.querySelector('select') ? td.querySelector('select').value : td.innerText).replace(/\s{0,}\n\s{0,}/g, ' ').trim();
+    if (/^-?[+]?₱?-?[\d,]+([.]\d+)?%?$/.test(s.replace(/^[+]/, ''))) s = s.replace(/[₱,+]/g, '');
+    return '"' + s.replace(/"/g, '""') + '"';
+  }).join(','));
+  const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'JMTI-' + name + '-' + D.today + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function openM(id) { $(id).classList.add('on'); }
+function closeM(id) { $(id).classList.remove('on'); }
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('mousedown', e => { if (e.target === o && !o.dataset.keep) o.classList.remove('on'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.ov.on').forEach(o => o.classList.remove('on')); });
+
+let siOld = '';
+function showSignIn(msg) {
+  if (window.__EMBED) { parent.jmtiSignOut(msg); return; }
+  TOKEN = '';
+  try { localStorage.removeItem('jmti_token'); localStorage.removeItem('jmti_me'); localStorage.removeItem('jmti_mnt'); } catch (e) { }
+  $('siLogo').src = LOGO;
+  $('siNew').style.display = 'none'; $('siMain').style.display = 'flex';
+  $('siErr').textContent = msg || '';
+  $('signin').style.display = 'grid';
+  setTimeout(() => $('siForm').u.focus(), 50);
+}
+function signOutM() {
+  if (TOKEN) google.script.run.logout(TOKEN);
+  showSignIn('');
+}
+$('siForm').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target; $('siErr').textContent = ''; $('siBtn').disabled = true;
+  const done = () => { $('siBtn').disabled = false; };
+  if ($('siNew').style.display !== 'none') {
+    if (f.n1.value !== f.n2.value) { $('siErr').textContent = 'The two new passwords are different.'; return done(); }
+    google.script.run.withSuccessHandler(() => { done(); enterMaintenance(); })
+      .withFailureHandler(err => { $('siErr').textContent = err.message; done(); })
+      .changePassword(TOKEN, siOld, f.n1.value);
+    return;
+  }
+  google.script.run.withSuccessHandler(r => {
+    done();
+    if (!r.me.tabs.includes('maintenance')) {
+      $('siErr').textContent = 'Your role (' + r.me.role + ') cannot open maintenance. Use the Operations page.';
+      google.script.run.logout(r.token); return;
+    }
+    TOKEN = r.token;
+    try { localStorage.setItem('jmti_token', r.token); localStorage.setItem('jmti_me', JSON.stringify(r.me)); } catch (e) { }
+    if (r.mustChange) { siOld = f.p.value; $('siMain').style.display = 'none'; $('siNew').style.display = 'flex'; $('siBtn').textContent = 'Save password'; f.n1.focus(); }
+    else enterMaintenance();
+    f.p.value = '';
+  }).withFailureHandler(err => { $('siErr').textContent = err.message; done(); }).login(f.u.value, f.p.value);
+};
+function enterMaintenance() {
+  $('signin').style.display = 'none'; $('siBtn').textContent = 'Sign in';
+  startMaintenance();
+}
+
+document.querySelectorAll('[data-logo-copy], .spin-logo').forEach(i => i.src = LOGO);
+window.__JMTI_READY = true;
+{ const _be = document.getElementById('bootErr'); if(_be && !window.__jmtiErr) _be.style.display = 'none'; }   // 14.6.2: started fine, so no start-up bar
+
+function startMaintenance() {
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem('jmti_mnt') || 'null'); } catch (e) { }
+  if (cached && cached.units) { try { load(cached); go(HOME); } catch (e) { cached = null; } }
+  api('getData').then(d => { load(d); if (!cached) go(HOME); })
+    .catch(e => { if (/sign in|session|cannot/i.test(e)) return; if (cached) toast('Showing the last loaded data — ' + e, true); else $('boot').innerHTML = '<b style="color:var(--red)">Could not load data.</b><br>' + esc(e); });
+}
+if (TOKEN) startMaintenance(); else showSignIn('');
+
+if (!window.__EMBED) api('getAppUrl').then(u => { if (u) { $('opsLink').href = u; $('opsLink').style.display = ''; } }).catch(() => {});
+</script>
