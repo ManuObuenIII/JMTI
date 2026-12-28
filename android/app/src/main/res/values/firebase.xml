@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase settings of the JMTI project for this app (the same values google-services.json carries).
+     They identify the app to Firebase; they are not a password. -->
+<resources>
+    <string name="google_app_id" translatable="false">1:222793301504:android:271ed7b7f2e2fb9fc122e5</string>
+    <string name="gcm_defaultSenderId" translatable="false">222793301504</string>
+    <string name="project_id" translatable="false">hip-phoenix-519009-f5</string>
+    <string name="google_api_key" translatable="false">AIzaSyBBg8mIgag4x-FaOOztv-vhoRKzIE72YHk</string>
+</resources>
