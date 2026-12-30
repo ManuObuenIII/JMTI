@@ -119,37 +119,6 @@ body.portal #askBtn,body.portal #shBtn,body.portal #onBtn{display:none!important
 .acc-grid select{min-width:110px;padding:6px 8px;border-radius:10px}
 .acc-grid tr.acc-diff td{background:rgba(255,214,0,.22)}
 .acc-grid .acc-note{font-size:12px;color:#8a6d00;white-space:normal}
-
-/* 15.3.6 daily hardship video pop-up */
-.hdv{position:fixed;inset:0;z-index:9500;background:rgba(2,10,53,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px}
-.hdv[hidden]{display:none}
-.hdv-box{width:min(1100px,100%);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;max-height:96vh}
-.hdv-top{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#0b1640;color:#fff}
-.hdv-top b{font-size:16px;flex:1}
-.hdv-top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:14px}
-.hdv-stage{position:relative;aspect-ratio:16/9;max-height:62vh;background:#f7f9fd;overflow:hidden}
-.hdv-sl{position:absolute;inset:0;padding:4% 5%;display:flex;flex-direction:column;gap:2.2%;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-.hdv-sl.on{opacity:1;transform:none}
-.hdv-k{font-size:clamp(11px,1.4vw,15px);font-weight:800;letter-spacing:2px;color:#2E5BFF;text-transform:uppercase}
-.hdv-h{font-size:clamp(18px,3vw,34px);font-weight:800;color:#0A1F8F;line-height:1.15}
-.hdv-big{font-size:clamp(28px,6vw,72px);font-weight:800;color:#0A1F8F;letter-spacing:-1px;line-height:1}
-.hdv-row{display:flex;gap:2%;flex-wrap:wrap}
-.hdv-tile{flex:1;min-width:140px;background:#fff;border:2px solid #d9deea;border-radius:14px;padding:2.2% 2.6%}
-.hdv-tile small{display:block;color:#6b7385;font-size:clamp(11px,1.3vw,15px);margin-top:6px}
-.hdv-red{color:#d64545!important}.hdv-grn{color:#2e9e62!important}
-.hdv-list{display:flex;flex-direction:column;gap:1.4%;font-size:clamp(12px,1.6vw,19px);color:#1d2433}
-.hdv-list div{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e3e7f0;border-radius:10px;padding:1.1% 1.6%}
-.hdv-list i{font-style:normal;font-weight:800;color:#0A1F8F;min-width:4.5em;text-align:right;margin-left:auto}
-.hdv-bar{height:clamp(14px,2.4vw,28px);border-radius:6px;background:#2E5BFF;transition:width 1s}
-.hdv-lv{display:flex;height:clamp(30px,6vw,64px);border-radius:10px;overflow:hidden}
-.hdv-lv span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:clamp(11px,1.6vw,18px);min-width:0}
-.hdv-cap{padding:12px 20px;background:#0b1640;color:#fff;font-size:clamp(13px,1.7vw,18px);line-height:1.35;min-height:3.4em;text-align:center}
-.hdv-dots{display:flex;gap:6px;justify-content:center;padding:8px;background:#0b1640}
-.hdv-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
-.hdv-dots span.on{background:#2E5BFF}
-.hdv-title{background:linear-gradient(135deg,#0b1640,#0A1F8F 70%,#2E5BFF 140%)}
-.hdv-title .hdv-h,.hdv-title .hdv-big{color:#fff}.hdv-title .hdv-k{color:#9fb6ff}
-@media (max-width:640px){.hdv-top{flex-wrap:wrap}.hdv-top b{flex-basis:100%;font-size:14px}.hdv-stage{aspect-ratio:3/4;max-height:68vh}.hdv-sl{padding:5% 5%;gap:2%}.hdv-tile{min-width:42%}}
 </style>
 <title>JMTI Operations</title>
 <link rel="manifest" href="manifest.json">
@@ -160,8 +129,7 @@ body.portal #askBtn,body.portal #shBtn,body.portal #onBtn{display:none!important
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JMTI">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://35-198-237-195.sslip.io">
 <script>
 /* Keeps the app on the phone (sw.js): it opens at once from the kept page. When GitHub has a newer page (MANU 2026-11-02
    "faster user experience"), the app switches to it by itself: at once on the sign-in screen, otherwise the next time the
@@ -1555,9 +1523,6 @@ td.empty-cell{text-align:center;color:var(--muted);padding:20px}
 .cl-rates input{width:100%;min-width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
 .cl-new span{display:block;font-size:10.5px;color:var(--muted);margin:4px 0 2px}
 .xh-tbl td small.cl-hset{color:var(--accent,#2E5BFF);font-weight:700}
-.hd-warn{font-size:.86rem;line-height:1.5;padding:8px 10px;border-radius:10px;background:rgba(148,163,184,.12)}
-.hd-warn.on{background:rgba(234,88,12,.12);border:1px solid rgba(234,88,12,.45)}
-.hd-warn.lv-flash{animation:lvFlash .9s ease 2}
 #clBook .bar .f.grow{min-width:200px}
 @media (max-width:700px){ #clBook .bar .f.grow,#clProfit .bar .f.grow{flex:1 1 100%} }
 .form .f b{display:block;font-weight:600;color:var(--ink);overflow-wrap:break-word;margin-top:3px}
@@ -2973,8 +2938,7 @@ html.xmas main{box-shadow:0 0 0 1px rgba(226,31,43,.18),0 30px 70px -34px rgba(2
       <div class="chips" id="xhChips"></div>
     </div>
     <p class="hint" id="xhNote" style="margin:0 0 10px"></p>
-    <div id="xhVid" hidden style="margin:0 0 10px"><button class="btn alt" type="button" onclick="hdvReplay()">▶ Yesterday's video (hardship and money lost)</button></div>
-    <div class="panel" style="padding:0" id="xhPanel"><div class="tbl-wrap"><table class="poptbl xh-tbl"><thead id="xhHead"></thead><tbody id="xhBody"></tbody></table></div></div>
+    <div class="panel" style="padding:0" id="xhPanel"><div class="tbl-wrap"><table class="poptbl xh-tbl"><thead><tr><th>Route</th><th class="n">KM</th><th>Hardship</th><th class="n" title="Trips on this route in the dates above">Trips</th></tr></thead><tbody id="xhBody"></tbody></table></div></div>
   </section>
 
   <!-- ================= FUEL MONITORING (MANU 2026-10-21) ================= -->
@@ -5089,7 +5053,7 @@ function dayRolled(old, now){
 /* Version count (MANU 2026-11-04 "ADD VERSION COUNT TO CHECK IF VERSION IS UPDATED"): this page's number and the server's (Code.gs),
    in the top bar and on the sign-in card. Red when they differ: server lower = Code.gs not pasted / no New version; page lower = old page,
    reload. Add 1 to APP_VERSION here AND in Code.gs with every release. */
-const APP_VERSION = 15.36, APP_VERSION_DATE = '2026-12-29';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
+const APP_VERSION = 15.34, APP_VERSION_DATE = '2026-12-26';   // MANU 2026-11-06: versions go 14.1 … 14.9, then 15, 15.1 … (a number, so the page compares it as before)
 /* Three-part versions (MANU 2026-11-07 "make this version 14.4.1"): the number stays a plain number so every compare and older
    phones still work; a second decimal is the third part: 14.41 = 14.4.1, 14.42 = 14.4.2 (always below 14.5). vName() shows it. */
 function vName(n){ const m = /^(\d+)\.(\d)(\d)$/.exec(String(n)); return m ? m[1] + '.' + m[2] + '.' + m[3] : String(n); }
@@ -5099,7 +5063,7 @@ function verText(){
   if(sv===undefined) return {short:`Version ${vName(APP_VERSION)}`, long:`This app page is version ${vName(APP_VERSION)} (${APP_VERSION_DATE}). Checking the server…`, bad:false};
   if(sv===null) return {short:`Version ${vName(APP_VERSION)}`, long:`This app page is version ${vName(APP_VERSION)} (${APP_VERSION_DATE}). No signal, so the server version is not known.`, bad:false};
   if(sv===APP_VERSION) return {short:`Version ${vName(APP_VERSION)}`, long:`Up to date: page and server are both version ${vName(APP_VERSION)} (${APP_VERSION_DATE}).`, bad:false};
-  if(!sv || sv < APP_VERSION) return {short:`Page v${vName(APP_VERSION)} · Server ${sv ? 'v' + vName(sv) : 'old'}`, long:`The server is ${sv ? 'version ' + vName(sv) : 'older than version 1'}, the page is version ${vName(APP_VERSION)}. ${window.JMTI_API ? 'Admin: install the update file on the JMTI server (Google Cloud SSH: tar -xzf jmti-app-<version>.tgz, then sudo bash jmti-app-<version>/install.sh).' : 'Admin: paste the latest Code.gs and Index.html, Save, then Deploy > Manage deployments > Edit > New version.'}`, bad:true};
+  if(!sv || sv < APP_VERSION) return {short:`Page v${vName(APP_VERSION)} · Server ${sv ? 'v' + vName(sv) : 'old'}`, long:`The server (Code.gs) is ${sv ? 'version ' + vName(sv) : 'older than version 1'}, the page is version ${vName(APP_VERSION)}. Admin: paste the latest Code.gs and Index.html, Save, then Deploy > Manage deployments > Edit > New version.`, bad:true};
   return {short:`Page v${vName(APP_VERSION)} · Server v${vName(sv)}`, long:`The server is version ${vName(sv)} but this page is version ${vName(APP_VERSION)} (older). Tap Update system to get the new version.`, bad:true};
 }
 function verShow(sv){
@@ -5113,38 +5077,20 @@ function verShow(sv){
 function verCheck(){
   VER.at = Date.now();
   if(!LIVE && !window.JMTI_API) return verShow(APP_VERSION);   // the preview has no separate server
-  callServer('appVersion').then(r => verShow(Number(r && r.version) || 0)).catch(e => {
-    /* 15.3.6 fix (MANU 2026-12-30 screenshot "Page v15.3.4 · Server old"): a check that failed (a blip, the PC waking up, the window in the
-       background) said "older than version 1" and gave Admin the Apps Script paste steps. Now only a server that truly lacks appVersion
-       counts as old; any other failure keeps what the server last said (from sign-in / getInitial), or "not known". */
-    const m = String((e && e.message) || e || '');
-    verShow(/out of date|Unknown request|not running the JMTI code/i.test(m) ? 0 : (VER.server > 0 ? VER.server : null));
-  });
+  callServer('appVersion').then(r => verShow(Number(r && r.version) || 0)).catch(e => verShow(e && e.net ? null : 0));
 }
 /* What changed (MANU 2026-11-06 "WHEN VERSION IS CLICKED IN THE SYSTEM, THE CHANGES SHOULD SHOW"): tapping the version badge in the
    top bar (or the version line on the sign-in card) opens a pop-up listing what changed, newest version first.
    EVERY RELEASE: raise APP_VERSION here and in Code.gs AND add its entry at the TOP of APP_CHANGES below (v = the same number,
    d = date, items = plain-words list of what users will notice). */
 const APP_CHANGES = [
-  {v: 15.36, d: '2026-12-29', items: [
-    'Version badge: a version check that fails for a moment (weak signal, the PC waking up) no longer shows a red "Server old" and the old Apps Script steps. Only a server that is really older shows it, and Admin now gets the steps for the Google Cloud server.',
-    'Trip hardship keeps learning: every day the levels are worked out again from the average of all timed trips so far (September 2026 on). Today: under half the average Easy, up to the average Normal, up to 1.75 times Hard, up to 3 times Very hard, more Extreme. A route\'s usual level comes from all its trips, not just the last 30 days.',
-    'Viber: a trip hardship report every morning at 6 AM for the day before: levels, average hours on site, waiting before unloading, hours above a 3 hour free time and the trips they could have run, longest trips, sites with the most waiting, hard trips right after a hard trip, trucks that did not run, and the total money lost from waiting and idle trucks. Press Save in Settings, Viber channel once after the update to schedule it.',
-    'Admin and Boss: a short narrated video of yesterday\'s trip hardship and money lost (waiting, trucks not running, by account, total) pops up on the first sign-in of each day. Trip hardship tab: "Yesterday\'s video" plays it again.'
-  ]},
-  {v: 15.35, d: '2026-12-29', items: [
-    'Trip hardship now rates every trip by itself from the hours between Destination time in and Unloading end (1 Easy to 5 Extreme). The manual route rating is used only while a time is missing.',
-    'Trip hardship tab: each route shows its average hours on site to unloading end and its usual hardship; Longest trips lists every trip longest first; tap Trips to see a route\'s trips.',
-    'Add trip: when the driver\'s last trip was level 4 or 5 and the route is usually 4 or 5, a warning suggests a level 3 or easier trip. To add it anyway, type the reason; it is posted to the Viber channel (Settings, Viber channel, Hard trip after a hard trip).',
-    'Viber 7 AM alerts: drivers and helpers with no trip the day before (crew on leave left out), with their truck. Saturday weekly summary: hard trips per driver and hard trips right after a hard trip.'
-  ]},
   {v: 15.34, d: '2026-12-26', items: [
-    'Driver portal, now built like the DSBER Trip Report: the trip report asks for the trip ticket / DR number and its photo, the diesel and its receipt photos, each expense with its own receipt photo (tolls are found by themselves), the odometer, a 2nd drop and the TUKOD box (site, arrival, check-out, 24 hours or more, photo of the tukod letter).',
+    'Driver portal: the trip report asks for the trip ticket / DR number and its photo, the diesel and its receipt photos, each expense with its own receipt photo (tolls are found by themselves), the odometer, a 2nd drop and the TUKOD box (site, arrival, check-out, 24 hours or more, photo of the tukod letter).',
     'Driver portal: diesel is for reporting only (it is on PO). It is not taken from the trip budget; left to return = budget sent minus the expenses.',
     'Driver portal: completed trips of the last 21 days without a trip report show in red on the home screen, with a Send report button for each.',
     'Driver portal: SOS button (accident, breakdown, holdup, sick). The office chat, the drivers chat and the Viber channel get it with the map link. The office marks it handled.',
     'Driver portal: Proof of return (DR number, photos, the receiver\'s name and signature on the screen).',
-    'Driver portal › Settings (Admin): trip report rules, with the DSBER rules as the start: trip ticket photo, diesel receipt, a receipt for each expense, TUKOD hours, days to ask for a missing report.',
+    'Driver portal › Settings (Admin): trip report rules: trip ticket photo, diesel receipt, a receipt for each expense, TUKOD hours, days to ask for a missing report.',
     'Clients › Profit (Admin, Accounting): the diesel the drivers report is taken out of each trip\'s profit. Profit stays only there.']},
   {v: 15.33, d: '2026-12-26', items: [
     'Viber channel: Daily alerts at 7 AM. Trucks with no trip for 2 or more days (Sundays not counted) with their status now, and yesterday\'s refuels more than 10% over the same-trip average. Admin can change the days and the % in Settings › Viber channel.',
@@ -5898,15 +5844,11 @@ function vupShow(){
     if(VER.okSeen === sv) return vupHide();   // OK tapped once this session
     const admin = S.me && S.me.role === 'ADMIN';
     o.innerHTML = `<div class="vup-box"><h3>${admin ? 'Finish the update (Admin)' : 'The app is being updated'}</h3>
-      ${admin && vupGit() ? `<p>This page is version ${vName(APP_VERSION)} but the JMTI server is still ${sv ? 'version ' + vName(sv) : 'older'}. To finish:</p>
-        <ol><li>Open the Google Cloud <b>SSH</b> window of the VM <b>jmti</b> and upload the update file <b>jmti-app-&lt;version&gt;.tgz</b>.</li>
-        <li>Run <b>tar -xzf jmti-app-&lt;version&gt;.tgz &amp;&amp; sudo bash jmti-app-&lt;version&gt;/install.sh</b>.</li>
-        <li>When it says OK, tap the version badge again.</li></ol>`
-      : admin ? `<p>This page is version ${vName(APP_VERSION)} but the server (Apps Script) is still ${sv ? 'version ' + vName(sv) : 'older'}. To finish:</p>
+      ${admin ? `<p>This page is version ${vName(APP_VERSION)} but the server (Apps Script) is still ${sv ? 'version ' + vName(sv) : 'older'}. To finish:</p>
         <ol><li>Open Apps Script <b>JMTI DASH</b>.</li><li>Paste the latest <b>Code.gs</b> and <b>Index.html</b> (all of each), then <b>Save</b>.</li>
         <li><b>Deploy &gt; Manage deployments &gt; Edit (pencil) &gt; Version: New version &gt; Deploy</b>. Never "New deployment".</li></ol>`
       : `<p>Admin is updating the app. You can keep working. If some part shows an error, wait a few minutes and try again.</p>
-        <p>If this message is still here tomorrow, tell Admin: <b>"the server needs the new version"</b>.</p>`}
+        <p>If this message is still here tomorrow, tell Admin: <b>"the server needs the New version deploy"</b>.</p>`}
       ${ver}<div class="vup-btns"><button type="button" class="vup-later" id="vupOk">OK</button></div></div>`;
     $('vupOk').onclick = () => { VER.okSeen = sv; vupHide(); };
   }
@@ -7271,7 +7213,6 @@ function openDispatchAdd(truckNo, opt){
       <label class="f full naRoute"><span id="naDstLbl">Destination</span><input id="naDstQ" autocomplete="off" placeholder="Type to find the destination"><div class="fbox" id="naDstL" hidden></div><select id="naDst" hidden>${destOptions(opt.source || '', '')}</select></label>
       <label class="f full">Remarks<textarea id="naRem"></textarea></label>
       <div class="full lv-warn" id="naLeave" hidden></div>
-      <div class="full hd-warn" id="naHard" hidden></div>
       <div class="full hint" id="naInfo"></div>
     </div>`, `<button class="btn" id="naSave" type="button">Add trip</button>`);
   $('drTitle').textContent = 'Add trip'; $('drTno').textContent = '+';
@@ -7304,30 +7245,7 @@ function openDispatchAdd(truckNo, opt){
       : open ? `Truck ${no} already has an open trip on ${fmtDay(d)}. Open that one instead, or add its next leg: pick the source where that trip goes.`
       : hold && !GARAGE_KEYS.includes(stKey()) ? `Truck ${no} is under maintenance: ${repairText(hold)}. Only roadworthy trucks and trucks with a Minor (roadworthy) job order can be dispatched.`
       : !S.assign[d] ? 'Getting the crew for this date…' : c && c.driver ? '' : 'No crew assigned to this truck for this date.';
-    hardChk();
   };
-  /* 15.3.5 fair spread of hard trips (MANU 2026-12-29 "a driver who is assigned level 5 hardship shouldn't be assigned another level 5 or
-     level 4 ... level 3 and below", "for now, let it just be a warning"): Code.gs hardCheck gives the route's usual level and the driver's
-     last finished timed trip; a 4-5 after a 4-5 warns, the first press asks for a reason, then "Add trip anyway" adds it (posted to Viber). */
-  let hd = {sig:'', res:null}, hdT = 0;
-  const hdSig = () => { const k = stKey(), no = $('naTruck').value.trim(), c = plateFor(no) ? crewFor(day(), no) : null;
-    return NO_ROUTE_ST.includes(k) || !c || !c.driver || !$('naSrc').value.trim() || !$('naDst').value ? '' : [day(), c.driver, $('naSrc').value.trim(), $('naDst').value].join('\u0001'); };   // not '|': destinations are "CLIENT | place"
-  const hdShow = () => { const w = $('naHard'); if(!w) return; const r = hd.res, sig = hdSig();
-    if(!sig || !r || hd.sig !== sig || !r.route || !r.route.lvl){ w.hidden = true; w.innerHTML = ''; return; }
-    const rt = r.route, L = r.last, why = $('naHdWhy') ? $('naHdWhy').value : '';
-    const rtTxt = `This route is usually ${hardBadge(rt.lvl, '')}${rt.manual ? ' <small>(manual route rating)</small>' : ` <small>average ${esc(hrsTxt(rt.avgH))} on site to unloading end over ${fmtN(rt.n)} trip${rt.n===1 ? '' : 's'}</small>`}`;
-    const lTxt = L ? `${esc(titleCase(String($('naDrv').value || '')))}'s last trip: ${hardBadge(L.lvl, '')} <small>${esc(hrsTxt(L.hrs))} · ${esc(L.customer || '')} → ${esc(plainDest(L.destination || ''))} · ${esc(fmtDay(L.date))}</small>` : '';
-    w.classList.toggle('on', !!r.warn); w.hidden = false;
-    w.innerHTML = r.warn ? `⚖️ <b>Hard trip after a hard trip.</b> ${lTxt}<br>${rtTxt}<br>Give this driver a level 3 or easier trip if you can. To add it anyway, type the reason (it is posted to the Viber channel).<label class="f full" style="margin-top:6px">Reason<input id="naHdWhy" autocomplete="off" maxlength="300" value="${esc(why)}" placeholder="e.g. no other driver available"></label>`
-      : `<span class="dim">${rtTxt}${lTxt ? '<br>' + lTxt : ''}</span>`; };
-  function hardChk(){
-    const sig = hdSig();
-    if(!sig){ hd = {sig:'', res:null}; return hdShow(); }
-    if(hd.sig === sig && hd.res) return hdShow();
-    hd = {sig, res:null}; hdShow(); clearTimeout(hdT);
-    const [d, drv, src, dst] = sig.split('\u0001');
-    hdT = setTimeout(() => call('hardCheck', {date:d, driver:drv, source:src, destination:dst}).then(r => { if(hd.sig === sig){ hd.res = r; hdShow(); } }).catch(() => {}), 250);
-  }
   const loadDay = () => { const d = day(); if(S.assign[d]) return fill(); fill(); call('getAssignments', d).then(l => { S.assign[d] = l; if(day()===d) fill(); }).catch(() => {}); };
   $('naDate').onchange = loadDay;
   $('naTruck').oninput = fill;
@@ -7338,8 +7256,8 @@ function openDispatchAdd(truckNo, opt){
   const setDests = () => { $('naDst').innerHTML = destOptions($('naSrc').value.trim(), ''); $('naDstQ').value = '';
     $('naDstQ').placeholder = destsOf($('naSrc').value.trim()).length ? 'Type to find the destination' : ($('naSrc').value.trim() ? 'No destinations for this source in CLIENT LIST' : 'Pick the source first'); fill(); };
   findBox($('naSrc'), $('naSrcL'), () => S.boot.customers || [], v => { $('naSrc').value = v; setDests(); $('naDstQ').focus(); }, setDests);
-  findBox($('naDstQ'), $('naDstL'), () => destsOf($('naSrc').value.trim()), v => { $('naDstQ').value = v; $('naDst').value = v; hardChk(); }, () => {
-    const q = $('naDstQ').value.trim(), hit = destsOf($('naSrc').value.trim()).find(v => nameKey(v)===nameKey(q)); $('naDst').value = hit || ''; hardChk(); });
+  findBox($('naDstQ'), $('naDstL'), () => destsOf($('naSrc').value.trim()), v => { $('naDstQ').value = v; $('naDst').value = v; }, () => {
+    const q = $('naDstQ').value.trim(), hit = destsOf($('naSrc').value.trim()).find(v => nameKey(v)===nameKey(q)); $('naDst').value = hit || ''; });
   setDests();
   $('naSave').onclick = () => {
     const d = day(), no = $('naTruck').value.trim().toUpperCase();
@@ -7360,14 +7278,7 @@ function openDispatchAdd(truckNo, opt){
     { const lv = crewLeave(d, crewFor(d, no) || {}), sig = lvSig(d, no, lv);   // crew on leave: the first press warns, the second ("Add trip anyway") adds
       if(lv.length && $('naSave').dataset.lvok !== sig){ $('naSave').dataset.lvok = sig; $('naSave').textContent = 'Add trip anyway'; const w = $('naLeave'); w.hidden = false; w.innerHTML = lvWarnHtml(d, lv); w.classList.remove('lv-flash'); void w.offsetWidth; w.classList.add('lv-flash');
         return toast(`${lv.map(x => x.n).join(' and ')} ${lv.length > 1 ? 'are' : 'is'} on leave on ${fmtDay(d)}. Change the crew in Truck assignment, or press Add trip anyway.`, true, 8000); } }
-    let hardWhy = '';
-    { const sig = hdSig();   // 15.3.5 hard trip after a hard trip: warn once, then a reason and "Add trip anyway"
-      if(sig && hd.sig === sig && hd.res && hd.res.warn){
-        hardWhy = $('naHdWhy') ? $('naHdWhy').value.replace(/\s+/g, ' ').trim() : '';
-        const w = $('naHard');
-        if($('naSave').dataset.hdok !== sig || !hardWhy){ $('naSave').dataset.hdok = sig; $('naSave').textContent = 'Add trip anyway'; w.classList.remove('lv-flash'); void w.offsetWidth; w.classList.add('lv-flash'); if($('naHdWhy')) $('naHdWhy').focus();
-          return toast(`${titleCase($('naDrv').value || 'This driver')}'s last trip was level ${hd.res.last.lvl} and this route is usually level ${hd.res.route.lvl}. Pick an easier trip, or type the reason and press Add trip anyway.`, true, 8000); } } }
-    const data = {date:d, truckNo:no, status:k, customer:route.customer, destination:route.destination, shipmentNo:noRoute ? '' : $('naShip').value.trim().toUpperCase(), dttr:noRoute ? '' : $('naDttr').value.trim().toUpperCase(), remarks:$('naRem').value.trim(), garWhy, hardWhy};
+    const data = {date:d, truckNo:no, status:k, customer:route.customer, destination:route.destination, shipmentNo:noRoute ? '' : $('naShip').value.trim().toUpperCase(), dttr:noRoute ? '' : $('naDttr').value.trim().toUpperCase(), remarks:$('naRem').value.trim(), garWhy};
     const c = crewFor(d, no) || {};
     const temp = {...emptyMs(), ...data, plateNo:plateFor(no), kms:noRoute ? '' : kmFor(route.customer, route.destination), driver:c.driver||'', helper1:c.helper1||'', helper2:c.helper2||'', status:stName(k), tripId:'', row:0, key:`tmp-${Date.now()}`, _pending:true};
     closeDrawer();
@@ -11643,19 +11554,14 @@ async function openViber(){
     <div class="hs-sec">What to post</div>
     ${sw('vbEsc', v.on.esc, '⚠️ Escalations', 'Every Copy escalation (Truck Plan, Waiting too long list) right away, and trips waiting too long or overdue found by JMTI ALERTS')}
     ${sw('vbCrew', v.on.crew, '👥 Crew changes', 'Driver or helper changed on a trip, or in Truck assignment')}
-    ${sw('vbHard', v.on.hard !== false, '⚖️ Hard trip after a hard trip', 'Add trip warned that the driver\'s last trip was level 4 or 5 and the route is too, and the trip was added anyway (with the reason typed)')}
     ${sw('vbTrip', v.on.trip, '🚚 Truck Plan changes', 'New trips, status, truck, date and route changes, deleted trips')}
     <label class="f vb-sel">Truck Plan changes to post<select id="vbTripAll"><option value="1"${v.on.tripAll ? ' selected' : ''}>Every change</option><option value=""${v.on.tripAll ? '' : ' selected'}>Only new, completed, cancelled and deleted trips</option></select></label>
     ${sw('vbIr', v.on.ir, '🚨 Incident reports', 'New reports and status changes by HR')}
     ${sw('vbChg', v.on.chg, '💸 Charges', 'New, changed and deleted charges, damages and penalties, change requests')}
     ${sw('vbDaily', v.on.daily, '📊 Daily whole-day summary', 'Trips, status counts, overdue, incident reports, charges and money sent')}
     <label class="f vb-sel">Send the summary at<select id="vbHour">${hours}</select></label>
-    ${sw('vbAlerts', v.on.alerts, '🚨 Daily alerts at 7 AM', 'Trucks with no trip for too many days (with their status now), drivers and helpers with no trip yesterday (crew on leave left out), and yesterday\'s refuels well over the same-trip average (Fuel monitoring rule). No income or profit is ever posted.')}
+    ${sw('vbAlerts', v.on.alerts, '🚨 Daily alerts at 7 AM', 'Trucks with no trip for too many days (with their status now), and yesterday\'s refuels well over the same-trip average (Fuel monitoring rule). No income or profit is ever posted.')}
     <div class="vb-btns"><label class="f vb-sel">No trip for at least (days, Sundays not counted)<input id="vbIdle" type="number" min="1" max="14" value="${v.idleDays || 2}"></label> <label class="f vb-sel">Diesel over the average by more than (%)<input id="vbFuelPct" type="number" min="5" max="100" value="${v.fuelPct || 10}"></label></div>
-    ${sw('vbHardDaily', v.on.hardDaily !== false, '⚖️ Trip hardship report, daily 6 AM', 'Yesterday\'s completed trips: hardship levels, average hours on site against the running average, waiting before unloading, hours above a 3 h free time and the trips they could have run, longest trips, sites with the most waiting, and drivers with a hard trip right after a hard trip.')}
-    ${sw('vbHardPeso', v.on.hardPeso !== false, '💸 Show the money lost in the hardship report', 'For the trips the waiting hours could have run, plus one trip for each active truck that did not run: revenue (₱10,901 a trip), income after fuel and crew (₱3,600 to ₱5,200 a trip) and the total. Everyone in the channel sees it. Off: hours and trips only.')}
-    ${v.hardAt ? `<p class="hint">Last hardship report: ${esc(v.hardAt)}</p>` : ''}${v.connected && v.on.hardDaily !== false && !v.hardMorning ? '<p class="hint">The 6 AM hardship report is not scheduled yet: press Save.</p>' : ''}
-    <div class="vb-btns"><button class="btn alt" type="button" id="vbHdPrev">Preview the hardship report</button>${v.connected ? ' <button class="btn alt" type="button" id="vbHdNow">Send the hardship report now</button>' : ''}</div>
     ${sw('vbWeekly', v.on.weekly, '📅 Weekly summary, Saturdays 7 AM', 'The week Saturday to Friday: trips per account vs the week before, active trucks, trucks with no trip, diesel liters, km/L and cost, money sent, charges, incident reports. No income or profit.')}
     ${v.alertsAt || v.weeklyAt ? `<p class="hint">${v.alertsAt ? 'Last daily alerts: ' + esc(v.alertsAt) : ''}${v.alertsAt && v.weeklyAt ? ' · ' : ''}${v.weeklyAt ? 'Last weekly summary: ' + esc(v.weeklyAt) : ''}</p>` : ''}${v.connected && (v.on.alerts || v.on.weekly) && !v.morning ? '<p class="hint">The 7 AM alerts are not scheduled yet: press Save.</p>' : ''}
     <div class="vb-btns"><button class="btn alt" type="button" id="vbAlPrev">Preview the alerts</button> <button class="btn alt" type="button" id="vbWkPrev">Preview the weekly</button>${v.connected ? ' <button class="btn alt" type="button" id="vbAlNow">Send the alerts now</button> <button class="btn alt" type="button" id="vbWkNow">Send the weekly now</button>' : ''}</div>
@@ -11668,7 +11574,7 @@ async function openViber(){
     `<button class="btn alt" type="button" onclick="closePop()">Close</button> <button class="btn road" type="button" id="vbSave">Save</button>`);
   $('popBody').scrollTop = 0;
   const read = extra => Object.assign({ token: $('vbTok').value.trim(), url: $('vbUrl').value.trim(), hour: $('vbHour').value,
-    on: { esc: $('vbEsc').checked, crew: $('vbCrew').checked, hard: $('vbHard').checked, trip: $('vbTrip').checked, tripAll: $('vbTripAll').value === '1', ir: $('vbIr').checked, chg: $('vbChg').checked, daily: $('vbDaily').checked, rep: $('vbRep').checked, alerts: $('vbAlerts').checked, weekly: $('vbWeekly').checked, hardDaily: $('vbHardDaily').checked, hardPeso: $('vbHardPeso').checked },
+    on: { esc: $('vbEsc').checked, crew: $('vbCrew').checked, trip: $('vbTrip').checked, tripAll: $('vbTripAll').value === '1', ir: $('vbIr').checked, chg: $('vbChg').checked, daily: $('vbDaily').checked, rep: $('vbRep').checked, alerts: $('vbAlerts').checked, weekly: $('vbWeekly').checked },
     idleDays: $('vbIdle').value, fuelPct: $('vbFuelPct').value,
     rep: Object.fromEntries([...document.querySelectorAll('#vbRepKeys input')].map(x => [x.value, x.checked])) }, extra || {});
   const busy = (b, on, txt) => { if(!$(b)) return; $(b).disabled = on; if(txt) $(b).textContent = txt; };
@@ -11689,7 +11595,6 @@ async function openViber(){
     busy(id, false, label); }; };
   alRun('vbAlPrev', 'alerts', false, 'Preview the alerts'); alRun('vbWkPrev', 'weekly', false, 'Preview the weekly');
   alRun('vbAlNow', 'alerts', true, 'Send the alerts now'); alRun('vbWkNow', 'weekly', true, 'Send the weekly now');
-  alRun('vbHdPrev', 'hard', false, 'Preview the hardship report'); alRun('vbHdNow', 'hard', true, 'Send the hardship report now');
   $('vbPrev').onclick = async () => { busy('vbPrev', true, 'Reading…');
     try{ const r = await call('vbSummaryNow', false); $('vbPrevBox').textContent = r.text; $('vbPrevBox').hidden = false; $('vbPrevBox').scrollIntoView({block: 'nearest'}); }catch(err){ toast(err.message, true); }
     busy('vbPrev', false, 'Preview the summary'); };
@@ -12154,7 +12059,7 @@ function loadSysHealth(){
     const missing = ['syncOct20','dailyBackup'].filter(f => !h.triggers.includes(f));
     box.innerHTML = `<details${t.min >= h.warnAt || bad.length || (h.alerts[0] && h.alerts[0].at.slice(0,10)===h.today) ? ' open' : ''}><summary><b>System health</b> · background time today <b class="${t.min >= h.warnAt ? 'sysh-bad' : ''}">${n2(t.min)} min</b> of ${h.limit}${bad.length ? ' · <b class="sysh-bad">' + bad.length + ' failed run' + (bad.length>1?'s':'') + '</b>' : ''}${h.alerts.length ? ' · ' + h.alerts.length + ' wrong-password alert' + (h.alerts.length>1?'s':'') : ''}</summary>
       <div class="sysh-bar"><span style="width:${pct}%" class="${t.min >= h.warnAt ? 'bad' : ''}"></span></div>
-      <p class="hint">Google gives your account ${h.limit} minutes a day for background jobs, shared by every app on the same Google account (JMTI and DSBER too). This shows JMTI only. If the time runs out, the October sync and the backup stop until the next day.${missing.length ? ` <b class="sysh-bad">Not running: ${missing.map(f => f==='syncOct20' ? 'October sync' : 'daily backup').join(', ')}.</b>` : ''}</p>
+      <p class="hint">Google gives your account ${h.limit} minutes a day for background jobs, shared by every app on the same Google account. This shows JMTI only. If the time runs out, the October sync and the backup stop until the next day.${missing.length ? ` <b class="sysh-bad">Not running: ${missing.map(f => f==='syncOct20' ? 'October sync' : 'daily backup').join(', ')}.</b>` : ''}</p>
       <table class="poptbl"><thead><tr><th>Day</th><th>Job</th><th class="n">Runs</th><th class="n">Minutes</th><th>Problems</th></tr></thead><tbody>${h.days.slice(0, 7).map(d => d.list.map((x, i) => `<tr><td>${i ? '' : esc(fmtDay(d.date)) + `<small>${n2(d.min)} min</small>`}</td><td>${esc(x.name)}<small>last ${esc(String(x.last).slice(11))}</small></td><td class="n">${x.runs}</td><td class="n">${n2(x.min)}</td><td>${x.failed ? `<span class="sysh-bad">${x.failed} failed</span><small>${esc(x.error)}</small>` : '—'}</td></tr>`).join('')).join('') || '<tr><td colspan="5" class="hint">No background runs recorded yet.</td></tr>'}</tbody></table>
       ${S.me.role==='ADMIN' ? `<div class="sec">Rules</div><div class="sysh-rules">
         <label class="f">Driver rest between trips (hours)<input id="ruRest" inputmode="decimal" value="${esc(S.rules ? S.rules.restH : 8)}"></label>
@@ -14475,24 +14380,8 @@ const HARD_WHY = ['LONG WAIT', 'BAD ROAD', 'HEAVY LOAD', 'LONG DISTANCE', 'HEAVY
 const HARD_COLOR = ['#94A3B8', '#16A34A', '#65A30D', '#D97706', '#EA580C', '#DC2626'];
 const ownHard = t => { const n = Number(t && t.hardship); return n >= 1 && n <= 5 ? Math.round(n) : 0; };
 const routeHard = t => { const m = S.boot && S.boot.routeHard; return (m && t && m[nameKey(t.customer) + '|' + nameKey(t.destination)]) || null; };   // [rating, reason]
-/* 15.3.5 (MANU 2026-12-29 "base it on how long a trip takes from on-site destination until unloading end", "the longer the trip takes, it
-   should be the hardest"): every trip with DESTINATION TIME IN and UNLOADING END rates itself by those hours. Dec 1-26 2026: 2,235 trips,
-   median 4.9 h, split 34/25/20/17/5% over the 5 levels. The manual route rating (and an old per-trip rating) only fills in when a time is missing. */
-/* 15.3.6 (MANU "a continuous analysis ... every day, the trip hardship will be updated on the existing average"): the cutoffs come from the
-   server every day (Code.gs hardStats_: all timed trips so far, boot.hardStat / routeHardList.hardStat); this is only the first guess. */
-const hardStat = () => (HT.data && HT.data.hardStat) || (S.boot && S.boot.hardStat) || {cut:[3.6, 7.2, 12.5, 21.5], avg:7.2, n:0};
-const hardCutNow = () => hardStat().cut;
-const hardRuleTxt = () => { const c = hardCutNow().map(x => fmt1(x)), st = hardStat();
-  return `under ${c[0]} h Easy, ${c[0]}–${c[1]} h Normal, ${c[1]}–${c[2]} h Hard, ${c[2]}–${c[3]} h Very hard, ${c[3]} h or more Extreme` +
-    (st.n ? ` (from the average of all ${fmtN(st.n)} timed trips so far, ${fmt1(st.avg)} h, worked out again every day)` : ''); };
-const siteHrs = t => { const a = t && toDate(t.destArrive), b = t && toDate(t.unloadEnd); if(!a || !b) return null; const h = (b - a) / 3600000; return h >= 0 && h <= 240 ? h : null; };
-const hardLvlOf = h => h==null ? 0 : 1 + hardCutNow().filter(x => h >= x).length;
-const autoHard = t => hardLvlOf(siteHrs(t));
-const hardSrc = t => autoHard(t) ? 'auto' : ownHard(t) ? 'own' : (routeHard(t) || [0])[0] ? 'route' : '';
-const hardOf = t => autoHard(t) || ownHard(t) || (routeHard(t) || [0])[0];
-const hrsTxt = h => h==null ? '' : h < 1 ? `${Math.round(h * 60)} min` : `${fmt1(h)} h`;
-const hardWhy = t => { const h = siteHrs(t), r = ownHard(t) ? String(t.hardshipWhy || '') : ((routeHard(t) || [])[1] || (t && t.hardshipWhy) || '');
-  return h==null ? r : [`${hrsTxt(h).toUpperCase()} ON SITE TO UNLOADING END`].concat(autoHard(t) && r ? [r] : []).join(', '); };
+const hardOf = t => ownHard(t) || (routeHard(t) || [0])[0];
+const hardWhy = t => ownHard(t) ? String(t.hardshipWhy || '') : ((routeHard(t) || [])[1] || (t && t.hardshipWhy) || '');
 const hardWhyList = t => String(hardWhy(t)).split(/\s*,\s*/).map(x => x.trim()).filter(Boolean);
 const hardTxt = t => hardOf(t) ? `${hardOf(t)} · ${HARD_LABEL[hardOf(t)]}` : '';
 const hardAvg = list => { const r = list.filter(hardOf); return {avg: r.length ? r.reduce((a, t) => a + hardOf(t), 0) / r.length : null, n: r.length, rated: r}; };
@@ -14501,9 +14390,8 @@ const hardBadge = (n, why) => n ? `<span class="hd-b" style="--c:${HARD_COLOR[n]
 const hardCell = t => hardBadge(hardOf(t), hardWhy(t));
 function hardSection(t){
   const n = hardOf(t);
-  if(!n) return `<div class="sec">Trip hardship</div><p class="hint" style="margin:0">Rated by itself once Destination time in and Unloading end are filled: ${esc(hardRuleTxt())}.</p>`;
-  const src = hardSrc(t);
-  return `<div class="sec">Trip hardship</div><p class="hint" style="margin:0">${hardCell(t)}<small style="display:block">${src==='auto' ? `${hrsTxt(siteHrs(t))} from destination time in to unloading end: ${esc(hardRuleTxt())}.` : src==='own' ? 'Rated on this trip before ratings were set per route (no unloading times yet).' : 'Route rating from the Trip hardship tab, used until Destination time in and Unloading end are filled.'}</small></p>`;
+  if(!n) return may('hardship') ? `<div class="sec">Trip hardship</div><p class="hint" style="margin:0">This route has no hardship rating yet. Set it in the Trip hardship tab.</p>` : '';
+  return `<div class="sec">Trip hardship</div><p class="hint" style="margin:0">${hardCell(t)}<small style="display:block">${ownHard(t) ? 'Rated on this trip before ratings were set per route.' : 'Set for this route in the Trip hardship tab.'}</small></p>`;
 }
 /* ================= FLEET UNITS (MANU 2026-10-20 "move fleet units from maintenance to its own tab viewable by supervisor, team leader,
    maintenance and dispatcher") =================
@@ -15000,9 +14888,8 @@ function initHardTab(){
   const dates = () => { let f = $('xhFrom').value, t = $('xhTo').value; if(!f || !t) return; if(f > t){ [f, t] = [t, f]; $('xhFrom').value = f; $('xhTo').value = t; } loadHardTrips(); };
   $('xhFrom').onchange = $('xhTo').onchange = dates;
   $('xhFind').oninput = renderHardTab;
-  filterChips($('xhChips'), [['all','All routes'],['hard','Usually hard (4–5)'],['trips','Longest trips'],['none','No manual rating']], 'all', f => { S.xhFilter = f; renderHardTab(); });
-  $('xhBody').onclick = e => { const a = e.target.closest('[data-ht]'); if(a){ e.preventDefault(); return openHardTrips(HT.rows[a.dataset.ht]); }
-    const tr = e.target.closest('tr[data-hr]'); if(tr && HT.canEdit) openRouteHard(HT.rows[tr.dataset.hr]); };
+  filterChips($('xhChips'), [['all','All routes'],['rated','Rated'],['none','Not rated']], 'all', f => { S.xhFilter = f; renderHardTab(); });
+  $('xhBody').onclick = e => { const tr = e.target.closest('tr[data-hr]'); if(tr && HT.canEdit) openRouteHard(HT.rows[tr.dataset.hr]); };
   $('xhBody').onkeydown = e => { if(e.key==='Enter') $('xhBody').onclick(e); };
 }
 function loadHardTrips(){
@@ -15018,48 +14905,24 @@ function loadHardTab(){
 function renderHardTab(){
   if(!$('xhBody')) return;
   const m = (HT.data && HT.data.routeHard) || (S.boot && S.boot.routeHard) || {}, dests = (S.boot && S.boot.destinations) || {};
-  const q = $('xhFind').value.toLowerCase().trim(), f = S.xhFilter || 'all', trips = (HT.trips || []).filter(isTrip);
-  const rk = t => nameKey(t.customer) + '|' + nameKey(t.destination), byR = {};
-  trips.forEach(t => (byR[rk(t)] = byR[rk(t)] || []).push(t));
+  const q = $('xhFind').value.toLowerCase().trim(), f = S.xhFilter || 'all', trips = HT.trips || [];
   const all = [];
   Object.keys(dests).sort().forEach(src => [...new Set(dests[src])].sort().forEach(dst => {
-    const k = nameKey(src) + '|' + nameKey(dst), list = byR[k] || [], timed = list.filter(t => siteHrs(t) != null);
-    const avgH = timed.length ? timed.reduce((x, t) => x + siteHrs(t), 0) / timed.length : null;
-    const rs = ((hardStat().routes) || {})[k];   // 15.3.6 the route's running average over all its trips so far (server)
-    all.push({source:src, destination:dst, hard:m[k] || null, km:kmFor(src, dst), n:list.length, trips:list, timed:timed.length, avgH,
-      allN: rs ? rs[0] : 0, allH: rs ? rs[1] : null, lvl: rs ? hardLvlOf(rs[1]) : timed.length ? hardLvlOf(avgH) : 0});
+    const k = nameKey(src) + '|' + nameKey(dst), h = m[k] || null;
+    all.push({source:src, destination:dst, hard:h, km:kmFor(src, dst), n:trips.filter(t => isTrip(t) && nameKey(t.customer)===nameKey(src) && nameKey(t.destination)===nameKey(dst)).length});
   }));
-  const timedTrips = trips.filter(t => siteHrs(t) != null);
-  // 15.3.5: Longest trips view = every trip in the dates with its on-site hours, longest first
-  if(f==='trips'){
-    const list = timedTrips.filter(t => !q || [t.customer, t.destination, t.truckNo, t.driver, t.helper1, t.helper2].join(' ').toLowerCase().includes(q))
-      .sort((x, y) => siteHrs(y) - siteHrs(x));
-    $('xhHead').innerHTML = '';
-    $('xhNote').textContent = `${fmtN(list.length)} trip${list.length===1 ? '' : 's'} with Destination time in and Unloading end in these dates, longest first. Hardship: ${hardRuleTxt()}.`;
-    $('xhBody').innerHTML = `<tr><td colspan="5" style="padding:0">${list.length ? histTripRows(list, 'truck', ['Hours · hardship', t => `<b>${esc(hrsTxt(siteHrs(t)))}</b><small>${hardBadge(autoHard(t), '')}</small>`]) : '<p class="hint" style="padding:16px;margin:0;text-align:center">No trip in these dates has both times yet.</p>'}</td></tr>`;
-    return;
-  }
-  $('xhHead').innerHTML = '<tr><th>Route</th><th class="n">KM</th><th class="n" title="Average hours from destination time in to unloading end, trips in the dates above">Avg on site → unloading end <small style="display:block;font-weight:400">dates above</small></th><th title="From the average of all the route trips so far">Usual hardship <small style="display:block;font-weight:400">all trips so far</small></th><th>Manual rating <small style="display:block;font-weight:400">used when times are missing</small></th><th class="n" title="Trips on this route in the dates above">Trips</th></tr>';
-  HT.rows = all.filter(r => (f==='all' || (f==='hard' ? r.lvl >= 4 : f==='rated' ? !!r.hard : !r.hard)) && (!q || (r.source + ' ' + r.destination).toLowerCase().includes(q)))
-    .sort((x, y) => (y.avgH==null ? -1 : y.avgH) - (x.avgH==null ? -1 : x.avgH) || y.n - x.n);
-  const rated = all.filter(r => r.hard).length, avgAll = timedTrips.length ? timedTrips.reduce((x, t) => x + siteHrs(t), 0) / timedTrips.length : null;
-  $('xhNote').textContent = `Every trip rates itself from the hours between Destination time in and Unloading end: ${hardRuleTxt()}. ${timedTrips.length ? `${fmtN(timedTrips.length)} trips in these dates average ${hrsTxt(avgAll)}. ` : ''}${rated} of ${all.length} routes have a manual rating, used only for trips without both times. ${HT.canEdit ? 'Tap a route to set its manual rating; tap Trips to see them.' : 'Tap Trips to see them.'}`;
-  $('xhBody').innerHTML = HT.rows.length ? HT.rows.map((r, i) => `<tr${HT.canEdit ? ` class="rowbtn" data-hr="${i}" tabindex="0"` : ''}><td>${esc(r.source)}<small>→ ${esc(plainDest(r.destination))}</small></td><td class="n">${esc(r.km || '—')}</td><td class="n">${r.avgH==null ? '—' : `<b>${esc(hrsTxt(r.avgH))}</b><small>${r.timed} timed</small>`}</td><td>${r.lvl ? hardBadge(r.lvl, '') : '<span class="dim">No timed trips</span>'}${r.allN ? `<small>${esc(hrsTxt(r.allH))} average · ${fmtN(r.allN)} trips</small>` : ''}</td><td>${hardBadge(r.hard ? r.hard[0] : 0, r.hard ? r.hard[1] : '')}${r.hard && r.hard[2] ? `<small>${esc(r.hard[2])}${r.hard[3] ? ' · ' + esc(r.hard[3]) : ''}</small>` : ''}${HT.canEdit ? '<small class="cl-hset">Tap to set</small>' : ''}</td><td class="n">${r.n ? `<a href="#" class="xh-trips" data-ht="${i}">${fmtN(r.n)}</a>` : '0'}</td></tr>`).join('')
-    : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">${all.length ? 'Nothing matches.' : 'No routes in the CLIENT LIST yet.'}</td></tr>`;
-}
-/** 15.3.5: the trips of one route in the dates shown, longest on site first. */
-function openHardTrips(r){
-  if(!r) return;
-  const list = r.trips.slice().sort((x, y) => (siteHrs(y) ?? -1) - (siteHrs(x) ?? -1) || y.date.localeCompare(x.date));
-  openPop(`${r.source} → ${plainDest(r.destination)}`, `Trip hardship · ${r.n} trip${r.n===1 ? '' : 's'}${r.avgH==null ? '' : ` · average ${hrsTxt(r.avgH)} on site to unloading end`}`,
-    histTripRows(list, 'truck', ['Hours · hardship', t => siteHrs(t)==null ? hardCell(t) : `<b>${esc(hrsTxt(siteHrs(t)))}</b><small>${hardBadge(autoHard(t), '')}</small>`]), '', true);
+  HT.rows = all.filter(r => (f==='all' || (f==='rated') === !!r.hard) && (!q || (r.source + ' ' + r.destination).toLowerCase().includes(q)));
+  const rated = all.filter(r => r.hard).length;
+  $('xhNote').textContent = `${rated} of ${all.length} route${all.length===1 ? '' : 's'} rated. Every trip on a route takes its rating. Trips = trips on the route in the dates above. ${HT.canEdit ? 'Tap a route to rate it 1 (easy) to 5 (extreme) and say what makes it hard.' : 'Admin, Supervisor and Team leader set the rating.'}`;
+  $('xhBody').innerHTML = HT.rows.length ? HT.rows.map((r, i) => `<tr${HT.canEdit ? ` class="rowbtn" data-hr="${i}" tabindex="0"` : ''}><td>${esc(r.source)}<small>→ ${esc(plainDest(r.destination))}</small></td><td class="n">${esc(r.km || '—')}</td><td>${hardBadge(r.hard ? r.hard[0] : 0, r.hard ? r.hard[1] : '')}${r.hard && r.hard[2] ? `<small>${esc(r.hard[2])}${r.hard[3] ? ' · ' + esc(r.hard[3]) : ''}</small>` : ''}${HT.canEdit ? '<small class="cl-hset">Tap to set</small>' : ''}</td><td class="n">${r.n || '—'}</td></tr>`).join('')
+    : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">${all.length ? 'Nothing matches.' : 'No routes in the CLIENT LIST yet.'}</td></tr>`;
 }
 /** Admin: the rating of one route (MANU 2026-10-14). Back returns to the list. */
 function openRouteHard(r){
   if(!r) return;
   const cur = r.hard ? r.hard[0] : 0, why = String(r.hard ? r.hard[1] : '').split(/\s*,\s*/).map(x => x.trim()).filter(Boolean), note = why.filter(w => !HARD_WHY.includes(w)).join(' ');
   let n = cur;
-  openPop(`Trip hardship · ${r.source} → ${plainDest(r.destination)}`, 'Manual rating: used for trips on this route that have no Destination time in or Unloading end yet', `
+  openPop(`Trip hardship · ${r.source} → ${plainDest(r.destination)}`, 'Every trip on this route takes this rating', `
     <div class="hd-box" id="hdBox">
       <div class="hint" style="margin:0 0 6px">How hard is this route? Tap again to clear.</div>
       <div class="chips hd-rate">${[1, 2, 3, 4, 5].map(k => `<button class="chip" type="button" data-hn="${k}" aria-pressed="${k===cur}" style="--c:${HARD_COLOR[k]}"><span class="hd-b">${k}</span> ${HARD_LABEL[k]}</button>`).join('')}</div>
@@ -18037,13 +17900,13 @@ function doDraw(){
   } else if(v==='duty'){
     B.innerHTML = tbl(['Name','Role','Start','End','Hours','Selfie','Location'], d.duty.filter(r => doMatch(r.name)).map(r => `<tr><td>${esc(dpNm(r.name))}</td><td>${esc(r.role)}</td><td>${esc(r.start)}</td><td>${r.end ? esc(r.end) : '<span class="dp-tag ok">on duty</span>'}</td><td>${esc(r.hours)}</td><td>${r.photo ? ph([r.photo]) : ''}</td><td>${r.loc ? `<a href="https://maps.google.com/?q=${esc(r.loc)}" target="_blank" rel="noopener">Map</a>` : ''}</td></tr>`), 'Nobody started duty today.');
   } else if(v==='accounts'){
-    B.innerHTML = `<p class="hint">Drivers and helpers sign in to this same app link with the role DRIVER or HELPER and see only their Driver portal. ${d.can.users ? 'Make sign-ins for every active driver and helper in Manpower who has none: the username is first.last and the first password is 000000 (they change it at first sign-in, like the DSBER Trip Report). You can also add one in Users.' : ''}</p>
+    B.innerHTML = `<p class="hint">Drivers and helpers sign in to this same app link with the role DRIVER or HELPER and see only their Driver portal. ${d.can.users ? 'Make sign-ins for every active driver and helper in Manpower who has none: the username is first.last and the first password is 000000 (they change it at first sign-in). You can also add one in Users.' : ''}</p>
       ${d.can.users ? '<div class="bar"><button class="btn" type="button" data-domake="1">Make driver and helper sign-ins</button></div>' : ''}
       ${tbl(['Username','Name','Role','Status','Last sign-in'], d.accounts.filter(u => doMatch(u.username, u.name)).map(u => `<tr><td>${esc(u.username)}</td><td>${esc(dpNm(u.name))}</td><td>${esc(u.role)}</td><td>${esc(u.status)}${u.mustChange ? ' <small>(first password)</small>' : ''}</td><td>${esc(u.lastLogin || '—')}</td></tr>`), 'No driver or helper sign-ins yet.')}`;
   } else if(v==='settings'){
     B.innerHTML = `<div class="dp-card" style="max-width:620px"><h3>Settings</h3>
       <label class="f">Office hotline the crew can call<input id="doHot" inputmode="tel" value="${esc(d.hotline)}" placeholder="0917 123 4567"></label>
-      <h4>Trip report rules</h4><p class="hint">They start as the DSBER Trip Report's rules. Diesel is always for the report only (on PO).</p>
+      <h4>Trip report rules</h4><p class="hint">Diesel is always for the report only (on PO).</p>
       <label class="dp-check"><input type="checkbox" id="doRTicket" ${d.rules.ticketPhoto ? 'checked' : ''}> Trip ticket photo is required</label>
       <label class="dp-check"><input type="checkbox" id="doRDiesel" ${d.rules.dieselReceipt ? 'checked' : ''}> Diesel receipt photo is required when diesel is typed</label>
       <label class="dp-check"><input type="checkbox" id="doRExp" ${d.rules.expenseReceipt ? 'checked' : ''}> Each expense needs its own receipt photo</label>
@@ -18541,99 +18404,8 @@ function drawVideoAdmin(r){
 
 // ---------- 2 Today's alerts: one box at sign-in instead of pop-ups one after another ----------
 const ALR = {data: {}, back: false};
-
-/*
- * 15.3.6 daily hardship video (MANU 2026-12-29 "can I receive a video every day", "make it a pop-up", "every first login every day"):
- * Admin and Boss get yesterday's trip hardship and money lost as narrated slides (the browser's own English voice) once a day, on
- * their first sign-in of the day (Code.gs hardDailyVideo / hardDailySeen). Trip hardship tab: "▶ Yesterday's video" plays it again.
- */
-const HDV = {i: 0, sl: [], on: false, muted: false, paused: false, t: null, done: null};
-const hdvPeso = n => '₱' + Math.round(n || 0).toLocaleString('en-US');
-const hdvSay = n => { n = Math.round(n || 0); return n >= 1e6 ? (Math.round(n / 1e5) / 10) + ' million pesos' : n >= 1e3 ? Math.round(n / 1e3) + ' thousand pesos' : n + ' pesos'; };
-const hdvTc = s => String(s || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-function hdvSlides(d){
-  const day = new Date(d.yd + 'T00:00').toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'}), M = d.money, S2 = [];
-  S2.push({cls: 'hdv-title', html: `<div class="hdv-k">JMTI · daily report</div><div class="hdv-big" style="margin-top:6%">Yesterday's trip hardship</div><div class="hdv-h" style="font-weight:600">${esc(day)}</div><div class="hdv-row" style="margin-top:auto"><div class="hdv-tile" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)"><div class="hdv-big" style="font-size:clamp(24px,4.5vw,54px)">${hdvPeso(M.total.lo)}–${hdvPeso(M.total.hi)}</div><small style="color:#d6e0ff">income lost yesterday (estimate)</small></div></div>`,
-    say: `Good morning. Here is yesterday's trip hardship and money lost report, for ${day}. In total, we lost about ${hdvSay(M.total.lo)} to ${hdvSay(M.total.hi)} in income.`});
-  if(d.n){ const cols = ['', '#2e9e62', '#8fbf5a', '#f2a900', '#e2702f', '#c62828'], nm = ['', 'Easy', 'Normal', 'Hard', 'Very hard', 'Extreme'];
-    S2.push({html: `<div class="hdv-k">Trips</div><div class="hdv-h">${d.n} completed trip${d.n === 1 ? '' : 's'} · average ${d.avgH} h on site (all trips ${d.avgAll} h)</div>
-      <div class="hdv-lv">${[1,2,3,4,5].filter(l => d.lv[l]).map(l => `<span style="flex:${d.lv[l]};background:${cols[l]}">${d.lv[l]}</span>`).join('')}</div>
-      <div class="hdv-row" style="font-size:clamp(11px,1.4vw,15px);color:#6b7385">${[1,2,3,4,5].map(l => `<span><b style="color:${cols[l]}">■</b> ${l} ${nm[l]}: ${d.lv[l]}</span>`).join(' ')}</div>
-      <div class="hdv-row" style="margin-top:auto"><div class="hdv-tile"><div class="hdv-big ${d.hard ? 'hdv-red' : 'hdv-grn'}">${d.hard}</div><small>hard trips (level 4 or 5), ${Math.round(d.hard / d.n * 100)}%</small></div><div class="hdv-tile"><div class="hdv-big">${d.avgH} h</div><small>average, destination time in to unloading end</small></div></div>`,
-      say: `We completed ${d.n} timed trip${d.n === 1 ? '' : 's'}. On average a truck spent ${d.avgH} hours at the client site, against ${d.avgAll} hours for all trips so far. ${d.hard} trip${d.hard === 1 ? ' was' : 's were'} hard, at level 4 or 5.`});
-    S2.push({html: `<div class="hdv-k">Waiting</div><div class="hdv-h">Trucks waited ${d.waitAvg !== null ? d.waitAvg + ' h on average before unloading' : 'before unloading'}</div>
-      <div class="hdv-row" style="margin-top:3%"><div class="hdv-tile"><div class="hdv-big">${d.excess} h</div><small>waiting above the ${d.free} h free time</small></div><div class="hdv-tile"><div class="hdv-big hdv-red">${d.lost}</div><small>trips those hours could have run</small></div><div class="hdv-tile"><div class="hdv-big hdv-red" style="font-size:clamp(20px,3.6vw,44px)">${hdvPeso(M.wait.lo)}–${hdvPeso(M.wait.hi)}</div><small>income lost to waiting (revenue ${hdvPeso(M.wait.rev)})</small></div></div>`,
-      say: `${d.waitAvg !== null ? 'Trucks waited ' + d.waitAvg + ' hours on average before unloading started. ' : ''}Waiting above the ${d.free} hour free time added up to ${d.excess} truck hours, the time for about ${d.lost} more trips. That cost about ${hdvSay(M.wait.lo)} to ${hdvSay(M.wait.hi)} in income.`}); }
-  else S2.push({html: `<div class="hdv-k">Trips</div><div class="hdv-h">No completed trip with destination time in and unloading end yesterday.</div>`, say: 'No trip yesterday had both the destination time in and the unloading end typed.'});
-  if(d.top && d.top.length) S2.push({html: `<div class="hdv-k">Longest trips</div><div class="hdv-h">Where the hours went</div><div class="hdv-list">${d.top.map(t => `<div>Truck ${esc(t.truck || '—')} · ${esc(t.driver || 'no driver')} · ${esc(t.to)}<i class="${t.lvl >= 4 ? 'hdv-red' : ''}">${t.h} h · L${t.lvl}</i></div>`).join('')}</div>`,
-    say: `The longest trip was truck ${d.top[0].truck}${d.top[0].driver ? ', driven by ' + d.top[0].driver : ''}, at ${d.top[0].to.replace(/^CCBPI |^CPFI |^CENTURY /i, '')}: ${d.top[0].h} hours on site.`});
-  if(d.sites && d.sites.length){ const mx = Math.max(...d.sites.map(s => s.over)) || 1;
-    S2.push({html: `<div class="hdv-k">Sites with the most waiting</div><div class="hdv-h">Hours above the ${d.free} h free time</div><div class="hdv-list">${d.sites.map(s => `<div><span style="flex:0 0 38%">${esc(s.site)}</span><span style="flex:1"><span class="hdv-bar" style="display:block;width:${Math.max(4, s.over / mx * 100)}%"></span></span><i>${s.over} h</i></div>`).join('')}</div>`,
-      say: `The site with the most waiting was ${d.sites[0].site.replace(/^CCBPI |^CPFI |^CENTURY /i, '')}, with ${d.sites[0].over} hours above free time over ${d.sites[0].n} trip${d.sites[0].n === 1 ? '' : 's'}.`}); }
-  S2.push({html: `<div class="hdv-k">Fair spread</div><div class="hdv-h">Hard trip right after a hard trip: <span class="${d.b2b.length ? 'hdv-red' : 'hdv-grn'}">${d.b2b.length}</span></div><div class="hdv-list">${d.b2b.length ? d.b2b.slice(0, 6).map(x => `<div>${esc(x.driver)} · Truck ${esc(x.truck || '—')}<i class="hdv-red">${x.h1} h → ${x.h2} h</i></div>`).join('') : '<div>✅ No driver got a hard trip right after a hard trip.</div>'}</div>`,
-    say: d.b2b.length ? `${d.b2b.length} driver${d.b2b.length === 1 ? '' : 's'} got a hard trip right after another hard trip${d.b2b.length <= 3 ? ': ' + d.b2b.map(x => x.driver).join(', ') : ''}.` : 'No driver got a hard trip right after another hard trip.'});
-  S2.push({html: `<div class="hdv-k">Trucks not running</div><div class="hdv-row"><div class="hdv-tile" style="flex:0 0 30%"><div class="hdv-big ${d.idle.length ? 'hdv-red' : 'hdv-grn'}">${d.idle.length}</div><small>active trucks with no trip yesterday</small><div class="hdv-big hdv-red" style="font-size:clamp(16px,2.6vw,30px);margin-top:10px">${hdvPeso(M.idle.lo)}–${hdvPeso(M.idle.hi)}</div><small>income lost (1 trip a truck)</small></div>
-    <div class="hdv-list" style="flex:1;font-size:clamp(11px,1.3vw,15px)">${d.idle.slice(0, 9).map(x => `<div>Truck ${esc(x.truck)}${x.acct && x.acct !== 'NO ACCOUNT' ? ' · ' + esc(hdvTc(x.acct)) : ''}<i style="font-weight:600;color:#6b7385;min-width:0">${esc(x.status ? x.status + (x.why ? ' (' + x.why + ')' : '') : 'no trip in 7 days')}</i></div>`).join('')}${d.idle.length > 9 ? `<div>…and ${d.idle.length - 9} more</div>` : ''}</div></div>`,
-    say: d.idle.length ? `${d.idle.length} active truck${d.idle.length === 1 ? '' : 's'} did not run yesterday. Counting one trip for each, that is about ${hdvSay(M.idle.lo)} to ${hdvSay(M.idle.hi)} in income lost.` : 'Every active truck ran yesterday.'});
-  if(d.accts && d.accts.length){ const mx = Math.max(...d.accts.map(a => a.money.hi)) || 1;
-    S2.push({html: `<div class="hdv-k">Money lost by account</div><div class="hdv-h">Waiting plus trucks not running</div><div class="hdv-list">${d.accts.map(a => `<div><span style="flex:0 0 30%">${esc(hdvTc(a.acct))}</span><span style="flex:1"><span class="hdv-bar" style="display:block;background:#d64545;width:${Math.max(4, a.money.hi / mx * 100)}%"></span></span><i>${hdvPeso(a.money.lo)}–${hdvPeso(a.money.hi)}</i></div>`).join('')}</div><div style="font-size:clamp(10px,1.2vw,14px);color:#6b7385">Revenue ${hdvPeso(d.rev)} a trip; income after fuel and crew ${hdvPeso(d.inc[0])} to ${hdvPeso(d.inc[1])} a trip.</div>`,
-      say: `By account: ${d.accts.slice(0, 3).map(a => hdvTc(a.acct) + ', ' + hdvSay(a.money.lo) + ' to ' + hdvSay(a.money.hi)).join('; ')}.`}); }
-  S2.push({cls: 'hdv-title', html: `<div class="hdv-k">Total money lost yesterday</div><div class="hdv-row" style="margin-top:4%"><div class="hdv-tile" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)"><div class="hdv-big">${hdvPeso(M.total.rev)}</div><small style="color:#d6e0ff">revenue not earned (${M.total.trips} trips)</small></div><div class="hdv-tile" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)"><div class="hdv-big" style="color:#ffc83d">${hdvPeso(M.total.lo)}–${hdvPeso(M.total.hi)}</div><small style="color:#d6e0ff">income lost after fuel and crew</small></div></div><div class="hdv-h" style="margin-top:auto;font-weight:600;font-size:clamp(14px,2vw,22px)">Estimate from 2026 averages per trip. Details: Settings › Viber channel › Preview the hardship report.</div>`,
-    say: `In total, yesterday cost us about ${hdvSay(M.total.rev)} in revenue, or ${hdvSay(M.total.lo)} to ${hdvSay(M.total.hi)} in income after fuel and crew. Have a good day.`});
-  return S2;
-}
-function hdvVoice(){ try{ const v = speechSynthesis.getVoices(); return v.find(x => /en-US/i.test(x.lang) && /Google|Natural|Aria|Guy|Andrew/i.test(x.name)) || v.find(x => /^en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; }catch(e){ return null; } }
-function hdvGo(i){
-  clearTimeout(HDV.t); try{ speechSynthesis.cancel(); }catch(e){}
-  if(i >= HDV.sl.length) return hdvClose();
-  HDV.i = Math.max(0, i);
-  const s = HDV.sl[HDV.i];
-  $('hdvStage').innerHTML = `<div class="hdv-sl ${s.cls || ''}">${s.html}</div>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => { const el = $('hdvStage').firstChild; if(el) el.classList.add('on'); }));
-  $('hdvCap').textContent = s.say;
-  $('hdvDots').innerHTML = HDV.sl.map((_, k) => `<span class="${k === HDV.i ? 'on' : ''}"></span>`).join('');
-  if(HDV.paused) return;
-  const next = () => { if(HDV.on && !HDV.paused) HDV.t = setTimeout(() => hdvGo(HDV.i + 1), 900); };
-  const ms = Math.max(4000, s.say.split(' ').length * 400);
-  if(HDV.muted || !window.speechSynthesis){ HDV.t = setTimeout(() => hdvGo(HDV.i + 1), ms); return; }
-  try{ const u = new SpeechSynthesisUtterance(s.say); const v = hdvVoice(); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = 0.98;
-    let fired = false; u.onend = () => { if(!fired){ fired = true; next(); } }; u.onerror = () => { if(!fired){ fired = true; HDV.t = setTimeout(() => hdvGo(HDV.i + 1), ms); } };
-    speechSynthesis.speak(u);
-    HDV.t = setTimeout(() => { if(!fired){ fired = true; hdvGo(HDV.i + 1); } }, ms + 15000);   // a voice that never ends
-  }catch(e){ HDV.t = setTimeout(() => hdvGo(HDV.i + 1), ms); }
-}
-function hdvClose(){
-  clearTimeout(HDV.t); try{ speechSynthesis.cancel(); }catch(e){}
-  HDV.on = false; if($('hdv')) $('hdv').hidden = true;
-  const d = HDV.done; HDV.done = null; if(d) d();
-}
-function hdvPlay(d){
-  let o = $('hdv');
-  if(!o){ o = document.createElement('div'); o.id = 'hdv'; o.className = 'hdv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
-    o.innerHTML = `<div class="hdv-box"><div class="hdv-top"><b>⚖️ Yesterday's trip hardship and money lost</b><button type="button" id="hdvPrev" aria-label="Back">◀</button><button type="button" id="hdvPause">Pause</button><button type="button" id="hdvNext" aria-label="Next">▶</button><button type="button" id="hdvMute">🔊</button><button type="button" id="hdvX">Close</button></div><div class="hdv-stage" id="hdvStage"></div><div class="hdv-cap" id="hdvCap"></div><div class="hdv-dots" id="hdvDots"></div></div>`;
-    document.body.appendChild(o);
-    $('hdvX').onclick = hdvClose; $('hdvPrev').onclick = () => hdvGo(HDV.i - 1); $('hdvNext').onclick = () => hdvGo(HDV.i + 1);
-    $('hdvPause').onclick = () => { HDV.paused = !HDV.paused; $('hdvPause').textContent = HDV.paused ? 'Play' : 'Pause'; if(HDV.paused){ clearTimeout(HDV.t); try{ speechSynthesis.cancel(); }catch(e){} } else hdvGo(HDV.i); };
-    $('hdvMute').onclick = () => { HDV.muted = !HDV.muted; $('hdvMute').textContent = HDV.muted ? '🔇' : '🔊'; if(HDV.muted){ try{ speechSynthesis.cancel(); }catch(e){} } hdvGo(HDV.i); };
-    document.addEventListener('keydown', e => { if(e.key === 'Escape' && HDV.on) hdvClose(); });
-  }
-  HDV.sl = hdvSlides(d); HDV.on = true; HDV.paused = false; $('hdvPause').textContent = 'Pause';
-  o.hidden = false; hdvGo(0);
-}
-/** Sign-in: once a day for Admin and Boss, after the sign-in video, tour and alerts; the quote waits for it. */
-function hdvAtSignin(){
-  if($('xhVid')) $('xhVid').hidden = !(S.me && ['ADMIN', 'BOSS'].includes(S.me.role));
-  if(!S.me || !['ADMIN', 'BOSS'].includes(S.me.role)) return Promise.resolve();
-  return call('hardDailyVideo').then(r => new Promise(res => {
-    if(!r || !r.show || !r.d) return res();
-    let n = 0; const go = () => { if(quoteBusy() && n++ < 60) return setTimeout(go, 1500);
-      call('hardDailySeen').catch(() => {}); HDV.done = res; hdvPlay(r.d); };
-    go();
-  })).catch(() => {});
-}
-function hdvReplay(){ call('hardDailyVideo', true).then(r => { if(r && r.d) hdvPlay(r.d); else toast('The daily video is for Admin and Boss.', true); }).catch(e => toast(e.message, true)); }
 function signinFlow(){
-  return vidGate().then(() => tourGate()).then(() => alertsAtSignin()).catch(() => {}).then(() => hdvAtSignin()).then(() => quoteAtSignin());   // quote last (MANU 2026-11-08)
+  return vidGate().then(() => tourGate()).then(() => alertsAtSignin()).catch(() => {}).then(() => quoteAtSignin());   // quote last (MANU 2026-11-08)
 }
 /**
  * Sign-in quote (MANU 2026-11-08 "upon log-in, pop-up a random inspirational quotes"): a small glass card with one random quote,
